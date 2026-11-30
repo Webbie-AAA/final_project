@@ -2,7 +2,7 @@ require('dotenv').config()
 const fs = require('fs') 
 const db = require('./connect')
 
-const sql = fs.readFileSync('./api/database/gameData.sql').toString()
+const sql = fs.readFileSync('./database/userData.sql').toString()
 
 db.query(sql)
     .then(data => {
