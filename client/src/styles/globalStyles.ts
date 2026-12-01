@@ -1,23 +1,52 @@
-import { StyleSheet } from "react-native"
+import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
+import { StyleSheet } from "react-native";
 
 export const globalStyles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    paddingHorizontal: Spacing.four,
+    alignItems: "center",
+    gap: Spacing.three,
+    paddingBottom: BottomTabInset + Spacing.three,
+    maxWidth: MaxContentWidth,
+  },
+  heroSection: {
+    alignItems: "center",
+    justifyContent: "center",
+    flex: 1,
+    paddingHorizontal: Spacing.four,
+    gap: Spacing.four,
+  },
+  code: {
+    textTransform: "uppercase",
+  },
+  stepContainer: {
+    gap: Spacing.three,
+    alignSelf: "stretch",
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.four,
+    borderRadius: Spacing.four,
+  },
   container: {
     flex: 1,
+    width: "100%",
     justifyContent: "center",
     alignItems: "center",
     padding: 24,
-    backgroundColor: "#f8fafc",
+    gap: 16,
   },
   title: {
     fontSize: 32,
     fontWeight: "bold",
     marginBottom: 8,
-    color: "#1e293b",
+    color: "#5b6e8b",
+    textAlign: "center",
   },
   subtitle: {
     fontSize: 16,
     marginBottom: 24,
-    color: "#64748b",
+    color: "#a6b8d1",
+    textAlign: "center",
   },
   input: {
     borderWidth: 1,
@@ -27,17 +56,26 @@ export const globalStyles = StyleSheet.create({
     marginBottom: 16,
     borderRadius: 8,
     fontSize: 16,
+    width: "75%",
+    maxWidth: 350,
   },
   button: {
     backgroundColor: "#6366f1",
-    padding: 12,
-    borderRadius: 8,
+    paddingVertical: 12,
+    borderRadius: 12,
     alignItems: "center",
-    marginTop: 8,
+    justifyContent: "center",
+    width: 115,
   },
   buttonText: {
     color: "white",
     fontSize: 16,
     fontWeight: "bold",
   },
-})
+  link: {
+    color: "#6366f1",
+    textDecorationLine: "none",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+});
