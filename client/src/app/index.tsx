@@ -5,6 +5,7 @@ import { router } from "expo-router";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
+import CustomButton from "@/components/CustomButton";
 
 function getDevMenuHint() {
   if (Platform.OS === "web") {
@@ -39,9 +40,10 @@ export default function HomeScreen() {
           get started
         </ThemedText>
 
-        <Pressable onPress={() => router.push("/register")}>
-          <Text>Sign Up</Text>
-        </Pressable>
+        <CustomButton
+          title="Register"
+          onPress={() => router.push("/register")}
+        />
       </SafeAreaView>
     </ThemedView>
   );

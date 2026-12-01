@@ -4,6 +4,7 @@ import { router } from 'expo-router'
 import { globalStyles } from '../styles/globalStyles'
 
 import { registerUser } from '../services/authService'
+import CustomButton from '../components/CustomButton'
 
 export default function Register() {
     const [username, setUsername] = useState("")
@@ -67,14 +68,12 @@ export default function Register() {
                 secureTextEntry
                 autoComplete="password"
             />
-            <Pressable style={globalStyles.button} onPress={handleRegister} disabled={loading}>
-                {loading ? (
-                    <ActivityIndicator color="white" />
-                ) : (
-                    <Text style={globalStyles.buttonText}>Sign Up</Text>
-                )}
-            </Pressable>
-        
+            <CustomButton
+                title="Sign Up"
+                onPress={handleRegister}
+                loading={loading}
+            />
+
             {/* <Pressable onPress={() => router.replace("/login")}>
                 <Text style={globalStyles.loginText}>
                     Already have an account? <Text style={globalStyles.loginLink}>Log In</Text>
