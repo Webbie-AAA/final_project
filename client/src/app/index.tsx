@@ -45,7 +45,10 @@ export default function HomeScreen() {
             onPress={() => router.push("/register")}
           />
 
-          <CustomButton title="Log In" onPress={() => router.push("/login")} />
+          <CustomButton
+            title="Log In"
+            onPress={() => router.push("/login")}
+          />
         </ThemedView>
       </SafeAreaView>
     </ThemedView>

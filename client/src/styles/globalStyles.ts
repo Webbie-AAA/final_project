@@ -56,6 +56,8 @@ export const globalStyles = StyleSheet.create({
     marginBottom: 16,
     borderRadius: 8,
     fontSize: 16,
+    width: "75%",
+    maxWidth: 350,
   },
   button: {
     backgroundColor: "#6366f1",
@@ -67,6 +69,12 @@ export const globalStyles = StyleSheet.create({
   },
   buttonText: {
     color: "white",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  link: {
+    color: "#6366f1",
+    textDecorationLine: "none",
     fontSize: 16,
     fontWeight: "bold",
   },
