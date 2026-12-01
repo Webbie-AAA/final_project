@@ -28,7 +28,7 @@ export default function Register() {
         try {
             await registerUser(username, password)
             Alert.alert("Success", "User registered successfully")
-            router.replace('/Tabs/Home')
+            router.replace('./Tabs/Home')
 
         } catch (error) {
             console.error("Registration error:", error)
