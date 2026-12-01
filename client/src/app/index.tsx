@@ -7,6 +7,7 @@ import { ThemedView } from "@/components/themed-view";
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
 import CustomButton from "../components/CustomButton"
 
+
 function getDevMenuHint() {
   if (Platform.OS === "web") {
     return <ThemedText type="small">use browser devtools</ThemedText>;
@@ -36,6 +37,11 @@ export default function HomeScreen() {
           </ThemedText>
         </ThemedView>
 
+        <CustomButton
+            title="Login"
+            onPress={() => router.push("./login")}
+        />
+
         <ThemedText type="code" style={styles.code}>
           get started
         </ThemedText>
@@ -44,6 +50,7 @@ export default function HomeScreen() {
           title="Register"
           onPress={() => router.push("/register")}
         />
+        
         
       </SafeAreaView>
     </ThemedView>
