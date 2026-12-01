@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { View, Text, TextInput, Pressable, Alert, ActivityIndicator } from 'react-native'
 import { router } from 'expo-router'
 import { globalStyles } from '../styles/globalStyles'
+import CustomButton from '@/components/CustomButton'
 
 import { registerUser } from '../services/authService'
 
@@ -27,7 +28,8 @@ export default function Register() {
         try {
             await registerUser(username, password)
             Alert.alert("Success", "User registered successfully")
-            // router.replace("/login")
+            router.replace('/Tabs/Home')
+
         } catch (error) {
             console.error("Registration error:", error)
             Alert.alert("Error", error instanceof Error ? error.message : "Failed to register user")
@@ -67,13 +69,11 @@ export default function Register() {
                 secureTextEntry
                 autoComplete="password"
             />
-            <Pressable style={globalStyles.button} onPress={handleRegister} disabled={loading}>
-                {loading ? (
-                    <ActivityIndicator color="white" />
-                ) : (
-                    <Text style={globalStyles.buttonText}>Sign Up</Text>
-                )}
-            </Pressable>
+            <CustomButton
+                title="Sign Up"
+                onPress={handleRegister}
+                loading={loading}
+            />
         
             {/* <Pressable onPress={() => router.replace("/login")}>
                 <Text style={globalStyles.loginText}>

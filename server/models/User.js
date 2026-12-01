@@ -1,4 +1,4 @@
-const db = require('../database/connect').default
+const db = require('../database/connect')
 
 class User {
     static async createUser(username, password) {
