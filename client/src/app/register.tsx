@@ -28,7 +28,7 @@ export default function Register() {
         try {
             await registerUser(username, password)
             Alert.alert("Success", "User registered successfully")
-            router.replace('./Tabs/Home')
+      
 
         } catch (error) {
             console.error("Registration error:", error)
@@ -75,11 +75,11 @@ export default function Register() {
                 loading={loading}
             />
         
-            {/* <Pressable onPress={() => router.replace("/login")}>
+            <Pressable onPress={() => router.replace("/login")}>
                 <Text style={{color: 'black'}}>
                     Already have an account? <Text style={{color: 'blue'}}>Log In</Text>
                 </Text>
-            </Pressable> */}
+            </Pressable>
         </View>
     )
 }

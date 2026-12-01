@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { View, Text, TextInput, Button, Alert } from 'react-native'
 import { router } from 'expo-router'
 import { globalStyles } from '../styles/globalStyles'
+import { loginUser } from '@/services/authService'
 
 export default function Login() {
     const [visible, setVisibility] = useState(false)
@@ -10,10 +11,22 @@ export default function Login() {
 
     const isValid = username.trim().length > 0 && password.length > 0
 
-    const handleSubmit = () => {
-        Alert.alert('Success', 'Form submitted successfully')
-    }
+     async function handleLogin() {
+      
+    
+            try {
+                await loginUser(username, password)
+                Alert.alert("Success", "User logged in successfully")
+                router.replace('./Tabs/Home')
+          
+    
+            } catch (error) {
+                console.error("Login error:", error)
+                Alert.alert("Error", error instanceof Error ? error.message : "Failed to login user")
+            } 
+        }
 
+          
     return (
         <View style={globalStyles.container}>
             <Text style={globalStyles.title}>Login</Text>
@@ -49,7 +62,7 @@ export default function Login() {
 
             <Button
                 title="Log In"
-                onPress={handleSubmit}
+                onPress={handleLogin}
                 disabled={!isValid}
             />
 
