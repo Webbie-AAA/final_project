@@ -5,7 +5,8 @@ import { router } from "expo-router";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
-import CustomButton from "../components/CustomButton"
+import CustomButton from "../components/CustomButton";
+import { globalStyles } from "../styles/globalStyles";
 
 function getDevMenuHint() {
   if (Platform.OS === "web") {
@@ -28,60 +29,25 @@ function getDevMenuHint() {
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <ThemedText type="title" style={styles.title}>
+    <ThemedView style={globalStyles.container}>
+      <SafeAreaView style={globalStyles.safeArea}>
+        <ThemedView style={globalStyles.heroSection}>
+          <ThemedText type="title" style={globalStyles.title}>
             Welcome to Time Tide
           </ThemedText>
+
+          <ThemedText type="subtitle" style={globalStyles.subtitle}>
+            Want to get started? {"\n"} Create an account or log in to continue.
+          </ThemedText>
+
+          <CustomButton
+            title="Register"
+            onPress={() => router.push("/register")}
+          />
+
+          <CustomButton title="Log In" onPress={() => router.push("/login")} />
         </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <CustomButton
-          title="Register"
-          onPress={() => router.push("/register")}
-        />
-        
       </SafeAreaView>
     </ThemedView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    flexDirection: "row",
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: "center",
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: "center",
-    justifyContent: "center",
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: "center",
-  },
-  code: {
-    textTransform: "uppercase",
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: "stretch",
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
