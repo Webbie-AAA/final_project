@@ -1,5 +1,5 @@
 import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Button, Platform, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -34,6 +34,7 @@ export default function HomeScreen() {
             Welcome to Time Tide
           </ThemedText>
         </ThemedView>
+        <Button title='Click Me' />
 
         <ThemedText type="code" style={styles.code}>
           get started
