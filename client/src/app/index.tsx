@@ -34,6 +34,7 @@ export default function HomeScreen() {
             Welcome to Time Tide
           </ThemedText>
         </ThemedView>
+        <Button title='Click Me' />
 
         <ThemedText type="code" style={styles.code}>
           get started
