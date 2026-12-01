@@ -75,11 +75,13 @@ export default function Register() {
                 loading={loading}
             />
         
-            {/* <Pressable onPress={() => router.replace("/login")}>
-                <Text style={globalStyles.loginText}>
-                    Already have an account? <Text style={globalStyles.loginLink}>Log In</Text>
+            <Pressable onPress={() => router.replace("/login")}>
+                <Text style={{color: 'black'}}>
+                    Already have an account? <Text style={{color: 'blue'}}>Log In</Text>
                 </Text>
-            </Pressable> */}
+            </Pressable>
         </View>
     )
 }
+// globalStyles.loginText
+// globalStyles.loginLink
