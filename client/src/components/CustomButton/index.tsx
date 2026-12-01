@@ -8,8 +8,13 @@ type CustomButtonProps = {
     disabled?: boolean
 }
 
+<<<<<<< HEAD
 export default function CustomButton({ 
     title, 
+=======
+export default function CustomButton({
+    title,
+>>>>>>> origin
     onPress,
     loading = false,
     disabled = false,
@@ -27,4 +32,8 @@ export default function CustomButton({
             )}
         </Pressable>
     )
+<<<<<<< HEAD
 }   
+=======
+}
+>>>>>>> origin
