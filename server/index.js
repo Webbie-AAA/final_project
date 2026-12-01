@@ -1,6 +1,8 @@
 const express = require("express")
 const cors = require("cors")
 
+const authRoutes = require("./routes/authRoutes")
+
 require("dotenv").config()
 
 const app = express()
@@ -17,3 +19,5 @@ app.listen(PORT, () => {
 app.get("/", (req, res) => {
     res.send("Time Tide API is running")    
 })
+
+app.use("/auth", authRoutes)
