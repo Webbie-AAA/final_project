@@ -40,7 +40,7 @@ export default function HomeScreen() {
         </ThemedText>
 
         <Pressable onPress={() => router.push("/register")}>
-          <Text>Sign Up</Text>
+          <Text style={{color: "white"}}>Sign Up</Text>
         </Pressable>
       </SafeAreaView>
     </ThemedView>
