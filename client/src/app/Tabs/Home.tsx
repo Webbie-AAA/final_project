@@ -1,82 +1,54 @@
-import * as Device from "expo-device";
-import { Platform,Button, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
-import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
-import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
-
-function getDevMenuHint() {
-  if (Platform.OS === "web") {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === "android" ? "cmd+m (or ctrl+m)" : "cmd+d";
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import CategoryCard from "../../components/CategoryCard";
 
 export default function HomeScreen() {
+  const categories = [
+    {
+      id: 1,
+      name: "Cleaning",
+      subcategories: [
+        { id: 1, name: "Kitchen" },
+        { id: 2, name: "Living Room" },
+        { id: 3, name: "Bedroom" },
+      ],
+    },
+    {
+      id: 2,
+      name: "Organising",
+      subcategories: [
+        { id: 4, name: "Wardrobe" },
+        { id: 5, name: "Desk" },
+      ],
+    },
+    {
+      id: 3,
+      name: "General",
+      subcategories: [
+        { id: 6, name: "Shopping" },
+        { id: 7, name: "Laundry" },
+      ],
+    },
+  ];
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <ThemedText type="title" style={styles.title}>
-            Welcome to Time Tide
-          </ThemedText>
-        </ThemedView>
-        <Button title='Click Me' />
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-      </SafeAreaView>
-    </ThemedView>
+    <SafeAreaView style={styles.container}>
+      <ScrollView>
+        {categories.map((category) => (
+          <CategoryCard
+            key={category.id}
+            name={category.name}
+            subcategories={category.subcategories}
+          />
+        ))}
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    flexDirection: "row",
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: "center",
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: "center",
-    justifyContent: "center",
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: "center",
-  },
-  code: {
-    textTransform: "uppercase",
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: "stretch",
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+    padding: 16,
   },
 });
