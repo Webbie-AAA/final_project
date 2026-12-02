@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react'
 import {
   View, Text, TextInput, Button, Alert, Pressable,
   Switch, Appearance, useColorScheme, TouchableWithoutFeedback,
@@ -6,13 +6,15 @@ import {
 } from 'react-native'
 import { router } from 'expo-router'
 
+
 import { globalStyles } from '../styles/globalStyles'
-import { loginUser } from '@/services/authService'
+import { UserContext } from '@/contexts/UserContext'
 import { MaterialIcons } from '@expo/vector-icons'
 import { Colors } from '@/constants/theme'
 import CustomButton from '@/components/CustomButton'
 
 export default function Login() {
+    const {login} = useContext(UserContext)
     const [visible, setVisibility] = useState(false)
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
@@ -29,8 +31,7 @@ export default function Login() {
 
     async function handleLogin() {
         try {
-            await loginUser(username, password)
-            Alert.alert("Success", "User logged in successfully")
+            await login(username, password)
             router.replace('./Tabs/Home')
         } catch (error) {
             console.error("Login error:", error)
