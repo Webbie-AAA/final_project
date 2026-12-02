@@ -78,4 +78,29 @@ export const globalStyles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
   },
+  themeRow: {
+  position: "absolute",
+  top: 48,
+  right: 24,
+  flexDirection: "row",
+  alignItems: "center",
+  gap: Spacing.two,
+},
+
+passwordWrapper: {
+  width: "75%",
+  maxWidth: 350,
+  justifyContent: "center",
+  marginBottom: 16,
+},
+passwordInput: {
+  width: "100%",
+  maxWidth: undefined,
+  marginBottom: 0,
+  paddingRight: 44, 
+},
+eyeButton: {
+  position: "absolute",
+  right: 12,
+},
 });
