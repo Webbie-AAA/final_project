@@ -1,7 +1,9 @@
+require('dotenv').config()
+
 const express = require("express")
 const cors = require("cors")
 
-require("dotenv").config()
+const taskRouter = require('./routes/taskLog')
 
 const app = express()
 
@@ -17,3 +19,7 @@ app.listen(PORT, () => {
 app.get("/", (req, res) => {
     res.send("Time Tide API is running")    
 })
+
+app.use('/task-log', taskRouter)
+
+module.exports = app;
