@@ -28,6 +28,7 @@
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
     "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
     "jest": "~30.5.2",
@@ -36,6 +37,7 @@
   },
   "scripts": {
     "test": "jest --watchAll",
+    "coverage": "jest --coverage",
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
@@ -43,8 +45,8 @@
     "web": "expo start --web",
     "lint": "expo lint"
   },
-"jest": {
-  "preset": "jest-expo"
-},
+  "jest": {
+    "preset": "jest-expo"
+  },
   "private": true
 }
