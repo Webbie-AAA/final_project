@@ -1,10 +1,9 @@
 import * as Device from "expo-device";
-import { Platform, StyleSheet, Text, View } from "react-native";
+import { Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
 import CustomButton from "../components/CustomButton";
 import { globalStyles } from "../styles/globalStyles";
 
