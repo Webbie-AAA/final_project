@@ -18,7 +18,9 @@ export const globalStyles = StyleSheet.create({
     gap: Spacing.four,
   },
   code: {
-    textTransform: "uppercase",
+    textTransform: "lowercase",
+    color: "#6ac2f1",
+    fontSize: 14,
   },
   stepContainer: {
     gap: Spacing.three,
@@ -26,6 +28,10 @@ export const globalStyles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.four,
     borderRadius: Spacing.four,
+  },
+  buttonContainer: {
+    flexDirection: "row",
+    gap: Spacing.three,
   },
   container: {
     flex: 1,
@@ -39,13 +45,13 @@ export const globalStyles = StyleSheet.create({
     fontSize: 32,
     fontWeight: "bold",
     marginBottom: 8,
-    color: "#5b6e8b",
+    color: "#3577d9",
     textAlign: "center",
   },
   subtitle: {
     fontSize: 16,
     marginBottom: 24,
-    color: "#a6b8d1",
+    color: "#6FB5E8",
     textAlign: "center",
   },
   input: {
@@ -60,7 +66,7 @@ export const globalStyles = StyleSheet.create({
     maxWidth: 350,
   },
   button: {
-    backgroundColor: "#6366f1",
+    backgroundColor: "#2A6FB0",
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: "center",
@@ -73,9 +79,15 @@ export const globalStyles = StyleSheet.create({
     fontWeight: "bold",
   },
   link: {
-    color: "#6366f1",
+    color: "#09a5ed",
     textDecorationLine: "none",
     fontSize: 16,
     fontWeight: "bold",
+  },
+  logo: {
+    width: 150,
+    height: 150,
+    marginBottom: 16,
+    backgroundColor: "transparent",
   },
 });
