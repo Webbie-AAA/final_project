@@ -1,41 +1,65 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
+import SubCategoryCard from '@/components/SubCategoryCard';
+import { router } from 'expo-router';
+
+type SubCategory = {
+  subcategory_id: number;
+  name: string;
+};
 
 type CategoryCardProps = {
   name: string;
-  onPress: () => void;
+  subcategories: SubCategory[];
 };
 
-export default function CategoryCard({
-  name,
-  onPress,
-}: CategoryCardProps) {
+export default function CategoryCard({name, subcategories,}: CategoryCardProps) {
+  
   return (
-    <Pressable style={styles.container} onPress={onPress}>
-      <ThemedText style={styles.title}>{name}</ThemedText>
-      <ThemedText style={styles.title}>›</ThemedText>
-    </Pressable>
+    <View style={styles.container}>
+      <ThemedText style={styles.title}>
+        {name}
+      </ThemedText>
+
+      <View style={styles.subcategories}>
+        {subcategories.map((subcategory) => (
+          <SubCategoryCard
+            key={subcategory.subcategory_id}
+            name={subcategory.name}
+            onPress={() =>
+              router.push({
+                pathname: '/subcategory/[id]',
+                params: {
+                  id: subcategory.subcategory_id,
+                  name: subcategory.name,
+                },
+              })
+            }
+          />
+        ))}
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
-    marginBottom: 16,
-    padding: 20,
     backgroundColor: 'white',
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    shadowColor: 'blue',
-    elevation: 2,
+    borderColor: '#D0D0D0',
+    padding: 12,
+    marginBottom: 16,
   },
   title: {
     fontSize: 20,
     fontWeight: '600',
     color: 'black',
+    marginBottom: 16,
+  },
+  subcategories: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
   },
 });
