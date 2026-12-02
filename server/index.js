@@ -4,6 +4,7 @@ const cors = require("cors")
 const authRoutes = require("./routes/authRoutes")
 const categoryRoutes = require('./routes/categoryRoutes')
 const subcategoryRoutes = require('./routes/subcategoryRoutes')
+const taskRoutes = require('./routes/taskRoutes')
 
 require("dotenv").config()
 
@@ -14,6 +15,7 @@ app.use(express.json())
 
 app.use("/categories", categoryRoutes)
 app.use("/subcategories", subcategoryRoutes)
+app.use("/tasks", taskRoutes)
 
 const PORT = process.env.PORT
 

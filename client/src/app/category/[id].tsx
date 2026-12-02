@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState, useEffect } from 'react';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { getSubcategories } from '@/services/subcategoryService';
 import SubCategoryCard from '@/components/SubCategoryCard';
 
@@ -35,7 +35,15 @@ export default function SubCategoryScreen() {
           <SubCategoryCard
             key={subcategory.subcategory_id}
             name={subcategory.name}
-            onPress={() => console.log(subcategory.subcategory_id)}
+            onPress={() =>
+              router.push({
+                pathname: '/subcategory/[id]',
+                params: {
+                  id: subcategory.subcategory_id,
+                  name: subcategory.name,
+                },
+              })
+            }
           />
         ))}
       </ScrollView>

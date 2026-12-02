@@ -26,6 +26,14 @@ export default function RootLayout() {
         }}
       />
 
+      <Stack.Screen
+        name="subcategory/[id]"
+        options={{
+          headerShown: true,
+          headerTransparent: false,
+        }}
+      />
+
     </Stack>
 
     
