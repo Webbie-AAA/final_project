@@ -36,7 +36,7 @@ export default function HomeScreen() {
           <ThemedText type="title" style={globalStyles.title}>
             Welcome to Time Tide
           </ThemedText>
-
+          
           <ThemedText type="subtitle" style={globalStyles.subtitle}>
             Want to get started? {"\n"} Create an account or log in to continue.
           </ThemedText>
@@ -50,6 +50,7 @@ export default function HomeScreen() {
             title="Log In"
             onPress={() => router.push("/login")}
           />
+
         </ThemedView>
       </SafeAreaView>
     </ThemedView>
