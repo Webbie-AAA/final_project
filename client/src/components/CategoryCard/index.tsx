@@ -1,7 +1,8 @@
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet,Pressable } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import SubCategoryCard from '@/components/SubCategoryCard';
 import { router } from 'expo-router';
+import OptionsMenu from '@/components/OptionsMenu';
 
 type SubCategory = {
   subcategory_id: number;
@@ -14,12 +15,19 @@ type CategoryCardProps = {
 };
 
 export default function CategoryCard({name, subcategories,}: CategoryCardProps) {
-  
+
   return (
     <View style={styles.container}>
-      <ThemedText style={styles.title}>
-        {name}
-      </ThemedText>
+      <View style={styles.header}>
+        <ThemedText style={styles.title}>
+          {name}
+        </ThemedText>
+
+        <OptionsMenu
+          onEdit={() => console.log('Edit', name)}
+          onDelete={() => console.log('Delete', name)}
+        />
+      </View>
 
       <View style={styles.subcategories}>
         {subcategories.map((subcategory) => (
@@ -61,5 +69,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 10,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
   },
 });
