@@ -1,7 +1,5 @@
-import { Pressable, StyleSheet, useColorScheme } from 'react-native';
-
+import { Pressable, StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
-import { Colors, Spacing } from '@/constants/theme';
 
 type SubCategoryCardProps = {
   name: string;
@@ -12,34 +10,34 @@ export default function SubCategoryCard({
   name,
   onPress,
 }: SubCategoryCardProps) {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
   return (
-    <Pressable style={styles.card} onPress={onPress}>
-      <ThemedText style={styles.title}>
-        {name}
-      </ThemedText>
+    <Pressable style={styles.container} onPress={onPress}>
+      <ThemedText style={styles.title}>{name}</ThemedText>
+      <ThemedText style={styles.title}>›</ThemedText>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    width: '31%',
-    height: 110,
-    backgroundColor: '#E0F2FE',
+  container: {
+    width: '100%',
+    marginBottom: 12,
+    padding: 16,
+    backgroundColor: 'white',
     borderRadius: 12,
-    padding: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#BAE6FD',
+    borderColor: '#E0E0E0',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    shadowColor: 'black',
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
   },
   title: {
-    fontSize: 14,
+    fontSize: 18,
     fontWeight: '500',
-    color: '#082856',
-    textAlign: 'center',
+    color: 'black',
   },
 });

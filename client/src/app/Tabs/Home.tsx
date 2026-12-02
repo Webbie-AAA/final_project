@@ -1,44 +1,42 @@
 import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CategoryCard from "../../components/CategoryCard";
+import { getCategories } from "@/services/categoryService";
+import { useState,useEffect } from "react";
+import { router } from "expo-router";
 
 export default function HomeScreen() {
-  const categories = [
-    {
-      id: 1,
-      name: "Cleaning",
-      subcategories: [
-        { id: 1, name: "Kitchen" },
-        { id: 2, name: "Living Room" },
-        { id: 3, name: "Bedroom" },
-      ],
-    },
-    {
-      id: 2,
-      name: "Organising",
-      subcategories: [
-        { id: 4, name: "Wardrobe" },
-        { id: 5, name: "Desk" },
-      ],
-    },
-    {
-      id: 3,
-      name: "General",
-      subcategories: [
-        { id: 6, name: "Shopping" },
-        { id: 7, name: "Laundry" },
-      ],
-    },
-  ];
+  type Category = {
+  category_id: number;
+  user_id: number;
+  name: string;
+  };
+
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    getCategories()
+      .then(data => setCategories(data))
+      .catch(error => console.error(error));
+  }, []);
+
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
         {categories.map((category) => (
           <CategoryCard
-            key={category.id}
+            key={category.category_id}
             name={category.name}
-            subcategories={category.subcategories}
+            onPress={() =>
+              router.push({
+                pathname: '/category/[id]',
+                params: {
+                  id: category.category_id,
+                  name: category.name,
+                },
+              })
+            }
           />
         ))}
       </ScrollView>
