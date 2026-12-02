@@ -12,7 +12,7 @@ export async function registerUser(username: string, password: string) {
     const data = await response.json()
 
     if (!response.ok) {
-        throw new Error("Failed to register user")
+        throw new Error(data.message || data.error || "Failed to register user")
     }
 
     return data
