@@ -12,31 +12,26 @@ export default function SubCategoryCard({
 }: SubCategoryCardProps) {
   return (
     <Pressable style={styles.container} onPress={onPress}>
-      <ThemedText style={styles.title}>{name}</ThemedText>
-      <ThemedText style={styles.title}>›</ThemedText>
+      <ThemedText style={styles.title}>
+        {name}
+      </ThemedText>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
-    marginBottom: 12,
-    padding: 16,
-    backgroundColor: 'white',
+    flexBasis: '30%',
+    flexGrow: 1,
+    minHeight: 90,
+    backgroundColor: '#F5F5F5',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    shadowColor: 'black',
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 2,
+    borderColor: '#D0D0D0',
+    padding: 10,
   },
   title: {
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: '500',
     color: 'black',
   },

@@ -1,25 +1,56 @@
-import { ScrollView, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import CategoryCard from "../../components/CategoryCard";
-import { getCategories } from "@/services/categoryService";
-import { useState,useEffect } from "react";
-import { router } from "expo-router";
+import { ScrollView, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import CategoryCard from '../../components/CategoryCard';
+import { getCategories } from '@/services/categoryService';
+import { getSubcategories } from '@/services/subcategoryService';
+import { useState, useEffect } from 'react';
 
-export default function HomeScreen() {
-  type Category = {
+type SubCategory = {
+  subcategory_id: number;
   category_id: number;
   user_id: number;
   name: string;
-  };
+};
+
+type Category = {
+  category_id: number;
+  user_id: number;
+  name: string;
+  subcategories: SubCategory[];
+};
+
+export default function HomeScreen() {
 
   const [categories, setCategories] = useState<Category[]>([]);
 
   useEffect(() => {
-    getCategories()
-      .then(data => setCategories(data))
-      .catch(error => console.error(error));
-  }, []);
+    async function loadCategories() {
+      try {
+        const data = await getCategories();
 
+        const categoriesWithSubcategories = [];
+
+        for (let i = 0; i < data.length; i++) {
+        const category = data[i];
+
+        const subcategories = await getSubcategories(
+          String(category.category_id)
+        );
+
+        categoriesWithSubcategories.push({
+          ...category,
+          subcategories: subcategories
+        });
+      }
+
+        setCategories(categoriesWithSubcategories);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    loadCategories();
+  }, []);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -28,15 +59,7 @@ export default function HomeScreen() {
           <CategoryCard
             key={category.category_id}
             name={category.name}
-            onPress={() =>
-              router.push({
-                pathname: '/category/[id]',
-                params: {
-                  id: category.category_id,
-                  name: category.name,
-                },
-              })
-            }
+            subcategories={category.subcategories}
           />
         ))}
       </ScrollView>
