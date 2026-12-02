@@ -18,7 +18,8 @@ export const globalStyles = StyleSheet.create({
     gap: Spacing.four,
   },
   code: {
-    textTransform: "lowercase",
+      textTransform: "lowercase",
+      fontFamily: "monospace",
     color: "#6ac2f1",
     fontSize: 14,
   },
