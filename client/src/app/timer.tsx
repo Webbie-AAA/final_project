@@ -1,15 +1,15 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 
-const practice = () => {
+const timer = () => {
   return (
     <View>
-      <Text>practice</Text>
+      <Text>timer</Text>
     </View>
   )
 }
 
-export default practice
+export default timer
 
 const styles = StyleSheet.create({})
 
