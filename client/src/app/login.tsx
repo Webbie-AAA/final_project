@@ -20,12 +20,20 @@ export default function Login() {
     const [password, setPassword] = useState('')
 
     const scheme = useColorScheme()
-    const isDark = scheme === 'dark'
+  
+    console.log('Current scheme:', scheme)
+        
+    const [isDark, setIsDark] = useState(scheme === 'dark')
+
     const theme = Colors[isDark ? 'dark' : 'light']
 
     const toggleTheme = (value: boolean) => {
+        setIsDark(value)
+
+    if (typeof Appearance.setColorScheme === 'function') {
         Appearance.setColorScheme(value ? 'dark' : 'light')
     }
+}
 
     const isValid = username.trim().length > 0 && password.length > 0
 
@@ -68,7 +76,10 @@ export default function Login() {
                 placeholder="Username"
                 placeholderTextColor={theme.textSecondary}
                 value={username}
-                onChangeText={setUsername}
+                onChangeText={(text) => {
+    console.log('Username:', text)
+    setUsername(text)
+}}
                 autoCapitalize="none"
                 autoComplete="username"
                 accessibilityLabel='Username'
@@ -109,7 +120,7 @@ export default function Login() {
             <Pressable onPress={() => router.push('/register')}>
                 <Text style={globalStyles.link}>Register</Text>
             </Pressable>
-        </View>
-        </TouchableWithoutFeedback>
+        </View></TouchableWithoutFeedback>
+   
     )
 }
