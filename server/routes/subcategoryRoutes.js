@@ -8,5 +8,6 @@ const subcategoryController = require('../controllers/subcategoryController')
 
 router.get('/:id', subcategoryController.getSubcategories)
 router.patch('/:id', subcategoryController.updateSubcategory)
+router.delete('/:id', subcategoryController.deleteSubcategory)
 
 module.exports = router

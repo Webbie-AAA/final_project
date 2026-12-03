@@ -36,3 +36,20 @@ export async function updateSubcategory(subcategoryId: string, name: string) {
 
     return await response.json()
 }
+
+export async function deleteSubcategory(subcategoryId: string) {
+    const token = await SecureStore.getItemAsync('token');
+
+    const response = await fetch(`${API_URL}/subcategories/${subcategoryId}`, {
+        method: 'DELETE',
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to delete subcategory');
+    }
+
+    return await response.json();
+}

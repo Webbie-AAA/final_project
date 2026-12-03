@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View, Pressable } from 'react-native'
 import React from 'react'
 import Timer from '@/components/Timer'
+import TimerButton from '@/components/TimerButton'
 import { globalStyles } from '@/styles/globalStyles'
 
 const DATA = {
@@ -13,10 +14,13 @@ const timer = () => {
   return (
     <View style={styles.container}>
       <Timer 
-     
-      interval={DATA.timer}/> 
-      <Text >Timer</Text>
-      
+      interval={DATA.timer}
+      /> 
+      <TimerButton
+      title='start'
+      color='#50D167'
+      background='#1B361F'
+      />
     </View>
   )
 }
@@ -27,18 +31,12 @@ const styles = StyleSheet.create({
      
     container : {
         flex: 1,
-        backgroundColor: '#89CFF0',
-        alignItems: 'center'
-
+        backgroundColor: '#2A6FB0',
+        alignItems: 'center',
+        paddingTop: 140,
 
     },
-    timer: {
-        color: 'white',
-        fontSize: 108,
-
-        
-
-    }
+    
 })
 
 //rnfes to make React Native boiler template

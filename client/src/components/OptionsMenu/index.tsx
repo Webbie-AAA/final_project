@@ -47,10 +47,15 @@ export default function OptionsMenu({onEdit,onDelete,}: OptionsMenuProps) {
             { top: position.y, left: position.x },
           ]}
         >
-          <Pressable onPress={() => {
-            setMenuVisible(false);
-            onEdit();
-          }}>
+          <Pressable
+            onPress={() => {
+              setMenuVisible(false);
+
+              setTimeout(() => {
+                onEdit();
+              }, 300);
+            }}
+          >
             <ThemedText style={styles.option}>Edit</ThemedText>
           </Pressable>
 
