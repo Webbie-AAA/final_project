@@ -46,7 +46,7 @@ documents.append(f'Your most completed category is {top_category} '
 
 model = SentenceTransformer('all-MiniLM-L6-v2')
 doc_embeddings = model.encode(documents)
-client = OpenAI(api_key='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')
+client = OpenAI(api_key=)
 
 st.title('Practise')
 user_question = st.chat_input('Ask a question...')
