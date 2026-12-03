@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import {
   Text,
   TextInput,
@@ -13,8 +13,10 @@ import { globalStyles } from "../styles/globalStyles";
 import { registerUser } from "../services/authService";
 import CustomButton from "../components/CustomButton";
 import { ThemedView } from "@/components/themed-view";
+import { UserContext } from "@/contexts/UserContext";
 
 export default function Register() {
+  const {register} = useContext(UserContext)
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -34,8 +36,7 @@ export default function Register() {
     setLoading(true);
 
     try {
-      await registerUser(username, password);
-      Alert.alert("Success", "User registered successfully");
+      await register(username, password);
       router.replace("/Tabs/Home");
     } catch (error) {
       console.error("Registration error:", error);

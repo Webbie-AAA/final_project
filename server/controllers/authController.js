@@ -1,4 +1,5 @@
 const bcrypt = require('bcrypt')
+const jwt = require('jsonwebtoken')
 const User = require('../models/User')
 
 async function register(req, res) {
@@ -25,11 +26,45 @@ async function register(req, res) {
 
         const user = await User.createUser(username, passwordHash)
 
-        return res.status(201).json({ message: 'User registered successfully', user })
+        return res.status(201).json({ 
+            message: 'User registered successfully', 
+            user: {user_id: user.user_id, username: user.username},
+         })
     } catch (error) {
         console.error(error)
         return res.status(500).json({ message: 'Internal server error' })
     }
 }
 
-module.exports = { register }
+async function login(req, res){
+    const {username, password} = req.body;
+    try{
+       const user = await User.findByUsername(username);
+       if(!user) {
+            return res.status(401).json({message: 'Invalid credentials'})
+       }
+       const match = await bcrypt.compare( password, user.password)
+       if (!match){
+        return res.status(401).json({message: 'Invalid credentials'})
+       }
+
+     
+        const token = jwt.sign(
+            {user_id: user.user_id},
+            process.env.JWT_SECRET,
+            {expiresIn: '7d'}
+        )
+
+      
+        return res.status(200).json({
+            token,
+            user: {user_id: user.user_id, username: user.username}
+        })    
+              
+       
+    }catch(err){
+        res.status(500).json({error: err.message})
+    }
+}
+
+module.exports = { register, login }

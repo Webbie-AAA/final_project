@@ -7,6 +7,7 @@ import { ThemedView } from "@/components/themed-view";
 import CustomButton from "../components/CustomButton";
 import { globalStyles } from "../styles/globalStyles";
 
+
 function getDevMenuHint() {
   if (Platform.OS === "web") {
     return <ThemedText type="small">use browser devtools</ThemedText>;
