@@ -41,6 +41,11 @@ export default function RootLayout() {
         }}
       />
 
+      <Stack.Screen
+        name="timer"
+        options={{headerShown: true}}
+      />
+
     </Stack>
     </UserProvider>
 

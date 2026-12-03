@@ -7,6 +7,7 @@ import { ThemedView } from "@/components/themed-view";
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
 import CustomButton from "../components/CustomButton";
 import { globalStyles } from "../styles/globalStyles";
+import Timer from '@/components/Timer'
 
 
 function getDevMenuHint() {
@@ -36,6 +37,8 @@ export default function HomeScreen() {
           <ThemedText type="title" style={globalStyles.title}>
             Welcome to Time Tide
           </ThemedText>
+
+      
           
           <ThemedText type="subtitle" style={globalStyles.subtitle}>
             Want to get started? {"\n"} Create an account or log in to continue.
