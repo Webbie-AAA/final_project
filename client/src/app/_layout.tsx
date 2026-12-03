@@ -24,7 +24,29 @@ export default function RootLayout() {
         name="Tabs"
         options={{ headerShown: false }}
       />
+
+      <Stack.Screen
+        name="category/[id]"
+        options={{
+          headerShown: true,
+          headerTransparent: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="subcategory/[id]"
+        options={{
+          headerShown: true,
+          headerTransparent: false,
+        }}
+      />
+
     </Stack>
+<<<<<<< HEAD
     </UserProvider>
+=======
+
+    
+>>>>>>> origin/nathan_dev
   );
 }
