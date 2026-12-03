@@ -1,35 +1,200 @@
+import { Color } from 'expo-router';
 import { useState } from 'react'
-import {View, Text, TextInput, Pressable, ScrollView, Button, FlatList, KeyboardAvoidingView, Platform, TouchableOpacity} from "react-native"
+import {View, Text, TextInput, Pressable, ScrollView, Button, FlatList, KeyboardAvoidingView, Platform, TouchableOpacity, StyleSheet} from "react-native"
 
 export default function App(){
     const [question, setQuestion] = useState("")
-    const [answer, setAnswer] = useState("")
+    const [messages, setMessages] = useState<{ text: string; sender: "user" | "bot" }[]>([])
+    const [loading, setLoading] = useState(false)
     const sendMessage = async () => {
-        const response = await fetch(`http://127.0.0.1:3005/chat/question`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: question}, {answer: answer})})
-        const data = await response.json()
-        console.log(data);
-        console.log(data.answer);
-        console.log(answer);
-        setAnswer(data.answer)
+        const userQuestion = question
+        setMessages(previous => [...previous, { text: userQuestion, sender:"user" }])
+        setQuestion("")
+        setLoading(true)
+        try {
+            const response = await fetch(`http://127.0.0.1:3005/chat/question`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: userQuestion})})
+            const data = await response.json()
+            setMessages(previous => [...previous, { text: data.answer, sender: "bot" }])
+        } catch(error){
+            console.error(error)
+        } finally {
+            setLoading(false)}
     }
 
     return (
-        <View>
-            <Text style = {{ fontSize: 25, fontWeight: "bold"}}>
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={styles.container}>
+        <View style={styles.header}>
+            <Text style = {styles.title}>
                 Household Assistant
             </Text>
-            <Text style = {{ marginTop: 20 }}>
-                Hello! How can I help you today?
-            </Text>
-            <TextInput placeholder='Ask a question...' value={question} onChangeText={setQuestion}></TextInput>
-            <TouchableOpacity onPress={sendMessage}>
-                <Text>
-                    Send
-                </Text>
-            </TouchableOpacity>
-            <Text>
-                {answer}
+            <Text style = {styles.subtitle}>
+                Your personal wellbeing helper and organiser
             </Text>
         </View>
-    )
+    <ScrollView style={styles.chatArea} contentContainerStyle={styles.messagesContainer} keyboardShouldPersistTaps="handled">
+        {messages.length === 0 && (
+          <View style={styles.welcome}>
+            <Text style={styles.welcomeTitle}>
+              Hello!
+            </Text>
+            <Text style={styles.welcomeText}>
+              How can I help you today?
+            </Text>
+          </View>
+        )}
+
+        {messages.map((message, index) => (
+          <View
+            key={index}
+            style={[
+              styles.messageBubble,
+              message.sender === "user"
+                ? styles.userBubble
+                : styles.botBubble
+            ]}
+          >
+            <Text style={styles.messageText}>
+              {message.text}
+            </Text>
+          </View>
+        ))}
+
+        {loading && (
+          <Text style={styles.loadingText}>
+            Thinking...
+          </Text>
+        )}
+      </ScrollView>
+
+      <View style={styles.inputContainer}>
+        <TextInput style={styles.input} placeholder="Ask a question..." value={question} onChangeText={setQuestion}/>
+        <Pressable style={styles.sendButton} onPress={sendMessage} disabled={loading || !question.trim()}>
+          <Text style={styles.sendIcon}>➤</Text>
+        </Pressable>
+      </View>
+    </KeyboardAvoidingView>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#F5F6FA"
+  },
+
+  header: {
+    paddingTop: 20,
+    paddingBottom: 20,
+    paddingHorizontal: 20,
+    backgroundColor: "#FFFFFF",
+    borderBottomWidth: 1,
+    borderBottomColor: "#E5E5E5"
+  },
+
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "#222"
+  },
+
+  subtitle: {
+    fontSize: 14,
+    color: "#777",
+    marginTop: 5
+  },
+
+  chatArea: {
+    flex: 1
+  },
+
+  messagesContainer: {
+    padding: 20,
+    flexGrow: 1,
+    justifyContent: "flex-end"
+  },
+
+  welcome: {
+    alignItems: "center",
+    marginTop: 80
+  },
+
+  welcomeTitle: {
+    fontSize: 26,
+    fontWeight: "bold",
+    marginBottom: 10
+  },
+
+  welcomeText: {
+    fontSize: 16,
+    color: "#777"
+  },
+
+  messageBubble: {
+    padding: 14,
+    borderRadius: 18,
+    marginBottom: 12,
+    maxWidth: "85%"
+  },
+
+  userBubble: {
+    backgroundColor: "#356AE6",
+    alignSelf: "flex-end",
+    borderBottomRightRadius: 4
+  },
+
+  botBubble: {
+    backgroundColor: "#FFFFFF",
+    alignSelf: "flex-start",
+    borderBottomLeftRadius: 4
+  },
+
+  messageText: {
+    fontSize: 15,
+    color: "black",
+    lineHeight: 22
+  },
+
+  loadingText: {
+    color: "#888",
+    marginBottom: 12,
+    fontStyle: "italic"
+  },
+
+  inputContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+    padding: 12,
+    borderTopWidth: 1,
+    borderTopColor: "#E5E5E5"
+  },
+
+  input: {
+    flex: 1,
+    backgroundColor: "#F1F2F6",
+    borderRadius: 25,
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    fontSize: 15,
+    maxHeight: 100,
+    color: "#222"
+  },
+
+  sendButton: {
+    backgroundColor: "#356AE6",
+    width: 45,
+    height: 45,
+    borderRadius: 25,
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: 10
+  },
+
+  sendIcon: {
+    color: "#FFFFFF",
+    fontSize: 22,
+    fontWeight: "bold"
+  }
+});

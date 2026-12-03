@@ -22,8 +22,8 @@ class ChatRequest(BaseModel):
 @app.post("/chat/question")
 async def chat(req: ChatRequest):
     answer = ask_chatbot(req.question)
-    return {"Question:": req.question,
-            "Answer": answer}
+    return {"question:": req.question,
+            "answer": answer}
 
 @app.get("/chat")
 async def home():
