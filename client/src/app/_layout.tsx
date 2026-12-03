@@ -42,11 +42,6 @@ export default function RootLayout() {
       />
 
     </Stack>
-<<<<<<< HEAD
     </UserProvider>
-=======
-
-    
->>>>>>> origin/nathan_dev
   );
 }
