@@ -1,6 +1,5 @@
-import { Color } from 'expo-router';
 import { useState } from 'react'
-import {View, Text, TextInput, Pressable, ScrollView, Button, FlatList, KeyboardAvoidingView, Platform, TouchableOpacity, StyleSheet} from "react-native"
+import {View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, StyleSheet} from "react-native"
 
 export default function App(){
     const [question, setQuestion] = useState("")
@@ -35,37 +34,26 @@ export default function App(){
         </View>
     <ScrollView style={styles.chatArea} contentContainerStyle={styles.messagesContainer} keyboardShouldPersistTaps="handled">
         {messages.length === 0 && (
-          <View style={styles.welcome}>
+        <View style={styles.welcome}>
             <Text style={styles.welcomeTitle}>
               Hello!
             </Text>
             <Text style={styles.welcomeText}>
               How can I help you today?
             </Text>
-          </View>
-        )}
-
+        </View>)}
+        
         {messages.map((message, index) => (
-          <View
-            key={index}
-            style={[
-              styles.messageBubble,
-              message.sender === "user"
-                ? styles.userBubble
-                : styles.botBubble
-            ]}
-          >
+        <View key={index} style={[styles.messageBubble, message.sender === "user"? styles.userBubble: styles.botBubble]}>
             <Text style={styles.messageText}>
               {message.text}
             </Text>
-          </View>
-        ))}
-
+        </View>))}
+        
         {loading && (
           <Text style={styles.loadingText}>
             Thinking...
-          </Text>
-        )}
+          </Text>)}
       </ScrollView>
 
       <View style={styles.inputContainer}>
