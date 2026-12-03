@@ -3,11 +3,6 @@
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
  */
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> 76460bcaf9ffa5e00eeb9fe1592f4025d07db004
 import { Platform } from 'react-native';
 
 export const Colors = {
