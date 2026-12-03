@@ -39,4 +39,18 @@ async function deleteCategory(req, res) {
     }
 }
 
+async function deleteCategory(req, res) {
+    try {
+        const { id } = req.params
+        const userId = req.user.user_id
+
+        const category = await Category.deleteCategory(id, userId)
+
+        res.json(category)
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ message: 'Failed to delete category' })
+    }
+}
+
 module.exports = { getCategories,updateCategory,deleteCategory }

@@ -1,4 +1,4 @@
-import { View, StyleSheet, ScrollView, useWindowDimensions } from 'react-native';
+import { View, StyleSheet, ScrollView, useWindowDimensions,Alert } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import SubCategoryCard from '@/components/SubCategoryCard';
 import { router } from 'expo-router';
@@ -16,13 +16,17 @@ type CategoryCardProps = {
   name: string;
   subcategories: SubCategory[];
   onUpdate: (categoryId: number, newName: string) => void;
+  onDelete: (categoryId: number) => void;
 };
+
+
 
 export default function CategoryCard({
   categoryId,
   name,
   subcategories,
-  onUpdate
+  onUpdate,
+  onDelete
 }: CategoryCardProps) {
   const [editVisible, setEditVisible] = useState(false);
 
@@ -30,6 +34,24 @@ export default function CategoryCard({
   const pageWidth = width - 58;
   const cardWidth = (pageWidth - 12) / 2;
   const [activeIndex, setActiveIndex] = useState(0);
+
+  function confirmDelete() {
+  Alert.alert(
+    'Delete category',
+    `Are you sure you want to delete "${name}"?`,
+    [
+      {
+        text: 'Cancel',
+        style: 'cancel'
+      },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => onDelete(categoryId)
+      }
+    ]
+  );
+}
 
   return (
     <View style={styles.container}>
@@ -40,7 +62,7 @@ export default function CategoryCard({
 
         <OptionsMenu
           onEdit={() => setEditVisible(true)}
-          onDelete={() => console.log('Delete', name)}
+          onDelete={confirmDelete}
         />
       </View>
 

@@ -33,4 +33,18 @@ async function updateSubcategory(req, res) {
     }
 }
 
-module.exports = { getSubcategories, updateSubcategory }
+async function deleteSubcategory(req, res) {
+    try {
+        const { id } = req.params
+        const userId = req.user.user_id
+
+        const subcategory = await SubCategory.deleteSubcategory(id, userId)
+
+        res.json(subcategory)
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ message: 'Failed to delete subcategory' })
+    }
+}
+
+module.exports = { getSubcategories, updateSubcategory,deleteSubcategory }

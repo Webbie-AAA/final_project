@@ -12,6 +12,19 @@ class SubCategory {
         [name, subcategoryId, userId])
 
     return result.rows[0]
+    }
+
+    static async deleteCategory(categoryId, userId) {
+    const result = await db.query(
+        `DELETE FROM categories WHERE category_id = $1 AND user_id = $2 RETURNING *`,[categoryId, userId]
+    )
+
+    return result.rows[0]
+    }
+    static async deleteSubcategory(subcategoryId, userId) {
+    const result = await db.query(`DELETE FROM subcategories WHERE subcategory_id = $1 AND user_id = $2 RETURNING *`,[subcategoryId, userId])
+
+    return result.rows[0]
 }
 }
 
