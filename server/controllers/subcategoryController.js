@@ -3,13 +3,48 @@ const SubCategory = require('../models/SubCategory')
 async function getSubcategories(req, res) {
     try {
         const categoryId = req.params.id
-        const subcategories = await SubCategory.getByCategoryId(categoryId)
+        const userId = req.user.user_id
+
+        const subcategories = await SubCategory.getByCategoryId(
+            categoryId, userId
+        )
 
         res.json(subcategories)
     } catch (error) {
         console.error(error)
-        res.status(500).json({ message: 'Failed to get subcategories' })
+        res.status(500).json({
+            message: 'Failed to get subcategories'
+        })
     }
 }
 
-module.exports = { getSubcategories }
+async function updateSubcategory(req, res) {
+    try {
+        const { id } = req.params
+        const { name } = req.body
+        const userId = req.user.user_id
+
+        const subcategory = await SubCategory.updateName(id, name, userId)
+
+        res.json(subcategory)
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ message: 'Failed to update subcategory' })
+    }
+}
+
+async function deleteSubcategory(req, res) {
+    try {
+        const { id } = req.params
+        const userId = req.user.user_id
+
+        const subcategory = await SubCategory.deleteSubcategory(id, userId)
+
+        res.json(subcategory)
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ message: 'Failed to delete subcategory' })
+    }
+}
+
+module.exports = { getSubcategories, updateSubcategory,deleteSubcategory }

@@ -3,15 +3,20 @@ import { ThemedText } from '@/components/themed-text';
 
 type SubCategoryCardProps = {
   name: string;
+  width: number;
   onPress: () => void;
 };
 
 export default function SubCategoryCard({
   name,
+  width,
   onPress,
 }: SubCategoryCardProps) {
   return (
-    <Pressable style={styles.container} onPress={onPress}>
+    <Pressable
+      style={[styles.container, { width }]}
+      onPress={onPress}
+    >
       <ThemedText style={styles.title}>
         {name}
       </ThemedText>
@@ -21,9 +26,7 @@ export default function SubCategoryCard({
 
 const styles = StyleSheet.create({
   container: {
-    flexBasis: '30%',
-    flexGrow: 1,
-    minHeight: 90,
+    height: 120,
     backgroundColor: '#F5F5F5',
     borderRadius: 12,
     borderWidth: 1,

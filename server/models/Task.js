@@ -1,7 +1,7 @@
 const db = require('../database/connect')
 
 class Task {
-    static async getBySubcategoryId(subcategoryId) {
+    static async getBySubcategoryId(subcategoryId, userId) {
         const result = await db.query(
             `SELECT tasks.*,
 
@@ -41,7 +41,7 @@ class Task {
 
             FROM tasks
             WHERE subcategory_id = $1 AND user_id = $2`,
-            [subcategoryId, 2]
+            [subcategoryId, userId]
         )
 
         return result.rows
