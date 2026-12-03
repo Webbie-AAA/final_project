@@ -1,8 +1,10 @@
-import { View, StyleSheet,Pressable } from 'react-native';
+import { View, StyleSheet, ScrollView, useWindowDimensions,Alert } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import SubCategoryCard from '@/components/SubCategoryCard';
 import { router } from 'expo-router';
 import OptionsMenu from '@/components/OptionsMenu';
+import EditNameModal from '../EditNameModal';
+import { useState } from 'react';
 
 type SubCategory = {
   subcategory_id: number;
@@ -10,11 +12,46 @@ type SubCategory = {
 };
 
 type CategoryCardProps = {
+  categoryId: number;
   name: string;
   subcategories: SubCategory[];
+  onUpdate: (categoryId: number, newName: string) => void;
+  onDelete: (categoryId: number) => void;
 };
 
-export default function CategoryCard({name, subcategories,}: CategoryCardProps) {
+
+
+export default function CategoryCard({
+  categoryId,
+  name,
+  subcategories,
+  onUpdate,
+  onDelete
+}: CategoryCardProps) {
+  const [editVisible, setEditVisible] = useState(false);
+
+  const { width } = useWindowDimensions();
+  const pageWidth = width - 58;
+  const cardWidth = (pageWidth - 12) / 2;
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  function confirmDelete() {
+  Alert.alert(
+    'Delete category',
+    `Are you sure you want to delete "${name}"?`,
+    [
+      {
+        text: 'Cancel',
+        style: 'cancel'
+      },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => onDelete(categoryId)
+      }
+    ]
+  );
+}
 
   return (
     <View style={styles.container}>
@@ -24,16 +61,30 @@ export default function CategoryCard({name, subcategories,}: CategoryCardProps) 
         </ThemedText>
 
         <OptionsMenu
-          onEdit={() => console.log('Edit', name)}
-          onDelete={() => console.log('Delete', name)}
+          onEdit={() => setEditVisible(true)}
+          onDelete={confirmDelete}
         />
       </View>
 
-      <View style={styles.subcategories}>
+      <ScrollView
+        horizontal
+        snapToInterval={cardWidth + 12}
+        decelerationRate="fast"
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.subcategories}
+        onScroll={(event) => {
+          const scrollPosition = event.nativeEvent.contentOffset.x;
+          const index = Math.round(scrollPosition / (cardWidth + 12));
+
+          setActiveIndex(index);
+        }}
+        scrollEventThrottle={16}
+      >
         {subcategories.map((subcategory) => (
           <SubCategoryCard
             key={subcategory.subcategory_id}
             name={subcategory.name}
+            width={cardWidth}
             onPress={() =>
               router.push({
                 pathname: '/subcategory/[id]',
@@ -45,7 +96,32 @@ export default function CategoryCard({name, subcategories,}: CategoryCardProps) 
             }
           />
         ))}
-      </View>
+      </ScrollView>
+      
+      {subcategories.length > 2 && (
+        <View style={styles.pagination}>
+          {subcategories.slice(0, -1).map((subcategory, index) => (
+            <View
+              key={subcategory.subcategory_id}
+              style={[
+                styles.dot,
+                activeIndex === index && styles.activeDot
+              ]}
+            />
+          ))}
+        </View>
+      )}
+
+      <EditNameModal
+        visible={editVisible}
+        name={name}
+        onClose={() => setEditVisible(false)}
+        onSave={(newName) => {
+          onUpdate(categoryId, newName);
+          setEditVisible(false);
+        }}
+      />
+
     </View>
   );
 }
@@ -66,9 +142,25 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   subcategories: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
+  flexDirection: 'row',
+  gap: 12,
+  },
+  pagination: {
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'center',
+  gap: 6,
+  marginTop: 12,
+  },
+  dot: {
+  width: 6,
+  height: 6,
+  borderRadius: 3,
+  backgroundColor: '#D1D5DB',
+  },
+  activeDot: {
+    width: 18,
+    backgroundColor: '#6B7280',
   },
   header: {
     flexDirection: 'row',

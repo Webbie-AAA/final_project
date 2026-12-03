@@ -1,9 +1,12 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CategoryCard from '../../components/CategoryCard';
-import { getCategories } from '@/services/categoryService';
 import { getSubcategories } from '@/services/subcategoryService';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext,useCallback } from 'react';
+import { UserContext } from '@/contexts/UserContext';
+import { getCategories, updateCategory,deleteCategory } from '@/services/categoryService';
+import { Alert } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 
 type SubCategory = {
   subcategory_id: number;
@@ -20,46 +23,88 @@ type Category = {
 };
 
 export default function HomeScreen() {
+  const { user } = useContext(UserContext);
 
   const [categories, setCategories] = useState<Category[]>([]);
 
-  useEffect(() => {
+  useFocusEffect(
+  useCallback(() => {
     async function loadCategories() {
       try {
         const data = await getCategories();
-
         const categoriesWithSubcategories = [];
 
         for (let i = 0; i < data.length; i++) {
-        const category = data[i];
+          const category = data[i];
 
-        const subcategories = await getSubcategories(
-          String(category.category_id)
-        );
+          const subcategories = await getSubcategories(
+            String(category.category_id)
+          );
 
-        categoriesWithSubcategories.push({
-          ...category,
-          subcategories: subcategories
-        });
-      }
+          categoriesWithSubcategories.push({
+            ...category,
+            subcategories: subcategories
+          });
+        }
 
         setCategories(categoriesWithSubcategories);
+
       } catch (error) {
         console.error(error);
       }
     }
 
     loadCategories();
-  }, []);
+  }, [])
+);
+
+
+  async function handleUpdateCategory(categoryId: number, newName: string) {
+ 
+    try {
+    await updateCategory(categoryId, newName);
+
+    setCategories(categories.map(category => {
+      if (category.category_id === categoryId) {
+
+        return { ...category, name: newName };
+      }
+
+      return category;
+      }));
+
+      } catch (error) {
+        console.error(error);
+        Alert.alert('Error', 'Failed to update category');
+      }
+    }
+
+    async function handleDeleteCategory(categoryId: number) {
+      try {
+        await deleteCategory(categoryId);
+
+        setCategories(categories.filter(category =>
+          category.category_id !== categoryId
+        ));
+
+      } catch (error) {
+        console.error(error);
+        Alert.alert('Error', 'Failed to delete category');
+      }
+    }
+
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
-        {categories.map((category) => (
+        {categories.map(category => (
           <CategoryCard
             key={category.category_id}
+            categoryId={category.category_id}
             name={category.name}
             subcategories={category.subcategories}
+            onUpdate={handleUpdateCategory}
+            onDelete={handleDeleteCategory}
           />
         ))}
       </ScrollView>

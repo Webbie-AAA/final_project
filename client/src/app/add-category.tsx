@@ -1,0 +1,47 @@
+import { useState } from "react"
+import { Text, TextInput, Alert, } from "react-native"
+import { router } from "expo-router"
+import { ThemedView } from "../components/themed-view"
+import CustomButton from "../components/CustomButton"
+import { globalStyles } from "../styles/globalStyles"
+
+export default function AddCategory() {
+    const [categoryName, setCategoryName] = useState("")
+    const [loading, setLoading] = useState(false)
+
+    async function handleAddCategory() {
+        if (!categoryName) {
+            Alert.alert("Error", "Category name cannot be empty.")
+            return
+        }
+
+        setLoading(true)
+
+        try {
+            Alert.alert("Success", `Category "${categoryName}" added successfully!`)
+            router.back()
+        } catch (error) {
+            Alert.alert("Error", "Failed to add category. Please try again.")
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    return (
+        <ThemedView style={globalStyles.container}>
+            <Text style={globalStyles.title}>Add Category</Text>
+            <TextInput
+                style={globalStyles.input}
+                placeholder="Enter category name"
+                value={categoryName}
+                onChangeText={setCategoryName}
+            />
+            <Text style={globalStyles.subtitle}>add a picture</Text>
+            <CustomButton
+                title="Add Category"
+                onPress={handleAddCategory}
+                loading={loading}
+            />
+        </ThemedView>
+    )
+}

@@ -115,5 +115,43 @@ passwordInput: {
 eyeButton: {
   position: "absolute",
   right: 12,
-},
+    },
+    menuOverlay: {
+        flex: 1,
+        justifyContent: "flex-end",
+        alignItems: "flex-end",
+    },
+    menuBackground: {
+        position: "absolute",
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+    },
+    menuContainer: {
+        position: "absolute",
+        bottom: 100,
+        right: 20,
+        width: 220,
+        backgroundColor: "white",
+        borderRadius: 8,
+        borderWidth: 1,
+        borderColor: "#ccc",
+        padding: 12,
+        elevation: 5,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.25,
+        shadowRadius: 3.84,
+    },
+    menuItem: {
+        paddingVertical: 10,
+        paddingHorizontal: 12,
+    },
+    menuText: {
+        fontSize: 16,
+        fontWeight: "bold",
+        color: "#333",
+    }
 });
