@@ -1,11 +1,13 @@
+require('dotenv').config()
+
 const express = require("express")
 const cors = require("cors")
-require("dotenv").config()
+
 const authRoutes = require("./routes/authRoutes")
+const taskRouter = require('./routes/taskLog')
 const categoryRoutes = require('./routes/categoryRoutes')
 const subcategoryRoutes = require('./routes/subcategoryRoutes')
 const taskRoutes = require('./routes/taskRoutes')
-
 
 const app = express()
 
@@ -27,3 +29,6 @@ app.get("/", (req, res) => {
 })
 
 app.use("/auth", authRoutes)
+app.use('/task-log', taskRouter)
+
+module.exports = app;

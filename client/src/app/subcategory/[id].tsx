@@ -41,6 +41,7 @@ export default function TaskScreen() {
       <Stack.Screen options={{ title: name }} />
 
       <ScrollView>
+
         {tasks.map((task) => (
             <TaskCard
                 key={task.task_id}

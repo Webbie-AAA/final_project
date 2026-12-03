@@ -1,10 +1,9 @@
 import * as Device from "expo-device";
-import { Platform, StyleSheet, Text, View } from "react-native";
+import { Platform, Image, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
 import CustomButton from "../components/CustomButton";
 import { globalStyles } from "../styles/globalStyles";
 import Timer from '@/components/Timer'
@@ -34,26 +33,33 @@ export default function HomeScreen() {
     <ThemedView style={globalStyles.container}>
       <SafeAreaView style={globalStyles.safeArea}>
         <ThemedView style={globalStyles.heroSection}>
+          <Image
+            source={require("../../assets/images/time-tide-logo.png")}
+            style={globalStyles.logo}
+            resizeMode="contain"
+          />
           <ThemedText type="title" style={globalStyles.title}>
-            Welcome to Time Tide
+            Welcome to Time Tide {"\n"}
+            <ThemedText type="code" style={globalStyles.code}>
+              Plan your day, keep the flow. {"\n"}
+            </ThemedText>
+            <ThemedText type="subtitle" style={globalStyles.subtitle}>
+              Want to get started? {"\n"} Create an account or log in to
+              continue ↓
+            </ThemedText>
           </ThemedText>
 
-      
-          
-          <ThemedText type="subtitle" style={globalStyles.subtitle}>
-            Want to get started? {"\n"} Create an account or log in to continue.
-          </ThemedText>
+          <View style={globalStyles.buttonContainer}>
+            <CustomButton
+              title="Sign Up"
+              onPress={() => router.push("/register")}
+            />
 
-          <CustomButton
-            title="Register"
-            onPress={() => router.push("/register")}
-          />
-
-          <CustomButton
-            title="Log In"
-            onPress={() => router.push("/login")}
-          />
-
+            <CustomButton
+              title="Log In"
+              onPress={() => router.push("/login")}
+            />
+          </View>
         </ThemedView>
       </SafeAreaView>
     </ThemedView>
