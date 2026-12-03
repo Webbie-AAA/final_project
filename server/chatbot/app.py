@@ -1,8 +1,13 @@
 import numpy as np
+import os
 import pandas as pd
 from openai import OpenAI
-import streamlit as st
+from dotenv import load_dotenv
+#import streamlit as st
 from sentence_transformers import SentenceTransformer
+
+load_dotenv('../.env')
+api_key = os.getenv("api_key")
 
 df = pd.read_csv('app_data.csv')
 
@@ -46,44 +51,45 @@ documents.append(f'Your most completed category is {top_category} '
 
 model = SentenceTransformer('all-MiniLM-L6-v2')
 doc_embeddings = model.encode(documents)
-client = OpenAI(api_key=)
+client = OpenAI(api_key=api_key)
 
-st.title('Practise')
-user_question = st.chat_input('Ask a question...')
+#st.title('Practise')
+#user_question = st.chat_input('Ask a question...')
 
 def cosine_similarity(a, b):
     return np.dot(a,b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
-if user_question:
-    question_emb = model.encode([user_question])[0]
-    scores = [cosine_similarity(question_emb, e) for e in doc_embeddings]
-    top_k = min(12, len(documents))
-    top_indices = np.argsort(scores)[::-1][:top_k]
-    retrieved_context = '\n' .join(documents[i] for i in top_indices)
+def ask_chatbot(user_question):
+    if user_question:
+        question_emb = model.encode([user_question])[0]
+        scores = [cosine_similarity(question_emb, e) for e in doc_embeddings]
+        top_k = min(12, len(documents))
+        top_indices = np.argsort(scores)[::-1][:top_k]
+        retrieved_context = '\n' .join(documents[i] for i in top_indices)
 
-    prompt = f'''
-    You are a helpful household task assistant. 
-    Use ONLY the context below to answer the question.
-    1. If the user mentions a mood or energy level (like tired or sad), 
-    prioritse tasks reccommended for that mood.
-    2. Check each task's last duration and add them together so that the 
-    total time does not exceed the user's available minutes.
-    3. Respond warmly and concisely
-    Context:
-    {retrieved_context}
+        prompt = f'''
+        You are a helpful household task assistant. 
+        Use ONLY the context below to answer the question.
+        1. If the user mentions a mood or energy level (like tired or sad), 
+        prioritise tasks recommended for that mood.
+        2. Check each task's last duration and add them together so that the 
+        total time does not exceed the user's available minutes.
+        3. Respond warmly and concisely
+        Context:
+        {retrieved_context}
 
-    Question:
-    {user_question}
+        Question:
+        {user_question}
 
-    If the answer is not in the context, say 'I do not know.'.
-    '''
+        If the answer is not in the context, say 'I do not know.'.
+        '''
 
-    response = client.chat.completions.create(
-        model='gpt-4.1-mini',
-        messages=[{'role': 'user', 'content': prompt}]
-    )
+        response = client.chat.completions.create(
+            model='gpt-4.1-mini',
+            messages=[{'role': 'user', 'content': prompt}]
+        )
 
-    answer = response.choices[0].message.content
-
-    st.markdown(f'**Question:** {user_question}')
-    st.markdown(f'**Answer:**  {answer}')
+        answer = response.choices[0].message.content
+        return answer
+        #st.markdown(f'**Question:** {user_question}')
+        #st.markdown(f'**Answer:**  {answer}')
