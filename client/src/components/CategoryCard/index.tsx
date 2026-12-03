@@ -3,6 +3,7 @@ import { ThemedText } from '@/components/themed-text';
 import SubCategoryCard from '@/components/SubCategoryCard';
 import { router } from 'expo-router';
 import OptionsMenu from '@/components/OptionsMenu';
+import EditNameModal from '../EditNameModal';
 import { useState } from 'react';
 
 type SubCategory = {
@@ -11,11 +12,19 @@ type SubCategory = {
 };
 
 type CategoryCardProps = {
+  categoryId: number;
   name: string;
   subcategories: SubCategory[];
+  onUpdate: (categoryId: number, newName: string) => void;
 };
 
-export default function CategoryCard({name, subcategories,}: CategoryCardProps) {
+export default function CategoryCard({
+  categoryId,
+  name,
+  subcategories,
+  onUpdate
+}: CategoryCardProps) {
+  const [editVisible, setEditVisible] = useState(false);
 
   const { width } = useWindowDimensions();
   const pageWidth = width - 58;
@@ -30,7 +39,7 @@ export default function CategoryCard({name, subcategories,}: CategoryCardProps) 
         </ThemedText>
 
         <OptionsMenu
-          onEdit={() => console.log('Edit', name)}
+          onEdit={() => setEditVisible(true)}
           onDelete={() => console.log('Delete', name)}
         />
       </View>
@@ -66,6 +75,7 @@ export default function CategoryCard({name, subcategories,}: CategoryCardProps) 
           />
         ))}
       </ScrollView>
+      
       {subcategories.length > 2 && (
         <View style={styles.pagination}>
           {subcategories.slice(0, -1).map((subcategory, index) => (
@@ -79,6 +89,17 @@ export default function CategoryCard({name, subcategories,}: CategoryCardProps) 
           ))}
         </View>
       )}
+
+      <EditNameModal
+        visible={editVisible}
+        name={name}
+        onClose={() => setEditVisible(false)}
+        onSave={(newName) => {
+          onUpdate(categoryId, newName);
+          setEditVisible(false);
+        }}
+      />
+
     </View>
   );
 }

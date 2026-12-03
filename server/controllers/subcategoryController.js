@@ -18,4 +18,19 @@ async function getSubcategories(req, res) {
     }
 }
 
-module.exports = { getSubcategories }
+async function updateSubcategory(req, res) {
+    try {
+        const { id } = req.params
+        const { name } = req.body
+        const userId = req.user.user_id
+
+        const subcategory = await SubCategory.updateName(id, name, userId)
+
+        res.json(subcategory)
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ message: 'Failed to update subcategory' })
+    }
+}
+
+module.exports = { getSubcategories, updateSubcategory }

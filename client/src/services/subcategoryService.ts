@@ -17,3 +17,22 @@ export async function getSubcategories(categoryId: string) {
 
     return await response.json()
 }
+
+export async function updateSubcategory(subcategoryId: string, name: string) {
+    const token = await SecureStore.getItemAsync('token')
+
+    const response = await fetch(`${API_URL}/subcategories/${subcategoryId}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ name })
+    })
+
+    if (!response.ok) {
+        throw new Error('Failed to update subcategory')
+    }
+
+    return await response.json()
+}
