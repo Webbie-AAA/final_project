@@ -7,5 +7,6 @@ router.use(authenticator)
 const subcategoryController = require('../controllers/subcategoryController')
 
 router.get('/:id', subcategoryController.getSubcategories)
+router.patch('/:id', subcategoryController.updateSubcategory)
 
 module.exports = router

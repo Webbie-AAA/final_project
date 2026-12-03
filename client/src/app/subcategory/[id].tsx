@@ -4,6 +4,10 @@ import { useState, useEffect } from 'react';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { getTasks } from '@/services/taskService';
 import TaskCard from '@/components/TaskCard';
+import EditNameModal from '@/components/EditNameModal';
+import { updateSubcategory } from '@/services/subcategoryService';
+import { Alert } from 'react-native';
+
 
 type Duration = {
   hours?: number;
@@ -29,6 +33,8 @@ export default function TaskScreen() {
   }>();
 
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [editVisible, setEditVisible] = useState(false);
+  const [subcategoryName, setSubcategoryName] = useState(name);
 
   useEffect(() => {
     getTasks(id)

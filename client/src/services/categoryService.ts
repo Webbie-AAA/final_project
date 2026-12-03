@@ -18,29 +18,40 @@ export async function getCategories() {
 }
 
 export async function updateCategory(categoryId: number, name: string) {
-  const response = await fetch(`${API_URL}/categories/${categoryId}`, {
-    method: 'PATCH',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ name }),
-  });
+    const token = await SecureStore.getItemAsync('token')
 
-  if (!response.ok) {
-    throw new Error('Failed to update category');
-  }
+    const response = await fetch(`${API_URL}/categories/${categoryId}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ name })
+    })
 
-  return await response.json();
+   if (!response.ok) {
+    console.log('Status:', response.status)
+    console.log('Response:', await response.text())
+
+    throw new Error('Failed to update category')
+    }
+
+    return await response.json()
 }
 
 export async function deleteCategory(categoryId: number) {
-  const response = await fetch(`${API_URL}/categories/${categoryId}`, {
-    method: 'DELETE',
-  });
+    const token = await SecureStore.getItemAsync('token')
 
-  if (!response.ok) {
-    throw new Error('Failed to delete category');
-  }
+    const response = await fetch(`${API_URL}/categories/${categoryId}`, {
+        method: 'DELETE',
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
 
-  return await response.json();
+    if (!response.ok) {
+        throw new Error('Failed to delete category')
+    }
+
+    return await response.json()
 }

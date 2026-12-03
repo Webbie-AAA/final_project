@@ -1,10 +1,11 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CategoryCard from '../../components/CategoryCard';
-import { getCategories } from '@/services/categoryService';
 import { getSubcategories } from '@/services/subcategoryService';
 import { useState, useEffect, useContext } from 'react';
 import { UserContext } from '@/contexts/UserContext';
+import { getCategories, updateCategory } from '@/services/categoryService';
+import { Alert } from 'react-native';
 
 type SubCategory = {
   subcategory_id: number;
@@ -54,14 +55,38 @@ export default function HomeScreen() {
     loadCategories();
   }, []);
 
+
+  async function handleUpdateCategory(categoryId: number, newName: string) {
+ 
+    try {
+    await updateCategory(categoryId, newName);
+
+    setCategories(categories.map(category => {
+      if (category.category_id === categoryId) {
+        
+        return { ...category, name: newName };
+      }
+
+      return category;
+      }));
+
+      } catch (error) {
+        console.error(error);
+        Alert.alert('Error', 'Failed to update category');
+      }
+    }
+
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
-        {categories.map((category) => (
+        {categories.map(category => (
           <CategoryCard
             key={category.category_id}
+            categoryId={category.category_id}
             name={category.name}
             subcategories={category.subcategories}
+            onUpdate={handleUpdateCategory}
           />
         ))}
       </ScrollView>

@@ -12,52 +12,30 @@ async function getCategories(req, res) {
 
 async function updateCategory(req, res) {
     try {
-        const id = req.params.id;
-        const name = req.body.name;
+        const { id } = req.params
+        const { name } = req.body
+        const userId = req.user.user_id
 
-        if (!name || !name.trim()) {
-            return res.status(400).json({
-                message: 'Category name is required'
-            });
-        }
+        const category = await Category.updateName(id, name, userId)
 
-        const category = await Category.updateName(id, name.trim());
-
-        if (!category) {
-            return res.status(404).json({
-                message: 'Category not found'
-            });
-        }
-
-        res.json(category);
-
+        res.json(category)
     } catch (error) {
-        console.error(error);
-        res.status(500).json({
-            message: 'Failed to update category'
-        });
+        console.error(error)
+        res.status(500).json({ message: 'Failed to update category' })
     }
 }
 
 async function deleteCategory(req, res) {
     try {
-        const id = req.params.id;
+        const { id } = req.params
+        const userId = req.user.user_id
 
-        const category = await Category.deleteCategory(id);
+        const category = await Category.deleteCategory(id, userId)
 
-        if (!category) {
-            return res.status(404).json({
-                message: 'Category not found'
-            });
-        }
-
-        res.json(category);
-
+        res.json(category)
     } catch (error) {
-        console.error(error);
-        res.status(500).json({
-            message: 'Failed to delete category'
-        });
+        console.error(error)
+        res.status(500).json({ message: 'Failed to delete category' })
     }
 }
 
