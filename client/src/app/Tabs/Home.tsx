@@ -3,7 +3,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CategoryCard from '../../components/CategoryCard';
 import { getCategories } from '@/services/categoryService';
 import { getSubcategories } from '@/services/subcategoryService';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
+import { UserContext } from '@/contexts/UserContext';
 
 type SubCategory = {
   subcategory_id: number;
@@ -20,6 +21,7 @@ type Category = {
 };
 
 export default function HomeScreen() {
+  const { user } = useContext(UserContext);
 
   const [categories, setCategories] = useState<Category[]>([]);
 
