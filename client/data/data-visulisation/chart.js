@@ -95,12 +95,12 @@ async function getMonthlyTaskData(user_id) {
 getMonthlyTaskData(2)
 
 
-async function tasksPerCategory(user_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/${user_id}`)
+async function tasksPerCategoryOverall(user_id) {
+    const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
     const data = await response.json()
 
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-    const categories = data.map(e => e.category_name)
+    const categories = [...new Set(data.map(e => e.category_name))]
     const categoriesTask = {}
     days.forEach(day => { categoriesTask[day] = {}
         categories.forEach(category => {categoriesTask[day][category] = 0})
@@ -113,4 +113,105 @@ async function tasksPerCategory(user_id) {
         const category = e.category_name
         categoriesTask[day][category] ++
     })
+
+    const datasets = categories.map(category => ({
+        label: category,
+        data: days.map(day => categoriesTask[day][category])}));
+
+
+    const ctx = document.getElementById('taskPerCatagoryPerChartOverall')
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: days, 
+            datasets: datasets
+        },
+        options: {
+        responsive: true,
+        scales: {
+            x: {
+                stacked: false
+            },
+            y: {
+                stacked: false,
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                },
+                title: {
+                    display: true,
+                    text: 'Number of Tasks'
+                }
+            }
+        }
+    }
+    })
 }
+tasksPerCategoryOverall(2)
+
+async function tasksPerCategory(user_id) {
+    const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
+    const data = await response.json()
+
+    const today = new Date()
+    const weekStart = new Date(today)
+    weekStart.setDate(today.getDate() - ((today.getDay() + 6)%7))
+    weekStart.setHours(0, 0, 0, 0)
+    const nextWeekStart = new Date(weekStart)
+    nextWeekStart.setDate(weekStart.getDate() + 7)
+
+    const weekData = data.filter(e => { const date = new Date(e.logged_at)
+        return date >=weekStart && date < nextWeekStart
+    })
+
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    const categories = [...new Set(weekData.map(e => e.category_name))]
+    const categoriesTask = {}
+    days.forEach(day => { categoriesTask[day] = {}
+        categories.forEach(category => {categoriesTask[day][category] = 0})
+    })
+
+    weekData.forEach(e => {
+        const date = new Date(e.logged_at)
+        const dayIndex = (date.getDay() + 6) % 7
+        const day = days[dayIndex]
+        const category = e.category_name
+        categoriesTask[day][category] ++
+    })
+
+    const datasets = categories.map(category => ({
+        label: category,
+        data: days.map(day => categoriesTask[day][category])}));
+
+
+    const ctx = document.getElementById('tasksPerWeek')
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: days, 
+            datasets: datasets
+        },
+        options: {
+        responsive: true,
+        scales: {
+            x: {
+                stacked: false
+            },
+            y: {
+                stacked: false,
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                },
+                title: {
+                    display: true,
+                    text: 'Number of Tasks'
+                },
+                max: 3
+            }
+        }
+    }
+    })
+}
+
+tasksPerCategory(2)

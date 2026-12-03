@@ -33,7 +33,7 @@ class TaskLog {
             INNER JOIN subcategories ON categories.category_id=subcategories.category_id
             INNER JOIN tasks ON subcategories.subcategory_id=tasks.subcategory_id
             INNER JOIN task_log ON tasks.task_id=task_log.task_id
-            WHERE user_id = $1 ORDER BY task_log.logged_at ASC`, [user_id]);
+            WHERE users.user_id = $1 ORDER BY task_log.logged_at ASC`, [user_id]);
         return response.rows
     }
 }
