@@ -1,31 +1,66 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import React from 'react'
-import { globalStyles } from '@/styles/globalStyles'
+import React, {useState, useRef, Component}from 'react'
 import moment from 'moment'
 
+interface TimerState {
+  isStarted: boolean;
+  time: number;
+}
 
-type TimerProps = {
+interface TimerProps {
   interval: number;
 }
-const Timer = (props: TimerProps) => {
-  const duration = moment.duration(props.interval)
-  return (
-    <View>
-     
-        <Text style={styles.timer}>{duration.hours()}:{duration.minutes()}:{duration.seconds()}</Text>
 
- 
-    </View>
-  )
+
+
+export default class Timer extends Component<TimerProps, TimerState> {
+
+  timer: ReturnType<typeof setInterval> | undefined;
+
+  state: TimerState = {
+    time: 0,
+    isStarted: false,
+  };
+
+  startTimer = (): void => {
+    this.setState({
+      isStarted: true,
+      time: this.state.time,
+    });
+  
+
+  this.timer = setInterval(
+    () => this.setState({
+      time: this.state.time + 1
+    }),
+    1000
+  )};
+
+  stopTimer = (): void => {
+    this.setState({
+      isStarted: false,
+    })
+    clearInterval(this.timer)
+  }
+
+  render() {
+    return (
+      <View>
+        <Text style={styles.timer}>
+          {moment().hour(0).minute(0).second(this.state.time).format("HH:mm:ss")}
+        </Text>
+      </View>
+    );
+  }
 }
 
-export default Timer
+
 
 const styles = StyleSheet.create({
   
   timer: {
     color: 'white',
-    fontSize: 75,
+    fontSize: 62,
     fontWeight: 800,
     textShadowColor: 'black',
   }

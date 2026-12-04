@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import {router} from 'expo-router'
 
@@ -6,13 +6,17 @@ type TimerButtonProp = {
     title: string;
     color: string;
     background: string;
+    onPress?: () => void;
 }
 const TimerButton = (props: TimerButtonProp) => {
   return (
 
-    <View style={[styles.button, {backgroundColor: props.background}]}>
+    <TouchableOpacity 
+    onPress={props.onPress}
+    activeOpacity={0.7}
+    style={[styles.button, {backgroundColor: props.background}]}>
       <Text style={[styles.buttonTitle, {color:props.color}]}>{props.title}</Text>
-    </View>
+    </TouchableOpacity>
 
   )
 }

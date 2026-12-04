@@ -1,27 +1,21 @@
 import { StyleSheet, Text, View, Pressable } from 'react-native'
-import React from 'react'
 import Timer from '@/components/Timer'
 import TimerButton from '@/components/TimerButton'
-import { globalStyles } from '@/styles/globalStyles'
 import {router} from 'expo-router'
 import ButtonsRow from '@/components/ButtonsRow'
 import TimeReferences from '@/components/TimerReferences'
-import TimerCard from '@/components/TimerCards'
-import { useEffect, useContext, useState } from 'react'
-import { UserContext} from '@/contexts/UserContext'
+import {useContext, useState, useRef, Component } from 'react'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { getTasks } from '@/services/taskService'
 const DATA = {
   timer: 1234567, //ms between starting time nad current time
-  laps: [12345, 23456, 34567, 45678], //ms representing time intervals
 }
 
 
 
+
 export default function TimerScreen(){
-
-const params = useLocalSearchParams();
-
+  const params = useLocalSearchParams();
+  const timerRef = useRef<Timer>(null)
 
   return (
 
@@ -40,6 +34,7 @@ const params = useLocalSearchParams();
       <View style={styles.watchContainer}>
        
       <Timer
+        ref={timerRef}
         interval={DATA.timer}/>
       </View>
       <ButtonsRow>
@@ -47,25 +42,33 @@ const params = useLocalSearchParams();
         title='start'
         color='#004D61'
         background='#F0F0F0'
-        />
-    
-      <Pressable onPress={()=>{
-          router.push({
-            pathname: './timeSubmission/[id]',
-            params: {
-              subcategory_id: params.subcategory_id,
-              subcategory_title: params.subcategory_name,
-              task_id: params.task,
-              task_title: params.task_title
+        onPress={() => {
+              timerRef.current?.startTimer()
             }
-          })
-        }}>
-          <TimerButton 
+          }
+        />
+        
+          <TimerButton
           title='Send'
           color='#F0F0F0'
           background='#004D61'
-          /> 
-      </Pressable>
+          onPress={() => {
+            timerRef.current?.stopTimer();
+
+            router.push({
+              pathname: './timeSubmission/[id]',
+              params: {
+                subcategory_id: params.subcategory_id,
+                subcategory_title: params.subcategory_name,
+                task_id: params.task,
+                task_title: params.task_title
+              }
+                });
+              }}
+            />
+                    
+          
+
         </ButtonsRow>
     </View>
   )

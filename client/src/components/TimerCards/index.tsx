@@ -14,6 +14,7 @@ export default TimerCard
 
 const styles = StyleSheet.create({
     container: {
+    marginTop: 20,
     marginBlock: 50,
     backgroundColor: 'white',
     borderRadius: 16,
