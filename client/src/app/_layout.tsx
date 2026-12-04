@@ -35,7 +35,7 @@ export default function RootLayout() {
 
       <Stack.Screen
         name="timeSubmission/[id]"
-        options={{headerShown: true,
+        options={{headerShown: false,
           headerTransparent: false,
         }}
       />

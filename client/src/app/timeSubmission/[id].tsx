@@ -1,101 +1,310 @@
-import { StyleSheet, View, Pressable } from 'react-native';
-import Timer from '@/components/Timer';
-import TimerButton from '@/components/TimerButton';
-import ButtonsRow from '@/components/ButtonsRow';
-import TimeReferences from '@/components/TimerReferences';
+import { View, Text, StyleSheet, Pressable, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { createTaskLog } from '@/services/taskLogService';
 
-const DATA = {
-  timer: 450000,
-};
-
-export default function TimerScreen() {
+export default function TimeSubmissionScreen() {
   const router = useRouter();
 
   const {
-    task_id,
-    task_title,
-    subcategory_name,
-    category_name
+    id,
+    taskName,
+    lastDuration,
+    actualDuration
   } = useLocalSearchParams<{
-    task_id: string;
-    task_title: string;
-    subcategory_name: string;
-    category_name: string;
+    id: string;
+    taskName: string;
+    lastDuration: string;
+    actualDuration: string;
   }>();
 
-  function handleFinish() {
-    router.replace({
-      pathname: '/timeSubmission/[id]',
-      params: {
-        id: task_id,
-        taskName: task_title,
-        categoryName: category_name,
-        lastDuration: '600',
-        actualDuration: String(DATA.timer / 1000)
-      }
-    });
+  const [completion, setCompletion] = useState(100);
+  const [submitting, setSubmitting] = useState(false);
+
+  function formatDuration(duration: number) {
+    const minutes = Math.floor(duration / 60);
+    const seconds = duration % 60;
+
+    return `${minutes}:${String(seconds).padStart(2, '0')}`;
+  }
+
+  function increaseCompletion() {
+    if (completion < 100) {
+      setCompletion(completion + 25);
+    }
+  }
+
+  function decreaseCompletion() {
+    if (completion > 0) {
+      setCompletion(completion - 25);
+    }
+  }
+
+  async function handleSubmit() {
+    if (submitting) 
+  
+    return;
+
+    try {
+      setSubmitting(true);
+
+      await createTaskLog(
+        Number(id),
+        Number(actualDuration),
+        completion
+      );
+
+      router.dismissTo('/Tabs/Home');
+
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Failed to save task log');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function handleDiscard() {
+    Alert.alert(
+      'Discard session',
+      'Are you sure you want to discard this session?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel'
+        },
+        {
+          text: 'Discard',
+          style: 'destructive',
+          onPress: () => router.dismissTo('/Tabs/Home')
+        }
+      ]
+    );
   }
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
 
-      <TimeReferences
-        type="Category"
-        type_name={category_name}
-      />
+      <Text style={styles.heading}>Session summary</Text>
 
-      <TimeReferences
-        type="Subcategory"
-        type_name={subcategory_name}
-      />
+      <Text style={styles.label}>Recent log</Text>
 
-      <TimeReferences
-        type="Task"
-        type_name={task_title}
-      />
+      <View style={styles.recentLog}>
+        <Text style={styles.taskName}>{taskName}</Text>
 
-      <View style={styles.watchContainer}>
-        <Timer interval={DATA.timer} />
+        <Text style={styles.previousTime}>
+          {lastDuration
+            ? formatDuration(Number(lastDuration))
+            : 'No data'}
+        </Text>
       </View>
 
-      <ButtonsRow>
+      <View style={styles.durationCard}>
+        <Text style={styles.label}>You took</Text>
 
-        <TimerButton
-          title="Start"
-          color="#004D61"
-          background="#F0F0F0"
-        />
+        <Text style={styles.duration}>
+          {formatDuration(Number(actualDuration))}
+        </Text>
+      </View>
 
-        <Pressable onPress={handleFinish}>
-          <TimerButton
-            title="Finish"
-            color="#F0F0F0"
-            background="#004D61"
+      <View style={styles.completionSection}>
+
+        <Text style={styles.question}>
+          How much of this task did you complete?
+        </Text>
+
+        <View style={styles.completionControl}>
+
+          <Pressable
+            style={styles.adjustButton}
+            onPress={decreaseCompletion}
+          >
+            <Text style={styles.adjustText}>−</Text>
+          </Pressable>
+
+          <View style={styles.percentageBox}>
+            <Text style={styles.percentage}>
+              {completion}%
+            </Text>
+          </View>
+
+          <Pressable
+            style={styles.adjustButton}
+            onPress={increaseCompletion}
+          >
+            <Text style={styles.adjustText}>+</Text>
+          </Pressable>
+
+        </View>
+      </View>
+
+      <View style={styles.actions}>
+
+        <Pressable
+          style={styles.discardButton}
+          onPress={handleDiscard}
+          disabled={submitting}
+        >
+          <Ionicons
+            name="trash-outline"
+            size={26}
+            color="#DC2626"
           />
         </Pressable>
 
-      </ButtonsRow>
+        <Pressable
+          style={styles.submitButton}
+          onPress={handleSubmit}
+          disabled={submitting}
+        >
+          <Text style={styles.submitText}>
+            {submitting ? 'Saving...' : 'Submit'}
+          </Text>
+        </Pressable>
 
-    </View>
+      </View>
+
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#BBDEFB',
+    backgroundColor: '#F5F5F5',
+    padding: 24,
+    paddingTop: 40,
+  },
+
+  heading: {
+    fontSize: 26,
+    fontWeight: '600',
+    color: '#111827',
+    marginBottom: 32,
+  },
+
+  label: {
+    fontSize: 14,
+    color: '#6B7280',
+    marginBottom: 8,
+  },
+
+  recentLog: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 70,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D0D0D0',
+    borderRadius: 12,
+    padding: 16,
+    gap: 12,
+    marginBottom: 24,
+  },
+
+  taskName: {
+    flex: 1,
+    fontSize: 16,
+    fontWeight: '500',
+    color: '#111827',
+  },
+
+  previousTime: {
+    fontSize: 16,
+    color: '#6B7280',
+  },
+
+  durationCard: {
+    height: '30%',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D0D0D0',
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 32,
+  },
+
+  duration: {
+    fontSize: 80,
+    fontWeight: '700',
+    color: '#111827',
+    fontVariant: ['tabular-nums'],
+  },
+
+  completionSection: {
+    alignItems: 'center',
+    marginBottom: 32,
+  },
+
+  question: {
+    fontSize: 16,
+    color: '#374151',
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+
+  completionControl: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D0D0D0',
+    borderRadius: 12,
+  },
+
+  adjustButton: {
+    paddingVertical: 12,
     paddingHorizontal: 24,
   },
 
-  watchContainer: {
-    backgroundColor: 'black',
-    borderRadius: 20,
-    borderWidth: 2,
+  adjustText: {
+    fontSize: 26,
+    color: '#374151',
+  },
+
+  percentageBox: {
+    minWidth: 100,
+    alignItems: 'center',
+    padding: 14,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
     borderColor: '#D0D0D0',
-    padding: 30,
-    marginBottom: 20,
+  },
+
+  percentage: {
+    fontSize: 22,
+    fontWeight: '600',
+    color: '#111827',
+  },
+
+  actions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+
+  discardButton: {
+    backgroundColor: '#FEE2E2',
+    padding: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  submitButton: {
+    flex: 1,
+    backgroundColor: '#2563EB',
+    padding: 18,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+
+  submitText: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
 });

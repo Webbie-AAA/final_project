@@ -36,6 +36,19 @@ class TaskLog {
             WHERE users.user_id = $1 ORDER BY task_log.logged_at ASC`, [user_id]);
         return response.rows
     }
+    static async create(userId, taskId, duration, completion) {
+        const result = await db.query(
+            `INSERT INTO task_log
+                (user_id, task_id, duration, task_completion)
+             SELECT user_id, task_id, $3 * INTERVAL '1 second', $4
+             FROM tasks
+             WHERE user_id = $1 AND task_id = $2
+             RETURNING *`,
+            [userId, taskId, duration, completion]
+        )
+
+        return result.rows[0]
+    }
 }
 
 module.exports = TaskLog

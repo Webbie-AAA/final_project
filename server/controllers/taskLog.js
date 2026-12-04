@@ -12,6 +12,30 @@ async function getLogHistory(req, res) {
     }
 }
 
+async function createTaskLog(req, res) {
+    try {
+        const userId = req.user.user_id
+        const { task_id, duration, task_completion = 100 } = req.body
+
+        const taskLog = await TaskLog.create(
+            userId,
+            task_id,
+            duration,
+            task_completion
+        )
+
+        if (!taskLog) {
+            return res.status(404).json({ message: 'Task not found' })
+        }
+
+        res.status(201).json(taskLog)
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ message: 'Failed to create task log' })
+    }
+}
+
 async function userTaskLog(req, res) {
     try {
         const { user_id } = req.params
@@ -36,4 +60,4 @@ async function userCategoriesAndTasks(req, res){
     }
 }
 
-module.exports = { getLogHistory, userTaskLog, userCategoriesAndTasks }
+module.exports = { getLogHistory, userTaskLog, userCategoriesAndTasks,createTaskLog }
