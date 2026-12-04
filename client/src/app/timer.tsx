@@ -20,27 +20,23 @@ const DATA = {
 
 export default function TimerScreen(){
 
-
-  // const { task_id, task_name, } = useLocalSearchParams<{    
-  //   task_id: string;
-  //   task_name: string;
-  // }>();
-
-  // console.log('params', task_id, task_name)
-
 const params = useLocalSearchParams();
-console.log(typeof params)
-console.log("Params:", JSON.stringify(params));
-console.log("Value:", params?.user);
-
-console.log("Is array:", Array.isArray(params.id));
-  console.log(params.user)
-  console.log(params.task_title)
 
 
-    // const {task_id, task_title, subcategory_id, subcategory_name} = 
   return (
+
     <View style={styles.container}>
+
+
+      <TimeReferences 
+        type='Subcategory'
+        type_name={params.subcategory_name}
+        />
+      <TimeReferences 
+        type='Task'
+        type_name={params.task_title}
+        />
+
       <View style={styles.watchContainer}>
        
       <Timer
@@ -55,7 +51,13 @@ console.log("Is array:", Array.isArray(params.id));
     
       <Pressable onPress={()=>{
           router.push({
-            pathname: './timeSubmission/[id]'
+            pathname: './timeSubmission/[id]',
+            params: {
+              subcategory_id: params.subcategory_id,
+              subcategory_title: params.subcategory_name,
+              task_id: params.task,
+              task_title: params.task_title
+            }
           })
         }}>
           <TimerButton 
@@ -64,11 +66,7 @@ console.log("Is array:", Array.isArray(params.id));
           background='#004D61'
           /> 
       </Pressable>
-     
-      </ButtonsRow>
-      <TimerCard/>
-      
-      
+        </ButtonsRow>
     </View>
   )
 }

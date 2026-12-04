@@ -87,10 +87,6 @@ export default function TaskScreen() {
       ]
     );
   }
-  // console.log('task_id', typeof tasks[0].task_id.toString())
-  // console.log('subcategory_id', typeof tasks[0].subcategory_id.toString())
-  // console.log('title', typeof tasks[0].title)
-  // console.log('subcategoryName', typeof subcategoryName)
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <Stack.Screen
@@ -145,13 +141,3 @@ const styles = StyleSheet.create({
     padding: 16,
   },
 });
-// console.log('task', task.task_id)
-
-{/* <Pressable style={styles.container} onPress={()=>{
-      router.push({
-        pathname: '../timer/[id]', //{props.pathname}
-        params: {
-          //{task_id}:{props_task_id} 
-          //{task_title}: {props.title}
-        }
-      }) */}

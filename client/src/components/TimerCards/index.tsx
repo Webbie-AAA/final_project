@@ -5,7 +5,7 @@ import React from 'react'
 const TimerCard = () => {
   return (
     <View style={styles.container}>
-      <Text>TimerRefsCards</Text>
+      
     </View>
   )
 }

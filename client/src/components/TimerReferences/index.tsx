@@ -1,9 +1,10 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { globalStyles } from '@/styles/globalStyles'
 type TimeReferencesProps = {
+    type: string;
+    type_name: any;
+    
 
-    subCategoryName: string;
-    taskName: string
 }
 
 
@@ -11,8 +12,8 @@ const TimeReferences = (props: TimeReferencesProps) => {
   return (
     <>
     <View>
-      <Text style={globalStyles.title}> Subcategory: </Text>
-      <Text style={globalStyles.subtitle}>{props.subCategoryName}</Text>
+      <Text style={globalStyles.subtitle}> {props.type} </Text>
+      <Text style={globalStyles.title}>{props.type_name}</Text>
     </View>
    
     </>
