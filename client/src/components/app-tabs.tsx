@@ -5,6 +5,7 @@ import { router } from "expo-router";
 
 import { Colors } from "@/constants/theme";
 import AddMenu from "./AddMenu";
+import Chatbot from "./chatbot/index"
 
 export default function AppTabs() {
   const [menuVisible, setMenuVisible] = useState(false);
@@ -36,16 +37,17 @@ export default function AppTabs() {
           />
         </NativeTabs.Trigger>
 
-        {/* this needs to be changed */}
         <NativeTabs.Trigger
-          name="Profile"
+          name="Chatbot"
           listeners={{
-            focus: () => {
-              previousTab.current = "Profile";
+            tabPress: (event) => {
+              event.preventDefault();
+              router.push('/chatbot');
             },
           }}
         >
           <NativeTabs.Trigger.Label>Chatbot</NativeTabs.Trigger.Label>
+
           <NativeTabs.Trigger.Icon
             src={require("@/assets/images/tabIcons/profile.png")}
             renderingMode="template"

@@ -136,6 +136,7 @@ async function tasksPerCategoryOverall(user_id) {
         },
         options: {
         responsive: true,
+        maintainAspectRatio: false,
         scales: {
             x: {
                 stacked: false
