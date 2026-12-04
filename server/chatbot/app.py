@@ -1,5 +1,6 @@
 import numpy as np
 import os
+import json
 import pandas as pd
 from openai import OpenAI
 from dotenv import load_dotenv
@@ -12,7 +13,7 @@ api_key = os.getenv("api_key")
 df = pd.read_csv('app_data.csv')
 
 df['duration_minutes'] = (pd.to_timedelta(df['duration']).dt.total_seconds() / 60)
-task_info = df.groupby(['tasks_name', 'category_name', 'subcategory_name', 'user_id'])['duration_minutes'].last().reset_index()
+task_info = df.groupby(['tasks_name', 'category_name', 'subcategory_name', 'user_id', 'task_id'])['duration_minutes'].last().reset_index()
 top_task = df['tasks_name'].value_counts().head(1).index[0]
 top_category = df['category_name'].value_counts().head(1).index[0]
 top_subcategory = df['subcategory_name'].value_counts().head(5).index[0]
@@ -23,7 +24,8 @@ for index, row in task_info.iterrows():
     documents.append(
         f"Task: {row['tasks_name']} ({row['category_name']}) - "
         f"{row['subcategory_name']}, "
-        f"Last duration: {row['duration_minutes']} minutes"
+        f"Last duration: {row['duration_minutes']} minutes "
+        f"Task_id: {row['task_id']}"
     )
 
 easy_tasks = task_info[task_info["duration_minutes"] <= 10]["tasks_name"].unique()
@@ -68,28 +70,54 @@ def ask_chatbot(user_question):
         retrieved_context = '\n' .join(documents[i] for i in top_indices)
 
         prompt = f'''
-        You are a helpful household task assistant. 
-        Use ONLY the context below to answer the question.
-        1. If the user mentions a mood or energy level (like tired or sad), 
-        prioritise tasks recommended for that mood.
-        2. Check each task's last duration and add them together so that the 
-        total time does not exceed the user's available minutes.
-        3. Respond warmly and concisely
+        Question:
+        {user_question}
         Context:
         {retrieved_context}
 
-        Question:
-        {user_question}
+        RESPONSE FORMAT: 
 
-        If the answer is not in the context, say 'I do not know.'.
+        Always use valid JSON following this exact structure:
+        {{
+            "answer": "Your conversation response to the user's question",
+            "tasks": []
+        }}
+
+        You are a helpful household task assistant. Respond warmly and concisely
+
+        The answer field:
+        - Must contain the complete conversational response
+        - Answer any questions the user asks including questions about
+        most categories and subcategories complete, other categories 
+        and subcategories to include.
+        - ONlY if the user mentions a mood or energy level (like tired or sad), 
+        prioritise easy tasks.
+        - Use ONLY the context in retrieved_context and the documentation to answer the question
+        - If the answer is not in the context, say 'I do not know.'.
+        
+        The task field:
+        - Must contain a list of reccommended household tasks that the user 
+        can complete when asked for task reccommendations
+        - Each task must include it's task_id, task_name, last duration,
+        category_name and subcategory_name
+        - Only use tasks that are in the documentation
+        - Check each task's last duration and add them together so that the 
+        total time does not exceed the user's available minutes
+        - For questions that don't require task reccomendations, return an empty list.
+
+        Do not put task recommendations in the tasks field
+        unless they are relevant to the user's question.
         '''
 
         response = client.chat.completions.create(
             model='gpt-4.1-mini',
-            messages=[{'role': 'user', 'content': prompt}]
+            messages=[{'role': 'user', 'content': prompt}],
+            response_format={"type": "json_object"}
         )
 
         answer = response.choices[0].message.content
-        return answer
+        print(answer)
+        result = json.loads(answer)
+        return result
         #st.markdown(f'**Question:** {user_question}')
         #st.markdown(f'**Answer:**  {answer}')

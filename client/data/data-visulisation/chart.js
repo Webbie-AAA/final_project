@@ -3,7 +3,6 @@ const PORT = 3005
 async function getTaskData(user_id, task_id) {
     const response = await fetch(`http://localhost:${PORT}/task-log/${user_id}/${task_id}`)
     const data = await response.json()
-    console.log(data);
     
     const dates = data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}));
     const duration = data.map(e => e.duration.minutes)
@@ -215,3 +214,5 @@ async function tasksPerCategory(user_id) {
 }
 
 tasksPerCategory(2)
+
+module.exports = { getTaskData, getMonthlyTaskData, tasksPerCategory }

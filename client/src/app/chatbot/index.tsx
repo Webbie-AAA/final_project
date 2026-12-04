@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import {View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, StyleSheet} from "react-native"
+import Animated, { SlideInDown, Easing, FadeIn } from "react-native-reanimated"
 
 export default function App(){
     const [question, setQuestion] = useState("")
-    const [messages, setMessages] = useState<{ text: string; sender: "user" | "bot" }[]>([])
+    const [messages, setMessages] = useState<{ text: string; tasks?: any[]; sender: "user" | "bot" }[]>([])
     const [loading, setLoading] = useState(false)
     const sendMessage = async () => {
         const userQuestion = question
@@ -13,7 +14,7 @@ export default function App(){
         try {
             const response = await fetch(`http://127.0.0.1:3005/chat/question`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: userQuestion})})
             const data = await response.json()
-            setMessages(previous => [...previous, { text: data.answer, sender: "bot" }])
+            setMessages(previous => [...previous, { text: data.answer, tasks: data.tasks, sender: "bot" }])
         } catch(error){
             console.error(error)
         } finally {
@@ -44,16 +45,36 @@ export default function App(){
         </View>)}
         
         {messages.map((message, index) => (
-        <View key={index} style={[styles.messageBubble, message.sender === "user"? styles.userBubble: styles.botBubble]}>
+        <Animated.View key={index} entering={SlideInDown.easing(Easing.out(Easing.exp)).duration(400)} style={[styles.messageBubble, message.sender === "user"? styles.userBubble: styles.botBubble]}>
             <Text style={styles.messageText}>
               {message.text}
             </Text>
-        </View>))}
+            {message.tasks?.map((task, index) => (
+              <TouchableOpacity key={task.task_id ?? index} style={styles.taskCard}  onPress={() => {console.log("Selected task ID:", task.task_id);}}>
+                <Text style={styles.taskTitle}>
+                  {task.task_name}
+                </Text>
+                <Text>
+                  Duration: {task.last_duration} minutes
+                </Text>
+                <Text>
+                  Category: {task.category_name}
+                </Text>
+                <Text>
+                  Subcategory: {task.subcategory_name}
+                </Text>
+              </TouchableOpacity>
+              
+            ))}
+        </Animated.View>))}
         
         {loading && (
+        <Animated.View entering={FadeIn.delay(450).duration(200)}>
           <Text style={styles.loadingText}>
             Thinking...
-          </Text>)}
+          </Text>
+        </Animated.View>
+        )}
       </ScrollView>
 
       <View style={styles.inputContainer}>
@@ -100,7 +121,7 @@ const styles = StyleSheet.create({
   messagesContainer: {
     padding: 20,
     flexGrow: 1,
-    justifyContent: "flex-end"
+    justifyContent: "flex-start"
   },
 
   welcome: {
@@ -184,5 +205,18 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 22,
     fontWeight: "bold"
+  },
+  taskCard: {
+    backgroundColor: "#FFFFFF",
+    padding: 15,
+    marginVertical: 8,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#DDDDDD"
+  },
+  taskTitle: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginBottom: 5
   }
 });
