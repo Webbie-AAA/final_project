@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, StyleSheet} from "react-native"
 import Animated, { SlideInDown, Easing, FadeIn } from "react-native-reanimated"
 
-export default function Chatbot(){
+export default function ChatBot(){
     const [question, setQuestion] = useState("")
     const [messages, setMessages] = useState<{ text: string; tasks?: any[]; sender: "user" | "bot" }[]>([])
     const [loading, setLoading] = useState(false)

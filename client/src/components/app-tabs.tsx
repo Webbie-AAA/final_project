@@ -5,7 +5,7 @@ import { router } from "expo-router";
 
 import { Colors } from "@/constants/theme";
 import AddMenu from "./AddMenu";
-import Chatbot from "./chatbot/index"
+import Chatbot from "../app/Chatbot"
 
 export default function AppTabs() {
   const [menuVisible, setMenuVisible] = useState(false);
@@ -40,9 +40,8 @@ export default function AppTabs() {
         <NativeTabs.Trigger
           name="Chatbot"
           listeners={{
-            tabPress: (event) => {
-              event.preventDefault();
-              router.push('/chatbot');
+            tabPress:() => {;
+              router.push('../app/Chatbot');
             },
           }}
         >
