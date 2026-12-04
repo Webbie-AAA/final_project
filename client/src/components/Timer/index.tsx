@@ -10,9 +10,11 @@ type TimerProps = {
 const Timer = (props: TimerProps) => {
   const duration = moment.duration(props.interval)
   return (
-    <View >
-      <Text style={styles.timer}>{duration.hours()}:{duration.minutes()}:{duration.seconds()}</Text>
+    <View>
+     
+        <Text style={styles.timer}>{duration.hours()}:{duration.minutes()}:{duration.seconds()}</Text>
 
+ 
     </View>
   )
 }
@@ -20,10 +22,11 @@ const Timer = (props: TimerProps) => {
 export default Timer
 
 const styles = StyleSheet.create({
+  
   timer: {
     color: 'white',
-    fontSize: 90,
-  
-
+    fontSize: 75,
+    fontWeight: 800,
+    textShadowColor: 'black',
   }
 })

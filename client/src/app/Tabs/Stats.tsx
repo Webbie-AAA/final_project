@@ -1,10 +1,11 @@
 import * as Device from 'expo-device';
-import { Button, Platform, StyleSheet } from 'react-native';
+import { Button, Platform, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { UserContext } from '@/contexts/UserContext';
 
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
@@ -24,6 +25,7 @@ function getDevMenuHint() {
     </ThemedText>
   );
 }
+
 
 export default function Stats() {
   return (

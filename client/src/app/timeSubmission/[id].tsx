@@ -1,14 +1,14 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 
-const timer = () => {
+const timeSubmission = () => {
   return (
     <View>
-      <Text>timer</Text>
+      <Text>TimeSubmission</Text>
     </View>
   )
 }
 
-export default timer
+export default timeSubmission
 
 const styles = StyleSheet.create({})

@@ -42,11 +42,7 @@ export default function TaskCard({
   onPress,
 }: TaskCardProps) {
   return (
-    <Pressable style={styles.container} onPress={()=>{
-      router.push({
-        pathname: '/timer'
-      })
-    }}>
+    <Pressable style={styles.container} onPress={(onPress)}>
       <View style={styles.content}>
         <ThemedText style={styles.title}>
           {title}

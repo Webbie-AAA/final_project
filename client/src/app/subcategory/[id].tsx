@@ -26,9 +26,10 @@ type Task = {
 };
 
 export default function TaskScreen() {
-  const { id, name } = useLocalSearchParams<{
+  const { id, name } = useLocalSearchParams<{    
     id: string;
     name: string;
+    
   }>();
 
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -67,6 +68,8 @@ export default function TaskScreen() {
     }
   }
 
+
+
   function confirmDelete() {
     Alert.alert(
       'Delete subcategory',
@@ -84,7 +87,10 @@ export default function TaskScreen() {
       ]
     );
   }
-
+  // console.log('task_id', typeof tasks[0].task_id.toString())
+  // console.log('subcategory_id', typeof tasks[0].subcategory_id.toString())
+  // console.log('title', typeof tasks[0].title)
+  // console.log('subcategoryName', typeof subcategoryName)
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <Stack.Screen
@@ -108,7 +114,17 @@ export default function TaskScreen() {
             lastTime={task.last_time}
             lastDate={task.last_date}
             lastCompletion={task.last_completion}
-            onPress={() => console.log(task.task_id)}
+            onPress={() => {
+              router.push({
+                pathname: '/timer',
+                params: {
+                  task: task.task_id,
+                  task_title: task.title,
+                  subcategory_id: task.subcategory_id,
+                  subcategory_name: subcategoryName
+                }
+              })
+            }}
           />
         ))}
       </ScrollView>
@@ -129,3 +145,13 @@ const styles = StyleSheet.create({
     padding: 16,
   },
 });
+// console.log('task', task.task_id)
+
+{/* <Pressable style={styles.container} onPress={()=>{
+      router.push({
+        pathname: '../timer/[id]', //{props.pathname}
+        params: {
+          //{task_id}:{props_task_id} 
+          //{task_title}: {props.title}
+        }
+      }) */}

@@ -34,10 +34,21 @@ export default function RootLayout() {
       />
 
       <Stack.Screen
-        name="timer"
-        options={{headerShown: true}}
+        name="timeSubmission/[id]"
+        options={{headerShown: true,
+          headerTransparent: false,
+        }}
       />
 
+
+      <Stack.Screen
+        name="timer"
+        options={{headerShown: true,
+          headerTransparent: false,
+        }}
+      />
+
+      
     </Stack>
     
     </UserProvider>
