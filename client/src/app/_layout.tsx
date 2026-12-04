@@ -33,6 +33,15 @@ export default function RootLayout() {
         }}
       />
 
+      <Stack.Screen
+        name="Chatbot/index"
+        options={{
+          headerShown: true,
+          title: 'Chatbot',
+        }}
+      />
+
+
     </Stack>
     
     </UserProvider>

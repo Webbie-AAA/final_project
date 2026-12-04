@@ -1,0 +1,7 @@
+numpy
+pandas
+openai
+python-dotenv
+sentence-transformers
+fastapi==0.115.12
+uvicorn
