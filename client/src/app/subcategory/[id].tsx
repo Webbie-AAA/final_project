@@ -26,10 +26,10 @@ type Task = {
 };
 
 export default function TaskScreen() {
-  const { id, name } = useLocalSearchParams<{    
+  const { id, name, categoryName } = useLocalSearchParams<{
     id: string;
     name: string;
-    
+    categoryName: string;
   }>();
 
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -110,17 +110,15 @@ export default function TaskScreen() {
             lastTime={task.last_time}
             lastDate={task.last_date}
             lastCompletion={task.last_completion}
-            onPress={() => {
-              router.push({
+            onPress={() => router.push({
                 pathname: '/timer',
                 params: {
-                  task: task.task_id,
+                  task_id: String(task.task_id),
                   task_title: task.title,
-                  subcategory_id: task.subcategory_id,
-                  subcategory_name: subcategoryName
+                  subcategory_name: subcategoryName,
+                  category_name: categoryName
                 }
-              })
-            }}
+            })}
           />
         ))}
       </ScrollView>

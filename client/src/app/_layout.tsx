@@ -43,8 +43,9 @@ export default function RootLayout() {
 
       <Stack.Screen
         name="timer"
-        options={{headerShown: true,
-          headerTransparent: false,
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
         }}
       />
 

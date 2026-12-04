@@ -24,9 +24,11 @@ export default Timer
 const styles = StyleSheet.create({
   
   timer: {
-    color: 'white',
-    fontSize: 75,
-    fontWeight: 800,
-    textShadowColor: 'black',
-  }
+  fontSize: 80,
+  fontWeight: '700',
+  color: '#111827',
+  lineHeight: 100,
+  textAlign: 'center',
+  fontVariant: ['tabular-nums'],
+}
 })

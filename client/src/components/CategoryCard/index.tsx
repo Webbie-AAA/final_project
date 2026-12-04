@@ -85,15 +85,14 @@ export default function CategoryCard({
             key={subcategory.subcategory_id}
             name={subcategory.name}
             width={cardWidth}
-            onPress={() =>
-              router.push({
-                pathname: '/subcategory/[id]',
-                params: {
-                  id: subcategory.subcategory_id,
-                  name: subcategory.name,
-                },
-              })
-            }
+            onPress={() => router.push({
+              pathname: '/subcategory/[id]',
+              params: {
+                id: subcategory.subcategory_id,
+                name: subcategory.name,
+                categoryName: name
+              }
+            })}
           />
         ))}
       </ScrollView>
