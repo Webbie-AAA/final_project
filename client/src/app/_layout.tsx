@@ -26,20 +26,33 @@ export default function RootLayout() {
       />
 
       <Stack.Screen
-        name="category/[id]"
-        options={{
-          headerShown: true,
-          headerTransparent: false,
-        }}
-      />
-
-      <Stack.Screen
         name="subcategory/[id]"
         options={{
           headerShown: true,
           headerTransparent: false,
         }}
-      />
+        />
+        
+        <Stack.Screen
+        name="add-category"
+        options={{
+          title: 'Add Category',
+          }}
+        />
+        
+        <Stack.Screen
+          name="add-subcategory"
+          options={{
+            title: 'Add Subcategory',
+          }}
+        />
+        
+        <Stack.Screen
+          name="add-task"
+          options={{
+            title: 'Add Task',
+          }}
+        />
 
     </Stack>
     </UserProvider>

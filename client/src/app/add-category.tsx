@@ -4,6 +4,7 @@ import { router } from "expo-router"
 import { ThemedView } from "../components/themed-view"
 import CustomButton from "../components/CustomButton"
 import { globalStyles } from "../styles/globalStyles"
+import { addCategory } from "../services/categoryService"
 
 export default function AddCategory() {
     const [categoryName, setCategoryName] = useState("")
@@ -18,6 +19,7 @@ export default function AddCategory() {
         setLoading(true)
 
         try {
+            await addCategory(categoryName)
             Alert.alert("Success", `Category "${categoryName}" added successfully!`)
             router.back()
         } catch (error) {
