@@ -4,27 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="./style.css">
+    <script src="index.js" defer></script>
     <title>Document</title>
 </head>
 <body>
-<div>
-  <canvas id="taskChart"></canvas>
+<div class="chart-container">
+    <h3 class="chart-title">Efficiency:</h3>
+    <div class="chart-canvas">
+        <canvas id="taskChart"></canvas>
+    </div>
 </div>
 
-<div>
-  <canvas id="taskPerMonthChart"></canvas>
+<div class="chart-container">
+  <div id="total-time-menu">
+    <h3 class="chart-title">Total tasks:</h3>
+  <div class="dropdown">
+    <button id="time-filter" class="dropbtn" onclick="myFunction()">
+      Filter by Time ⏷
+    </button>
+    <div id="myDropdown" class="dropdown-content">
+        <a href="#home">Week</a>
+        <a href="#about">Month</a>
+        <a href="#contact">Year</a>
+    </div>
+  </div>
+  </div>
+    <div class="chart-canvas">
+      <canvas id="taskPerMonthChart"></canvas>
+    </div>
 </div>
 
-<div>
-  <canvas id="taskPerCatagoryPerChartOverall"></canvas>
+<div class="chart-container">
+  <div id="total-time-menu">
+    <h3 class="chart-title">Total tasks:</h3>
+  <div id="filter-button">
+    <button id="time-filter">Filter by Time ⏷</button>
+  </div>
+  </div>
+    <div class="chart-canvas">
+      <canvas id="tasksPerWeek"></canvas>
+    </div>
 </div>
 
-<div>
-  <canvas id="tasksPerWeek"></canvas>
+<div class="chart-container">
+  <div id="total-time-menu">
+    <h3 class="chart-title">Total tasks:</h3>
+  <div id="filter-button">
+    <button id="time-filter">Filter by Time ⏷</button>
+  </div>
+  </div>
+    <div class="chart-canvas">
+      <canvas id="tasksPerYearChart"></canvas>
+    </div>
 </div>
-
 <script src="chart.js"></script>
-
-
 </body>
 </html>
