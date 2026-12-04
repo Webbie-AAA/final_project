@@ -9,8 +9,8 @@ import { getCategories } from "../services/categoryService"
 import { addSubcategory } from "../services/subcategoryService"
 
 type Category = {
-    categoryId: number
-    categoryName: string
+    category_id: number
+    name: string
 }
 
 export default function AddSubcategory() {
@@ -67,9 +67,9 @@ export default function AddSubcategory() {
                 <Picker.Item label="Select a category" value="" />
                 {categories.map((category) => (
                     <Picker.Item
-                        key={category.categoryId}
-                        label={category.categoryName}
-                        value={category.categoryId}
+                        key={category.category_id}
+                        label={category.name}
+                        value={category.category_id}
                     />
                 ))}
             </Picker>
