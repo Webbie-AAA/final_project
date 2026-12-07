@@ -56,9 +56,9 @@ export default function AppTabs() {
         <NativeTabs.Trigger
           name="Stats"
           listeners={{
-            focus: () => {
-              previousTab.current = "Stats";
-            },
+            tabPress:() => {;
+              router.push('../app/stats');
+            }
           }}
         >
           <NativeTabs.Trigger.Label>Stats</NativeTabs.Trigger.Label>
