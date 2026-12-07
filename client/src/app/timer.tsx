@@ -4,13 +4,19 @@ import TimerButton from '@/components/TimerButton'
 import { router, useLocalSearchParams } from 'expo-router'
 import ButtonsRow from '@/components/ButtonsRow'
 import TimeReferences from '@/components/TimerReferences'
-import { useState, useRef } from 'react'
+import { useRef } from 'react'
 
 export default function TimerScreen() {
-  const params = useLocalSearchParams()
+  const params = useLocalSearchParams<{
+    category_name: string;
+    subcategory_id?: string;
+    subcategory_name: string;
+    task_id: string;
+    task_title: string;
+    lastDuration?: string;
+  }>()
 
   const timerRef = useRef<TimerRef>(null)
-
 
   return (
     <View style={styles.container}>
@@ -32,10 +38,10 @@ export default function TimerScreen() {
       <ButtonsRow>
 
         <TimerButton
-          title='start'
+          title='Start'
           color='#004D61'
           background='#F0F0F0'
-          onPress={()=>timerRef.current?.startTimer()}
+          onPress={() => timerRef.current?.startTimer()}
         />
 
         <TimerButton
@@ -43,15 +49,21 @@ export default function TimerScreen() {
           color='#F0F0F0'
           background='#004D61'
           onPress={() => {
-            timerRef.current?.stopTimer()
+            const finalTime = timerRef.current?.stopTimer() ?? 0
 
             router.push({
-              pathname: './timeSubmission/[id]',
+              pathname: '/timeSubmission/[id]',
               params: {
-                subcategory_id: params.subcategory_id,
+                category_name: params.category_name,
+                subcategory_id: params.subcategory_id ?? '',
+                subcategory_name: params.subcategory_name,
                 subcategory_title: params.subcategory_name,
-                task_id: params.task,
-                task_title: params.task_title
+                task_id: params.task_id,
+                task_title: params.task_title,
+                id: params.task_id,
+                taskName: params.task_title,
+                lastDuration: params.lastDuration ?? '',
+                actualDuration: String(Math.floor(finalTime / 1000))
               }
             })
           }}

@@ -36,6 +36,13 @@ export default function RootLayout() {
         options={{ 
           title: 'Chatbot', 
           headerShown: true }}
+
+        />
+        <Stack.Screen
+        name="timeSubmission/[id]"
+        options={{headerShown: false,
+          headerTransparent: false,
+        }}
       />
         
         <Stack.Screen
@@ -59,6 +66,16 @@ export default function RootLayout() {
           }}
         />
 
+
+      <Stack.Screen
+        name="timer"
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+
+      
     </Stack>
     </UserProvider>
   );

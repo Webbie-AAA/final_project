@@ -10,48 +10,50 @@ import {
 
 export interface TimerRef {
   startTimer: () => void;
-  stopTimer: () => void;
+  stopTimer: () => number;
 }
 
 const Timer = forwardRef<TimerRef>((props, ref) => {
-  const [elapsed, setTimeElapsed] = useState<number | null>(null)
+  const [elapsed, setTimeElapsed] = useState(0)
   const startTime = useRef(0)
   const intervalRef = useRef<number | null>(null)
 
-
-  
-
   const startTimer = () => {
+    if (intervalRef.current !== null) return
+
     startTime.current = Date.now()
-    intervalRef.current = setInterval(()=> {
+
+    intervalRef.current = setInterval(() => {
       setTimeElapsed(Date.now() - startTime.current)
-     
-      
     }, 1000)
   }
-   console.log(elapsed)
 
   const stopTimer = () => {
-    if (intervalRef.current === null) return;
+    if (intervalRef.current === null) return elapsed
+
+    const finalTime = Date.now() - startTime.current
 
     clearInterval(intervalRef.current)
     intervalRef.current = null
 
-    
-    
+    setTimeElapsed(finalTime)
+
+    return finalTime
   }
 
+  useImperativeHandle(ref, () => ({
+    startTimer,
+    stopTimer
+  }))
 
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current)
+      }
+    }
+  }, [])
 
-  useImperativeHandle(
-    ref, ()=> ({
-        startTimer,
-        stopTimer
-    })
-  )
-
-  
-  
   return (
     <View>
       <Text style={styles.timer}>
