@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../index.js" defer></script>
+    <title>Document</title>
+</head>
+<body>
+<div class="chart-container">
+    <div id="total-time-menu">
+        <h3 class="chart-title">Total tasks:</h3>
+        <div class="dropdown">
+            <button class="time-filter" type="button" onclick="document.getElementById('myDropdown').style.display = document.getElementById('myDropdown').style.display === 'block' ? 'none' : 'block'; this.classList.toggle('open');">
+                Filter by Time ⏷
+            </button>
+            <div id="myDropdown" class="dropdown-content">
+                <a href="index.html">Week</a>
+                <a href="month.html">Month</a>
+                <a href="year.html">Year</a>
+            </div>
+        </div>
+    </div>
+    <div class="chart-canvas">
+        <canvas id="tasksPerYearChart"></canvas>
+    </div>
+</div>
+
+<div class="chart-container">
+    <h3 class="chart-title">Efficiency:</h3>
+    <div class="chart-canvas">
+        <canvas id="taskChart"></canvas>
+    </div>
+</div>
+
+<script src="../chart.js"></script>
+</body>
+</html>
