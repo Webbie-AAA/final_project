@@ -1,63 +1,69 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-import React, {useState, useRef, Component}from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import moment from 'moment'
+import {
+  useState,
+  useRef,
+  useEffect,
+  useImperativeHandle,
+  forwardRef
+} from 'react'
 
-interface TimerState {
-  isStarted: boolean;
-  time: number;
+export interface TimerRef {
+  startTimer: () => void;
+  stopTimer: () => void;
 }
 
-interface TimerProps {
-  interval: number;
-}
+const Timer = forwardRef<TimerRef>((props, ref) => {
+  const [elapsed, setTimeElapsed] = useState<number | null>(null)
+  const startTime = useRef(0)
+  const intervalRef = useRef<number | null>(null)
 
 
-
-export default class Timer extends Component<TimerProps, TimerState> {
-
-  timer: ReturnType<typeof setInterval> | undefined;
-
-  state: TimerState = {
-    time: 0,
-    isStarted: false,
-  };
-
-  startTimer = (): void => {
-    this.setState({
-      isStarted: true,
-      time: this.state.time,
-    });
   
 
-  this.timer = setInterval(
-    () => this.setState({
-      time: this.state.time + 1
-    }),
-    1000
-  )};
+  const startTimer = () => {
+    startTime.current = Date.now()
+    intervalRef.current = setInterval(()=> {
+      setTimeElapsed(Date.now() - startTime.current)
+     
+      
+    }, 1000)
+  }
+   console.log(elapsed)
 
-  stopTimer = (): void => {
-    this.setState({
-      isStarted: false,
+  const stopTimer = () => {
+    if (intervalRef.current === null) return;
+
+    clearInterval(intervalRef.current)
+    intervalRef.current = null
+
+    
+    
+  }
+
+
+
+  useImperativeHandle(
+    ref, ()=> ({
+        startTimer,
+        stopTimer
     })
-    clearInterval(this.timer)
-  }
+  )
 
-  render() {
-    return (
-      <View>
-        <Text style={styles.timer}>
-          {moment().hour(0).minute(0).second(this.state.time).format("HH:mm:ss")}
-        </Text>
-      </View>
-    );
-  }
-}
+  
+  
+  return (
+    <View>
+      <Text style={styles.timer}>
+        {moment.utc(elapsed).format("HH:mm:ss")}
+      </Text>
+    </View>
+  )
+})
 
-
+export default Timer
 
 const styles = StyleSheet.create({
-  
   timer: {
     color: 'white',
     fontSize: 62,

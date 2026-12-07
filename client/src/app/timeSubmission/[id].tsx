@@ -1,14 +1,18 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, TextInput, View } from 'react-native'
 import { useLocalSearchParams } from 'expo-router';
-import React from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const timeSubmission = () => {
   const params = useLocalSearchParams();
-  console.log(params.task_id)
+  const [inputValue, setInputValue] = useState("");
+  const count = useRef(0)
+
+  count.current += 1
   
   return (
     <View>
-      <Text>TimeSubmission</Text>
+      <TextInput value={inputValue} onChangeText={setInputValue}></TextInput>
+      <Text>Render Count: {count.current}</Text>
     </View>
   )
 }

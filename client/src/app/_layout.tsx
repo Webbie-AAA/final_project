@@ -24,7 +24,6 @@ export default function RootLayout() {
         name="Tabs"
         options={{ headerShown: false }}
       />
-
       <Stack.Screen
         name="subcategory/[id]"
         options={{
@@ -32,25 +31,13 @@ export default function RootLayout() {
           headerTransparent: false,
         }}
       />
-
       <Stack.Screen
-        name="timeSubmission/[id]"
-        options={{headerShown: true,
-          headerTransparent: false,
-        }}
+        name="chatbot/index"
+        options={{ 
+          title: 'Chatbot', 
+          headerShown: true }}
       />
-
-
-      <Stack.Screen
-        name="timer"
-        options={{headerShown: true,
-          headerTransparent: false,
-        }}
-      />
-
-      
-    </Stack>
-    
+    </Stack> 
     </UserProvider>
   );
 }

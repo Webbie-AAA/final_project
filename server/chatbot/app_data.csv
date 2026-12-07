@@ -1,0 +1,364 @@
+user_id,username,category_name,subcategory_name,tasks_name,task_id,duration,task_completion,logged_at,Date,Year,Month,Month_Name,Week,Day,Day_Name
+1,James Langley,Cleaning,Kitchen,Mopping the floor,1,00:10:00,1.0,2026-12-01 11:15:00,2026-12-01 11:15:00,2026,12,December,49,1,Tuesday
+1,James Langley,Cleaning,Kitchen,Wiping the surfaces,2,00:08:00,1.0,2026-12-01 11:15:00,2026-12-01 11:15:00,2026,12,December,49,1,Tuesday
+1,James Langley,Cleaning,Kitchen,Taking out the bins,3,00:05:00,1.0,2026-12-01 11:15:00,2026-12-01 11:15:00,2026,12,December,49,1,Tuesday
+1,James Langley,Cleaning,Bathroom,Cleaning the shower,4,00:10:00,1.0,2026-12-01 11:15:00,2026-12-01 11:15:00,2026,12,December,49,1,Tuesday
+1,James Langley,Cleaning,Bathroom,Cleaning the sink,5,00:05:00,1.0,2026-12-01 11:15:00,2026-12-01 11:15:00,2026,12,December,49,1,Tuesday
+1,James Langley,Cleaning,Bathroom,Mopping the floor,6,00:20:00,1.0,2026-12-01 11:15:00,2026-12-01 11:15:00,2026,12,December,49,1,Tuesday
+2,Daniel,Cleaning,Kitchen,Washing dishes,9,00:19:00,1.0,2026-07-01 13:39:00,2026-07-01 13:39:00,2026,7,July,27,1,Wednesday
+2,Daniel,Work,Emails,Organising work inbox,42,00:18:00,1.0,2026-07-01 19:19:00,2026-07-01 19:19:00,2026,7,July,27,1,Wednesday
+2,Daniel,Organising,Paperwork,Filing important documents,32,00:23:00,0.95,2026-07-02 19:57:00,2026-07-02 19:57:00,2026,7,July,27,2,Thursday
+2,Daniel,Health and Wellbeing,Nutrition,Preparing lunch for work,65,00:19:00,0.75,2026-07-03 18:36:00,2026-07-03 18:36:00,2026,7,July,27,3,Friday
+2,Daniel,Health and Wellbeing,Nutrition,Preparing lunch for work,65,00:15:00,0.95,2026-07-04 08:35:00,2026-07-04 08:35:00,2026,7,July,27,4,Saturday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:18:00,1.0,2026-07-05 08:54:00,2026-07-05 08:54:00,2026,7,July,27,5,Sunday
+2,Daniel,Work,Emails,Responding to emails,41,00:30:00,0.9,2026-07-07 16:34:00,2026-07-07 16:34:00,2026,7,July,28,7,Tuesday
+2,Daniel,Work,Emails,Checking work emails,40,00:25:00,0.75,2026-07-09 07:30:00,2026-07-09 07:30:00,2026,7,July,28,9,Thursday
+2,Daniel,Cleaning,Kitchen,Washing dishes,9,00:18:00,1.0,2026-07-09 20:44:00,2026-07-09 20:44:00,2026,7,July,28,9,Thursday
+2,Daniel,Organising,Digital Organisation,Deleting unnecessary files,39,00:12:00,1.0,2026-07-12 19:27:00,2026-07-12 19:27:00,2026,7,July,28,12,Sunday
+2,Daniel,Organising,Scheduling,Organising appointments,36,00:10:00,0.9,2026-07-13 16:58:00,2026-07-13 16:58:00,2026,7,July,29,13,Monday
+2,Daniel,Cleaning,Kitchen,Washing dishes,9,00:17:00,0.85,2026-07-13 18:07:00,2026-07-13 18:07:00,2026,7,July,29,13,Monday
+2,Daniel,Cleaning,Living Room,Dusting living room surfaces,22,00:13:00,0.75,2026-07-13 21:41:00,2026-07-13 21:41:00,2026,7,July,29,13,Monday
+2,Daniel,Cleaning,Kitchen,Mopping kitchen floor,8,00:14:00,0.8,2026-07-14 18:29:00,2026-07-14 18:29:00,2026,7,July,29,14,Tuesday
+2,Daniel,Cleaning,Bathroom,Replacing towels,16,00:05:00,0.9,2026-07-15 10:54:00,2026-07-15 10:54:00,2026,7,July,29,15,Wednesday
+2,Daniel,Cleaning,Bedroom,Vacuuming bedroom,18,00:11:00,0.9,2026-07-15 11:06:00,2026-07-15 11:06:00,2026,7,July,29,15,Wednesday
+2,Daniel,Organising,Decluttering,Sorting old belongings,29,00:41:00,0.6,2026-07-15 15:40:00,2026-07-15 15:40:00,2026,7,July,29,15,Wednesday
+2,Daniel,Organising,Digital Organisation,Deleting unnecessary files,39,00:12:00,0.9,2026-07-16 10:54:00,2026-07-16 10:54:00,2026,7,July,29,16,Thursday
+2,Daniel,Cleaning,Bedroom,Organising wardrobe,20,00:39:00,0.9,2026-07-17 13:34:00,2026-07-17 13:34:00,2026,7,July,29,17,Friday
+2,Daniel,Health and Wellbeing,Personal Care,Skincare routine,69,00:10:00,0.9,2026-07-18 07:32:00,2026-07-18 07:32:00,2026,7,July,29,18,Saturday
+2,Daniel,Finances,Banking,Reviewing recent transactions,56,00:12:00,1.0,2026-07-18 07:46:00,2026-07-18 07:46:00,2026,7,July,29,18,Saturday
+2,Daniel,Organising,Digital Organisation,Clearing email inbox,38,00:20:00,0.9,2026-07-18 19:58:00,2026-07-18 19:58:00,2026,7,July,29,18,Saturday
+2,Daniel,Work,Administration,Updating work documents,44,00:24:00,1.0,2026-07-19 17:23:00,2026-07-19 17:23:00,2026,7,July,29,19,Sunday
+2,Daniel,Work,Emails,Checking work emails,40,00:23:00,1.0,2026-07-19 19:04:00,2026-07-19 19:04:00,2026,7,July,29,19,Sunday
+2,Daniel,Health and Wellbeing,Nutrition,Preparing lunch for work,65,00:20:00,1.0,2026-07-20 14:33:00,2026-07-20 14:33:00,2026,7,July,30,20,Monday
+2,Daniel,Cleaning,Kitchen,Washing dishes,9,00:15:00,0.7,2026-07-21 14:09:00,2026-07-21 14:09:00,2026,7,July,30,21,Tuesday
+2,Daniel,Health and Wellbeing,Fitness,Going for a walk,61,00:29:00,0.8,2026-07-21 16:25:00,2026-07-21 16:25:00,2026,7,July,30,21,Tuesday
+2,Daniel,Cleaning,Bedroom,Changing bedsheets,17,00:11:00,0.9,2026-07-21 21:31:00,2026-07-21 21:31:00,2026,7,July,30,21,Tuesday
+2,Daniel,Health and Wellbeing,Fitness,Stretching exercises,62,00:09:00,0.85,2026-07-22 19:29:00,2026-07-22 19:29:00,2026,7,July,30,22,Wednesday
+2,Daniel,Finances,Budgeting,Tracking weekly spending,52,00:13:00,1.0,2026-07-24 10:43:00,2026-07-24 10:43:00,2026,7,July,30,24,Friday
+2,Daniel,Cleaning,Bathroom,Cleaning the shower,12,00:18:00,0.65,2026-07-24 13:29:00,2026-07-24 13:29:00,2026,7,July,30,24,Friday
+2,Daniel,Cleaning,Bedroom,Vacuuming bedroom,18,00:19:00,0.7,2026-07-25 08:39:00,2026-07-25 08:39:00,2026,7,July,30,25,Saturday
+2,Daniel,Cleaning,Bathroom,Cleaning the toilet,14,00:16:00,0.8,2026-07-25 13:07:00,2026-07-25 13:07:00,2026,7,July,30,25,Saturday
+2,Daniel,Cleaning,Living Room,Dusting living room surfaces,22,00:12:00,0.8,2026-07-26 08:02:00,2026-07-26 08:02:00,2026,7,July,30,26,Sunday
+2,Daniel,Work,Projects,Reviewing project progress,46,00:30:00,1.0,2026-07-26 13:29:00,2026-07-26 13:29:00,2026,7,July,30,26,Sunday
+2,Daniel,Health and Wellbeing,Fitness,Going for a walk,61,00:30:00,0.85,2026-07-27 18:32:00,2026-07-27 18:32:00,2026,7,July,31,27,Monday
+2,Daniel,Organising,Scheduling,Organising appointments,36,00:11:00,0.95,2026-07-28 11:14:00,2026-07-28 11:14:00,2026,7,July,31,28,Tuesday
+2,Daniel,Cleaning,Bathroom,Replacing towels,16,00:06:00,0.85,2026-07-28 21:51:00,2026-07-28 21:51:00,2026,7,July,31,28,Tuesday
+2,Daniel,Health and Wellbeing,Nutrition,Preparing healthy meals,63,00:43:00,0.95,2026-07-29 07:25:00,2026-07-29 07:25:00,2026,7,July,31,29,Wednesday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:15:00,1.0,2026-07-29 09:36:00,2026-07-29 09:36:00,2026,7,July,31,29,Wednesday
+2,Daniel,Work,Emails,Responding to emails,41,00:21:00,1.0,2026-07-30 18:38:00,2026-07-30 18:38:00,2026,7,July,31,30,Thursday
+2,Daniel,Health and Wellbeing,Fitness,Going for a run,59,00:30:00,0.85,2026-07-31 11:13:00,2026-07-31 11:13:00,2026,7,July,31,31,Friday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:13:00,1.0,2026-07-31 16:43:00,2026-07-31 16:43:00,2026,7,July,31,31,Friday
+2,Daniel,Cleaning,Living Room,Dusting living room surfaces,22,00:16:00,0.95,2026-08-01 13:27:00,2026-08-01 13:27:00,2026,8,August,31,1,Saturday
+2,Daniel,Cleaning,Kitchen,Washing dishes,9,00:11:00,0.55,2026-08-02 09:11:00,2026-08-02 09:11:00,2026,8,August,31,2,Sunday
+2,Daniel,Health and Wellbeing,Personal Care,Skincare routine,69,00:08:00,0.9,2026-08-05 14:12:00,2026-08-05 14:12:00,2026,8,August,32,5,Wednesday
+2,Daniel,Cleaning,Bathroom,Cleaning the shower,12,00:16:00,0.9,2026-08-05 15:41:00,2026-08-05 15:41:00,2026,8,August,32,5,Wednesday
+2,Daniel,Organising,Decluttering,Organising storage cupboard,30,00:24:00,0.9,2026-08-10 14:44:00,2026-08-10 14:44:00,2026,8,August,33,10,Monday
+2,Daniel,Work,Projects,Completing project tasks,47,01:07:00,1.0,2026-08-10 18:54:00,2026-08-10 18:54:00,2026,8,August,33,10,Monday
+2,Daniel,Work,Emails,Checking work emails,40,00:24:00,1.0,2026-08-10 20:31:00,2026-08-10 20:31:00,2026,8,August,33,10,Monday
+2,Daniel,Cleaning,Kitchen,Washing dishes,9,00:15:00,0.8,2026-08-11 16:12:00,2026-08-11 16:12:00,2026,8,August,33,11,Tuesday
+2,Daniel,Health and Wellbeing,Mental Wellbeing,Meditation,66,00:13:00,0.9,2026-08-12 11:31:00,2026-08-12 11:31:00,2026,8,August,33,12,Wednesday
+2,Daniel,Work,Projects,Reviewing project progress,46,00:35:00,0.95,2026-08-12 13:28:00,2026-08-12 13:28:00,2026,8,August,33,12,Wednesday
+2,Daniel,Cleaning,Kitchen,Cleaning the oven,11,00:41:00,0.85,2026-08-13 16:06:00,2026-08-13 16:06:00,2026,8,August,33,13,Thursday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:11:00,0.9,2026-08-15 15:39:00,2026-08-15 15:39:00,2026,8,August,33,15,Saturday
+2,Daniel,Cleaning,Living Room,Tidying living room,23,00:07:00,1.0,2026-08-16 11:45:00,2026-08-16 11:45:00,2026,8,August,33,16,Sunday
+2,Daniel,Work,Emails,Checking work emails,40,00:21:00,0.8,2026-08-17 08:10:00,2026-08-17 08:10:00,2026,8,August,34,17,Monday
+2,Daniel,Organising,Decluttering,Decluttering wardrobe,28,00:39:00,0.9,2026-08-18 12:03:00,2026-08-18 12:03:00,2026,8,August,34,18,Tuesday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:13:00,1.0,2026-08-19 10:14:00,2026-08-19 10:14:00,2026,8,August,34,19,Wednesday
+2,Daniel,Cleaning,Living Room,Tidying living room,23,00:11:00,0.9,2026-08-19 19:01:00,2026-08-19 19:01:00,2026,8,August,34,19,Wednesday
+2,Daniel,Health and Wellbeing,Nutrition,Preparing lunch for work,65,00:13:00,0.85,2026-08-20 09:36:00,2026-08-20 09:36:00,2026,8,August,34,20,Thursday
+2,Daniel,Health and Wellbeing,Mental Wellbeing,Reading for relaxation,68,00:21:00,1.0,2026-08-20 19:13:00,2026-08-20 19:13:00,2026,8,August,34,20,Thursday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:10:00,0.9,2026-08-21 19:10:00,2026-08-21 19:10:00,2026,8,August,34,21,Friday
+2,Daniel,Cleaning,Living Room,Tidying living room,23,00:07:00,0.95,2026-08-23 18:26:00,2026-08-23 18:26:00,2026,8,August,34,23,Sunday
+2,Daniel,Work,Projects,Reviewing project progress,46,00:27:00,1.0,2026-08-24 16:40:00,2026-08-24 16:40:00,2026,8,August,35,24,Monday
+2,Daniel,Work,Administration,Updating work documents,44,00:28:00,0.95,2026-08-25 07:59:00,2026-08-25 07:59:00,2026,8,August,35,25,Tuesday
+2,Daniel,Cleaning,Living Room,Tidying living room,23,00:07:00,1.0,2026-08-25 20:01:00,2026-08-25 20:01:00,2026,8,August,35,25,Tuesday
+2,Daniel,Work,Emails,Checking work emails,40,00:22:00,1.0,2026-08-26 07:07:00,2026-08-26 07:07:00,2026,8,August,35,26,Wednesday
+2,Daniel,Health and Wellbeing,Fitness,Going for a walk,61,00:27:00,0.85,2026-08-26 14:39:00,2026-08-26 14:39:00,2026,8,August,35,26,Wednesday
+2,Daniel,Health and Wellbeing,Mental Wellbeing,Reading for relaxation,68,00:23:00,0.65,2026-08-27 08:05:00,2026-08-27 08:05:00,2026,8,August,35,27,Thursday
+2,Daniel,Finances,Budgeting,Tracking weekly spending,52,00:08:00,1.0,2026-08-27 09:22:00,2026-08-27 09:22:00,2026,8,August,35,27,Thursday
+2,Daniel,Health and Wellbeing,Nutrition,Preparing lunch for work,65,00:17:00,0.75,2026-08-28 17:02:00,2026-08-28 17:02:00,2026,8,August,35,28,Friday
+2,Daniel,Cleaning,Bathroom,Mopping bathroom floor,15,00:09:00,0.9,2026-08-28 20:11:00,2026-08-28 20:11:00,2026,8,August,35,28,Friday
+2,Daniel,Cleaning,Bathroom,Cleaning the shower,12,00:16:00,0.8,2026-08-29 15:37:00,2026-08-29 15:37:00,2026,8,August,35,29,Saturday
+2,Daniel,Finances,Banking,Reviewing recent transactions,56,00:12:00,0.7,2026-08-29 21:47:00,2026-08-29 21:47:00,2026,8,August,35,29,Saturday
+2,Daniel,Cleaning,Bathroom,Cleaning the shower,12,00:17:00,0.95,2026-08-30 09:50:00,2026-08-30 09:50:00,2026,8,August,35,30,Sunday
+2,Daniel,Cleaning,Hallway,Organising shoes,26,00:04:00,1.0,2026-08-30 13:53:00,2026-08-30 13:53:00,2026,8,August,35,30,Sunday
+2,Daniel,Cleaning,Bathroom,Cleaning the shower,12,00:13:00,0.95,2026-09-01 09:47:00,2026-09-01 09:47:00,2026,9,September,36,1,Tuesday
+2,Daniel,Health and Wellbeing,Nutrition,Planning weekly meals,64,00:24:00,0.95,2026-09-02 16:52:00,2026-09-02 16:52:00,2026,9,September,36,2,Wednesday
+2,Daniel,Finances,Banking,Checking bank accounts,55,00:06:00,1.0,2026-09-02 19:42:00,2026-09-02 19:42:00,2026,9,September,36,2,Wednesday
+2,Daniel,Cleaning,Hallway,Organising shoes,26,00:04:00,0.9,2026-09-03 16:26:00,2026-09-03 16:26:00,2026,9,September,36,3,Thursday
+2,Daniel,Work,Administration,Updating work documents,44,00:45:00,0.75,2026-09-05 10:29:00,2026-09-05 10:29:00,2026,9,September,36,5,Saturday
+2,Daniel,Finances,Budgeting,Reviewing monthly budget,51,00:29:00,0.85,2026-09-06 09:22:00,2026-09-06 09:22:00,2026,9,September,36,6,Sunday
+2,Daniel,Cleaning,Bathroom,Replacing towels,16,00:04:00,0.9,2026-09-06 13:45:00,2026-09-06 13:45:00,2026,9,September,36,6,Sunday
+2,Daniel,Cleaning,Bathroom,Cleaning the shower,12,00:13:00,0.95,2026-09-06 15:32:00,2026-09-06 15:32:00,2026,9,September,36,6,Sunday
+2,Daniel,Work,Projects,Completing project tasks,47,01:23:00,0.85,2026-09-06 19:44:00,2026-09-06 19:44:00,2026,9,September,36,6,Sunday
+2,Daniel,Cleaning,Living Room,Tidying living room,23,00:13:00,0.85,2026-09-06 20:22:00,2026-09-06 20:22:00,2026,9,September,36,6,Sunday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:11:00,1.0,2026-09-06 20:46:00,2026-09-06 20:46:00,2026,9,September,36,6,Sunday
+2,Daniel,Organising,Paperwork,Organising receipts,33,00:13:00,0.8,2026-09-07 08:07:00,2026-09-07 08:07:00,2026,9,September,37,7,Monday
+2,Daniel,Cleaning,Bathroom,Cleaning the sink,13,00:06:00,0.75,2026-09-07 18:58:00,2026-09-07 18:58:00,2026,9,September,37,7,Monday
+2,Daniel,Health and Wellbeing,Nutrition,Planning weekly meals,64,00:19:00,0.95,2026-09-07 20:07:00,2026-09-07 20:07:00,2026,9,September,37,7,Monday
+2,Daniel,Cleaning,Living Room,Tidying living room,23,00:10:00,0.9,2026-09-08 17:55:00,2026-09-08 17:55:00,2026,9,September,37,8,Tuesday
+2,Daniel,Finances,Financial Planning,Reviewing savings goals,57,00:20:00,0.9,2026-09-09 11:10:00,2026-09-09 11:10:00,2026,9,September,37,9,Wednesday
+2,Daniel,Health and Wellbeing,Fitness,Going for a walk,61,00:27:00,0.9,2026-09-10 09:39:00,2026-09-10 09:39:00,2026,9,September,37,10,Thursday
+2,Daniel,Cleaning,Bathroom,Cleaning the toilet,14,00:11:00,0.95,2026-09-10 14:44:00,2026-09-10 14:44:00,2026,9,September,37,10,Thursday
+2,Daniel,Work,Administration,Completing expense forms,43,00:29:00,0.95,2026-09-10 18:25:00,2026-09-10 18:25:00,2026,9,September,37,10,Thursday
+2,Daniel,Cleaning,Hallway,Vacuuming hallway,25,00:10:00,0.6,2026-09-13 08:21:00,2026-09-13 08:21:00,2026,9,September,37,13,Sunday
+2,Daniel,Cleaning,Bedroom,Vacuuming bedroom,18,00:18:00,0.95,2026-09-14 14:25:00,2026-09-14 14:25:00,2026,9,September,38,14,Monday
+2,Daniel,Cleaning,Kitchen,Mopping kitchen floor,8,00:18:00,0.9,2026-09-14 21:09:00,2026-09-14 21:09:00,2026,9,September,38,14,Monday
+2,Daniel,Finances,Bills and Payments,Checking upcoming payments,54,00:08:00,1.0,2026-09-15 21:21:00,2026-09-15 21:21:00,2026,9,September,38,15,Tuesday
+2,Daniel,Cleaning,Living Room,Tidying living room,23,00:08:00,1.0,2026-09-17 11:05:00,2026-09-17 11:05:00,2026,9,September,38,17,Thursday
+2,Daniel,Organising,Digital Organisation,Organising computer files,37,00:25:00,0.85,2026-09-18 13:48:00,2026-09-18 13:48:00,2026,9,September,38,18,Friday
+2,Daniel,Work,Administration,Organising work files,45,00:12:00,0.9,2026-09-19 07:58:00,2026-09-19 07:58:00,2026,9,September,38,19,Saturday
+2,Daniel,Health and Wellbeing,Fitness,Completing gym workout,60,01:01:00,0.9,2026-09-19 10:37:00,2026-09-19 10:37:00,2026,9,September,38,19,Saturday
+2,Daniel,Cleaning,Living Room,Vacuuming living room,21,00:23:00,0.8,2026-09-19 11:04:00,2026-09-19 11:04:00,2026,9,September,38,19,Saturday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:07:00,0.8,2026-09-19 13:50:00,2026-09-19 13:50:00,2026,9,September,38,19,Saturday
+2,Daniel,Health and Wellbeing,Fitness,Going for a walk,61,01:00:00,0.9,2026-09-21 15:20:00,2026-09-21 15:20:00,2026,9,September,39,21,Monday
+2,Daniel,Cleaning,Bedroom,Changing bedsheets,17,00:09:00,0.95,2026-09-22 21:23:00,2026-09-22 21:23:00,2026,9,September,39,22,Tuesday
+2,Daniel,Work,Emails,Checking work emails,40,00:20:00,0.65,2026-09-23 08:12:00,2026-09-23 08:12:00,2026,9,September,39,23,Wednesday
+2,Daniel,Health and Wellbeing,Personal Care,Skincare routine,69,00:07:00,0.85,2026-09-25 07:21:00,2026-09-25 07:21:00,2026,9,September,39,25,Friday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:09:00,0.95,2026-09-25 08:44:00,2026-09-25 08:44:00,2026,9,September,39,25,Friday
+2,Daniel,Work,Emails,Responding to emails,41,00:27:00,0.95,2026-09-25 20:39:00,2026-09-25 20:39:00,2026,9,September,39,25,Friday
+2,Daniel,Cleaning,Living Room,Dusting living room surfaces,22,00:13:00,0.8,2026-09-26 08:54:00,2026-09-26 08:54:00,2026,9,September,39,26,Saturday
+2,Daniel,Finances,Banking,Checking bank accounts,55,00:06:00,1.0,2026-09-27 17:18:00,2026-09-27 17:18:00,2026,9,September,39,27,Sunday
+2,Daniel,Organising,Decluttering,Sorting old belongings,29,00:39:00,1.0,2026-10-01 10:44:00,2026-10-01 10:44:00,2026,10,October,40,1,Thursday
+2,Daniel,Health and Wellbeing,Personal Care,Skincare routine,69,00:07:00,0.9,2026-10-01 16:51:00,2026-10-01 16:51:00,2026,10,October,40,1,Thursday
+2,Daniel,Cleaning,Kitchen,Washing dishes,9,00:14:00,0.9,2026-10-01 21:59:00,2026-10-01 21:59:00,2026,10,October,40,1,Thursday
+2,Daniel,Health and Wellbeing,Nutrition,Preparing healthy meals,63,00:32:00,0.95,2026-10-02 09:46:00,2026-10-02 09:46:00,2026,10,October,40,2,Friday
+2,Daniel,Cleaning,Bathroom,Cleaning the sink,13,00:09:00,0.7,2026-10-03 13:03:00,2026-10-03 13:03:00,2026,10,October,40,3,Saturday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:09:00,1.0,2026-10-04 14:28:00,2026-10-04 14:28:00,2026,10,October,40,4,Sunday
+2,Daniel,Organising,Decluttering,Sorting old belongings,29,00:42:00,0.55,2026-10-04 20:00:00,2026-10-04 20:00:00,2026,10,October,40,4,Sunday
+2,Daniel,Organising,Digital Organisation,Clearing email inbox,38,00:23:00,0.95,2026-10-06 17:10:00,2026-10-06 17:10:00,2026,10,October,41,6,Tuesday
+2,Daniel,Finances,Banking,Reviewing recent transactions,56,00:11:00,0.9,2026-10-11 08:00:00,2026-10-11 08:00:00,2026,10,October,41,11,Sunday
+2,Daniel,Work,Projects,Reviewing project progress,46,00:30:00,1.0,2026-10-12 19:25:00,2026-10-12 19:25:00,2026,10,October,42,12,Monday
+2,Daniel,Health and Wellbeing,Nutrition,Preparing lunch for work,65,00:14:00,1.0,2026-10-13 10:14:00,2026-10-13 10:14:00,2026,10,October,42,13,Tuesday
+2,Daniel,Finances,Budgeting,Reviewing monthly budget,51,00:33:00,0.85,2026-10-13 15:17:00,2026-10-13 15:17:00,2026,10,October,42,13,Tuesday
+2,Daniel,Cleaning,Bathroom,Cleaning the sink,13,00:10:00,0.85,2026-10-17 10:36:00,2026-10-17 10:36:00,2026,10,October,42,17,Saturday
+2,Daniel,Organising,Decluttering,Decluttering wardrobe,28,00:45:00,0.85,2026-10-17 12:48:00,2026-10-17 12:48:00,2026,10,October,42,17,Saturday
+2,Daniel,Health and Wellbeing,Mental Wellbeing,Meditation,66,00:13:00,0.95,2026-10-17 14:00:00,2026-10-17 14:00:00,2026,10,October,42,17,Saturday
+2,Daniel,Health and Wellbeing,Nutrition,Planning weekly meals,64,00:20:00,0.75,2026-10-17 17:10:00,2026-10-17 17:10:00,2026,10,October,42,17,Saturday
+2,Daniel,Work,Emails,Responding to emails,41,00:32:00,0.75,2026-10-17 18:53:00,2026-10-17 18:53:00,2026,10,October,42,17,Saturday
+2,Daniel,Work,Administration,Updating work documents,44,00:31:00,1.0,2026-10-19 13:02:00,2026-10-19 13:02:00,2026,10,October,43,19,Monday
+2,Daniel,Cleaning,Kitchen,Washing dishes,9,00:10:00,1.0,2026-10-25 11:52:00,2026-10-25 11:52:00,2026,10,October,43,25,Sunday
+2,Daniel,Health and Wellbeing,Nutrition,Preparing healthy meals,63,01:23:00,0.85,2026-10-26 09:26:00,2026-10-26 09:26:00,2026,10,October,44,26,Monday
+2,Daniel,Organising,Scheduling,Organising appointments,36,00:11:00,0.7,2026-10-26 16:09:00,2026-10-26 16:09:00,2026,10,October,44,26,Monday
+2,Daniel,Work,Administration,Updating work documents,44,00:23:00,0.9,2026-10-27 11:15:00,2026-10-27 11:15:00,2026,10,October,44,27,Tuesday
+2,Daniel,Cleaning,Living Room,Vacuuming living room,21,00:19:00,1.0,2026-10-27 13:28:00,2026-10-27 13:28:00,2026,10,October,44,27,Tuesday
+2,Daniel,Work,Projects,Reviewing project progress,46,00:30:00,0.95,2026-10-28 16:01:00,2026-10-28 16:01:00,2026,10,October,44,28,Wednesday
+2,Daniel,Work,Emails,Checking work emails,40,00:17:00,0.85,2026-10-28 21:44:00,2026-10-28 21:44:00,2026,10,October,44,28,Wednesday
+2,Daniel,Cleaning,Bathroom,Cleaning the sink,13,00:07:00,1.0,2026-10-30 11:08:00,2026-10-30 11:08:00,2026,10,October,44,30,Friday
+2,Daniel,Work,Administration,Updating work documents,44,00:29:00,0.75,2026-10-30 16:22:00,2026-10-30 16:22:00,2026,10,October,44,30,Friday
+2,Daniel,Cleaning,Living Room,Tidying living room,23,00:07:00,0.65,2026-10-30 20:46:00,2026-10-30 20:46:00,2026,10,October,44,30,Friday
+2,Daniel,Finances,Budgeting,Tracking weekly spending,52,00:13:00,0.9,2026-10-31 15:34:00,2026-10-31 15:34:00,2026,10,October,44,31,Saturday
+2,Daniel,Cleaning,Bathroom,Cleaning the shower,12,00:13:00,0.95,2026-11-01 10:38:00,2026-11-01 10:38:00,2026,11,November,44,1,Sunday
+2,Daniel,Work,Emails,Checking work emails,40,00:17:00,0.95,2026-11-02 09:38:00,2026-11-02 09:38:00,2026,11,November,45,2,Monday
+2,Daniel,Cleaning,Hallway,Organising shoes,26,00:05:00,0.9,2026-11-02 10:39:00,2026-11-02 10:39:00,2026,11,November,45,2,Monday
+2,Daniel,Health and Wellbeing,Fitness,Going for a run,59,00:37:00,0.95,2026-11-02 20:55:00,2026-11-02 20:55:00,2026,11,November,45,2,Monday
+2,Daniel,Cleaning,Bedroom,Organising wardrobe,20,00:30:00,1.0,2026-11-04 08:33:00,2026-11-04 08:33:00,2026,11,November,45,4,Wednesday
+2,Daniel,Cleaning,Bathroom,Cleaning the toilet,14,00:10:00,0.9,2026-11-05 13:45:00,2026-11-05 13:45:00,2026,11,November,45,5,Thursday
+2,Daniel,Finances,Banking,Checking bank accounts,55,00:04:00,1.0,2026-11-07 17:23:00,2026-11-07 17:23:00,2026,11,November,45,7,Saturday
+2,Daniel,Work,Emails,Responding to emails,41,00:22:00,0.95,2026-11-09 11:03:00,2026-11-09 11:03:00,2026,11,November,46,9,Monday
+2,Daniel,Cleaning,Living Room,Vacuuming living room,21,00:15:00,1.0,2026-11-10 14:42:00,2026-11-10 14:42:00,2026,11,November,46,10,Tuesday
+2,Daniel,Organising,Decluttering,Organising storage cupboard,30,00:37:00,0.85,2026-11-11 12:23:00,2026-11-11 12:23:00,2026,11,November,46,11,Wednesday
+2,Daniel,Work,Administration,Organising work files,45,00:14:00,0.95,2026-11-13 07:00:00,2026-11-13 07:00:00,2026,11,November,46,13,Friday
+2,Daniel,Organising,Digital Organisation,Organising computer files,37,00:18:00,0.9,2026-11-13 09:41:00,2026-11-13 09:41:00,2026,11,November,46,13,Friday
+2,Daniel,Finances,Banking,Checking bank accounts,55,00:04:00,1.0,2026-11-13 21:53:00,2026-11-13 21:53:00,2026,11,November,46,13,Friday
+2,Daniel,Health and Wellbeing,Mental Wellbeing,Journaling,67,00:20:00,0.95,2026-11-14 20:04:00,2026-11-14 20:04:00,2026,11,November,46,14,Saturday
+2,Daniel,Finances,Budgeting,Reviewing monthly budget,51,00:30:00,1.0,2026-11-15 14:39:00,2026-11-15 14:39:00,2026,11,November,46,15,Sunday
+2,Daniel,Work,Administration,Completing expense forms,43,00:17:00,0.8,2026-11-15 19:48:00,2026-11-15 19:48:00,2026,11,November,46,15,Sunday
+2,Daniel,Cleaning,Bedroom,Vacuuming bedroom,18,00:13:00,1.0,2026-11-16 08:02:00,2026-11-16 08:02:00,2026,11,November,47,16,Monday
+2,Daniel,Work,Administration,Updating work documents,44,00:30:00,0.75,2026-11-16 09:15:00,2026-11-16 09:15:00,2026,11,November,47,16,Monday
+2,Daniel,Work,Emails,Responding to emails,41,00:19:00,0.65,2026-11-16 19:53:00,2026-11-16 19:53:00,2026,11,November,47,16,Monday
+2,Daniel,Cleaning,Kitchen,Washing dishes,9,00:22:00,0.75,2026-11-16 21:16:00,2026-11-16 21:16:00,2026,11,November,47,16,Monday
+2,Daniel,Health and Wellbeing,Mental Wellbeing,Meditation,66,00:13:00,0.9,2026-11-17 08:29:00,2026-11-17 08:29:00,2026,11,November,47,17,Tuesday
+2,Daniel,Cleaning,Bathroom,Mopping bathroom floor,15,00:10:00,1.0,2026-11-17 14:09:00,2026-11-17 14:09:00,2026,11,November,47,17,Tuesday
+2,Daniel,Cleaning,Living Room,Vacuuming living room,21,00:14:00,0.85,2026-11-18 08:40:00,2026-11-18 08:40:00,2026,11,November,47,18,Wednesday
+2,Daniel,Finances,Banking,Reviewing recent transactions,56,00:08:00,1.0,2026-11-20 10:44:00,2026-11-20 10:44:00,2026,11,November,47,20,Friday
+2,Daniel,Cleaning,Kitchen,Cleaning kitchen appliances,10,00:26:00,1.0,2026-11-20 18:17:00,2026-11-20 18:17:00,2026,11,November,47,20,Friday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:08:00,1.0,2026-11-21 16:11:00,2026-11-21 16:11:00,2026,11,November,47,21,Saturday
+2,Daniel,Health and Wellbeing,Personal Care,Skincare routine,69,00:09:00,0.95,2026-11-23 08:20:00,2026-11-23 08:20:00,2026,11,November,48,23,Monday
+2,Daniel,Work,Emails,Responding to emails,41,00:28:00,1.0,2026-11-24 16:50:00,2026-11-24 16:50:00,2026,11,November,48,24,Tuesday
+2,Daniel,Finances,Bills and Payments,Checking upcoming payments,54,00:08:00,0.9,2026-11-26 19:33:00,2026-11-26 19:33:00,2026,11,November,48,26,Thursday
+2,Daniel,Organising,Paperwork,Sorting incoming post,31,00:09:00,0.85,2026-11-27 13:48:00,2026-11-27 13:48:00,2026,11,November,48,27,Friday
+2,Daniel,Health and Wellbeing,Fitness,Stretching exercises,62,00:12:00,0.85,2026-11-27 14:18:00,2026-11-27 14:18:00,2026,11,November,48,27,Friday
+2,Daniel,Work,Emails,Checking work emails,40,00:22:00,0.95,2026-11-27 16:38:00,2026-11-27 16:38:00,2026,11,November,48,27,Friday
+2,Daniel,Work,Projects,Preparing project updates,48,00:25:00,1.0,2026-11-28 11:44:00,2026-11-28 11:44:00,2026,11,November,48,28,Saturday
+2,Daniel,Cleaning,Living Room,Cleaning living room windows,24,00:18:00,0.95,2026-11-28 16:27:00,2026-11-28 16:27:00,2026,11,November,48,28,Saturday
+2,Daniel,Cleaning,Hallway,Vacuuming hallway,25,00:09:00,0.95,2026-11-29 14:12:00,2026-11-29 14:12:00,2026,11,November,48,29,Sunday
+2,Daniel,Cleaning,Kitchen,Cleaning the oven,11,00:50:00,0.65,2026-11-30 07:40:00,2026-11-30 07:40:00,2026,11,November,49,30,Monday
+2,Daniel,Work,Projects,Reviewing project progress,46,00:22:00,0.75,2026-11-30 08:09:00,2026-11-30 08:09:00,2026,11,November,49,30,Monday
+2,Daniel,Organising,Decluttering,Decluttering wardrobe,28,00:59:00,0.95,2026-11-30 09:43:45,2026-11-30 09:43:45,2026,11,November,49,30,Monday
+2,Daniel,Cleaning,Hallway,Cleaning hallway surfaces,27,00:09:00,1.0,2026-11-30 13:02:01,2026-11-30 13:02:01,2026,11,November,49,30,Monday
+2,Daniel,Organising,Paperwork,Organising receipts,33,00:19:00,0.85,2026-11-30 17:58:04,2026-11-30 17:58:04,2026,11,November,49,30,Monday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:06:00,1.0,2026-12-05 08:54:00,2026-12-05 08:54:00,2026,12,December,49,5,Saturday
+2,Daniel,Cleaning,Kitchen,Wiping kitchen surfaces,7,00:06:00,1.0,2026-12-09 08:54:00,2026-12-09 08:54:00,2026,12,December,50,9,Wednesday
+34,nate,House Cleaning,Kitchen,Clean kitchen surfaces,72,00:48:00,1.0,2026-11-29 13:35:00,2026-11-29 13:35:00,2026,11,November,48,29,Sunday
+34,nate,House Cleaning,Kitchen,Clean kitchen surfaces,72,00:54:00,0.5,2026-11-27 17:07:00,2026-11-27 17:07:00,2026,11,November,48,27,Friday
+34,nate,House Cleaning,Kitchen,Clean kitchen surfaces,72,01:12:00,0.75,2026-11-25 10:14:00,2026-11-25 10:14:00,2026,11,November,48,25,Wednesday
+34,nate,House Cleaning,Kitchen,Clean kitchen surfaces,72,00:47:00,1.0,2026-11-22 17:05:00,2026-11-22 17:05:00,2026,11,November,47,22,Sunday
+34,nate,House Cleaning,Kitchen,Clean kitchen surfaces,72,00:49:00,1.0,2026-11-15 11:13:00,2026-11-15 11:13:00,2026,11,November,46,15,Sunday
+34,nate,House Cleaning,Kitchen,Clean the fridge,73,00:49:00,1.0,2026-11-28 09:58:00,2026-11-28 09:58:00,2026,11,November,48,28,Saturday
+34,nate,House Cleaning,Kitchen,Clean the fridge,73,00:44:00,0.5,2026-11-24 19:45:00,2026-11-24 19:45:00,2026,11,November,48,24,Tuesday
+34,nate,House Cleaning,Kitchen,Clean the fridge,73,01:25:00,0.25,2026-11-16 13:08:00,2026-11-16 13:08:00,2026,11,November,47,16,Monday
+34,nate,House Cleaning,Kitchen,Clean the fridge,73,01:10:00,0.5,2026-11-10 19:10:00,2026-11-10 19:10:00,2026,11,November,46,10,Tuesday
+34,nate,House Cleaning,Kitchen,Clean the fridge,73,00:16:00,1.0,2026-11-09 18:50:00,2026-11-09 18:50:00,2026,11,November,46,9,Monday
+34,nate,House Cleaning,Kitchen,Clean the fridge,73,00:46:00,0.75,2026-11-07 19:43:00,2026-11-07 19:43:00,2026,11,November,45,7,Saturday
+34,nate,House Cleaning,Bathroom,Clean the shower,74,01:13:00,0.5,2026-11-29 08:15:00,2026-11-29 08:15:00,2026,11,November,48,29,Sunday
+34,nate,House Cleaning,Bathroom,Clean the shower,74,00:20:00,1.0,2026-11-21 11:27:00,2026-11-21 11:27:00,2026,11,November,47,21,Saturday
+34,nate,House Cleaning,Bathroom,Clean the shower,74,00:19:00,1.0,2026-11-16 18:26:00,2026-11-16 18:26:00,2026,11,November,47,16,Monday
+34,nate,House Cleaning,Bathroom,Clean the shower,74,01:05:00,0.75,2026-11-15 09:30:00,2026-11-15 09:30:00,2026,11,November,46,15,Sunday
+34,nate,House Cleaning,Bathroom,Clean the shower,74,01:18:00,1.0,2026-11-14 14:28:00,2026-11-14 14:28:00,2026,11,November,46,14,Saturday
+34,nate,House Cleaning,Bathroom,Clean the shower,74,00:38:00,1.0,2026-11-10 09:45:00,2026-11-10 09:45:00,2026,11,November,46,10,Tuesday
+34,nate,House Cleaning,Bathroom,Clean the shower,74,00:28:00,1.0,2026-11-07 14:19:00,2026-11-07 14:19:00,2026,11,November,45,7,Saturday
+34,nate,House Cleaning,Bathroom,Clean the toilet,75,01:02:00,1.0,2026-11-28 14:28:00,2026-11-28 14:28:00,2026,11,November,48,28,Saturday
+34,nate,House Cleaning,Bathroom,Clean the toilet,75,00:15:00,1.0,2026-11-20 15:03:00,2026-11-20 15:03:00,2026,11,November,47,20,Friday
+34,nate,House Cleaning,Bathroom,Clean the toilet,75,00:20:00,0.5,2026-11-10 13:56:00,2026-11-10 13:56:00,2026,11,November,46,10,Tuesday
+34,nate,House Cleaning,Bathroom,Clean the toilet,75,01:01:00,0.25,2026-11-07 17:39:00,2026-11-07 17:39:00,2026,11,November,45,7,Saturday
+34,nate,House Cleaning,Bathroom,Clean the mirror,76,00:26:00,0.25,2026-11-25 14:02:00,2026-11-25 14:02:00,2026,11,November,48,25,Wednesday
+34,nate,House Cleaning,Bathroom,Clean the mirror,76,01:10:00,1.0,2026-11-15 18:24:00,2026-11-15 18:24:00,2026,11,November,46,15,Sunday
+34,nate,House Cleaning,Bedroom,Change bed sheets,77,01:13:00,1.0,2026-11-23 10:48:00,2026-11-23 10:48:00,2026,11,November,48,23,Monday
+34,nate,House Cleaning,Bedroom,Organise wardrobe,78,01:17:00,1.0,2026-11-22 17:42:00,2026-11-22 17:42:00,2026,11,November,47,22,Sunday
+34,nate,House Cleaning,Bedroom,Organise wardrobe,78,01:21:00,1.0,2026-11-21 12:45:00,2026-11-21 12:45:00,2026,11,November,47,21,Saturday
+34,nate,House Cleaning,Bedroom,Organise wardrobe,78,00:31:00,0.25,2026-11-14 09:17:00,2026-11-14 09:17:00,2026,11,November,46,14,Saturday
+34,nate,House Cleaning,Bedroom,Organise wardrobe,78,00:41:00,0.5,2026-11-05 14:30:00,2026-11-05 14:30:00,2026,11,November,45,5,Thursday
+34,nate,House Cleaning,Bedroom,Vacuum bedroom,79,00:46:00,1.0,2026-11-12 15:54:00,2026-11-12 15:54:00,2026,11,November,46,12,Thursday
+34,nate,House Cleaning,Bedroom,Vacuum bedroom,79,00:17:00,1.0,2026-11-04 12:15:00,2026-11-04 12:15:00,2026,11,November,45,4,Wednesday
+34,nate,House Cleaning,Guest Room,Dust furniture,80,00:50:00,0.25,2026-11-30 13:54:00,2026-11-30 13:54:00,2026,11,November,49,30,Monday
+34,nate,House Cleaning,Guest Room,Dust furniture,80,00:43:00,0.25,2026-11-25 11:37:00,2026-11-25 11:37:00,2026,11,November,48,25,Wednesday
+34,nate,House Cleaning,Guest Room,Dust furniture,80,01:20:00,0.25,2026-11-07 13:59:00,2026-11-07 13:59:00,2026,11,November,45,7,Saturday
+34,nate,House Cleaning,Guest Room,Dust furniture,80,00:53:00,0.5,2026-11-06 15:03:00,2026-11-06 15:03:00,2026,11,November,45,6,Friday
+34,nate,House Cleaning,Guest Room,Vacuum living room,81,01:29:00,1.0,2026-12-02 17:46:00,2026-12-02 17:46:00,2026,12,December,49,2,Wednesday
+34,nate,House Cleaning,Guest Room,Vacuum living room,81,01:10:00,0.5,2026-11-30 09:13:00,2026-11-30 09:13:00,2026,11,November,49,30,Monday
+34,nate,House Cleaning,Guest Room,Vacuum living room,81,00:15:00,1.0,2026-11-15 12:14:00,2026-11-15 12:14:00,2026,11,November,46,15,Sunday
+34,nate,House Cleaning,Guest Room,Vacuum living room,81,00:58:00,1.0,2026-11-09 12:20:00,2026-11-09 12:20:00,2026,11,November,46,9,Monday
+34,nate,House Cleaning,Guest Room,Tidy the sofa,82,00:12:00,0.5,2026-11-25 10:12:00,2026-11-25 10:12:00,2026,11,November,48,25,Wednesday
+34,nate,House Cleaning,Guest Room,Tidy the sofa,82,01:21:00,1.0,2026-11-19 11:04:00,2026-11-19 11:04:00,2026,11,November,47,19,Thursday
+34,nate,House Cleaning,Guest Room,Tidy the sofa,82,01:11:00,1.0,2026-11-12 14:12:00,2026-11-12 14:12:00,2026,11,November,46,12,Thursday
+34,nate,House Cleaning,Guest Room,Tidy the sofa,82,00:33:00,0.25,2026-11-09 16:26:00,2026-11-09 16:26:00,2026,11,November,46,9,Monday
+34,nate,House Cleaning,Guest Room,Tidy the sofa,82,01:24:00,0.75,2026-11-03 17:22:00,2026-11-03 17:22:00,2026,11,November,45,3,Tuesday
+34,nate,Organising and Productivity,Decluttering,Sort unwanted clothes,83,00:11:00,0.5,2026-11-30 14:25:00,2026-11-30 14:25:00,2026,11,November,49,30,Monday
+34,nate,Organising and Productivity,Decluttering,Sort unwanted clothes,83,00:07:00,0.75,2026-11-23 15:55:00,2026-11-23 15:55:00,2026,11,November,48,23,Monday
+34,nate,Organising and Productivity,Decluttering,Sort unwanted clothes,83,01:13:00,1.0,2026-11-18 18:53:00,2026-11-18 18:53:00,2026,11,November,47,18,Wednesday
+34,nate,Organising and Productivity,Decluttering,Sort unwanted clothes,83,00:18:00,1.0,2026-11-13 15:50:00,2026-11-13 15:50:00,2026,11,November,46,13,Friday
+34,nate,Organising and Productivity,Decluttering,Sort unwanted clothes,83,01:03:00,1.0,2026-11-06 19:22:00,2026-11-06 19:22:00,2026,11,November,45,6,Friday
+34,nate,Organising and Productivity,Decluttering,Sort unwanted clothes,83,01:28:00,1.0,2026-11-05 10:11:00,2026-11-05 10:11:00,2026,11,November,45,5,Thursday
+34,nate,Organising and Productivity,Decluttering,Organise drawers,84,00:26:00,0.5,2026-11-18 17:06:00,2026-11-18 17:06:00,2026,11,November,47,18,Wednesday
+34,nate,Organising and Productivity,Decluttering,Organise drawers,84,01:09:00,1.0,2026-11-17 14:29:00,2026-11-17 14:29:00,2026,11,November,47,17,Tuesday
+34,nate,Organising and Productivity,Decluttering,Organise drawers,84,00:14:00,0.75,2026-11-11 09:56:00,2026-11-11 09:56:00,2026,11,November,46,11,Wednesday
+34,nate,Organising and Productivity,Decluttering,Organise drawers,84,01:25:00,0.25,2026-11-10 19:48:00,2026-11-10 19:48:00,2026,11,November,46,10,Tuesday
+34,nate,Organising and Productivity,Decluttering,Organise drawers,84,01:25:00,0.25,2026-11-05 14:32:00,2026-11-05 14:32:00,2026,11,November,45,5,Thursday
+34,nate,Organising and Productivity,Decluttering,Clear desk,85,00:16:00,0.5,2026-11-29 16:48:00,2026-11-29 16:48:00,2026,11,November,48,29,Sunday
+34,nate,Organising and Productivity,Decluttering,Clear desk,85,01:09:00,1.0,2026-11-24 12:46:00,2026-11-24 12:46:00,2026,11,November,48,24,Tuesday
+34,nate,Organising and Productivity,Paperwork,Sort documents,86,00:29:00,0.25,2026-11-25 12:33:00,2026-11-25 12:33:00,2026,11,November,48,25,Wednesday
+34,nate,Organising and Productivity,Paperwork,Sort documents,86,00:46:00,0.5,2026-11-15 09:54:00,2026-11-15 09:54:00,2026,11,November,46,15,Sunday
+34,nate,Organising and Productivity,Paperwork,Sort documents,86,01:12:00,1.0,2026-11-08 16:44:00,2026-11-08 16:44:00,2026,11,November,45,8,Sunday
+34,nate,Organising and Productivity,Paperwork,File receipts,87,00:34:00,0.5,2026-11-27 10:18:00,2026-11-27 10:18:00,2026,11,November,48,27,Friday
+34,nate,Organising and Productivity,Paperwork,File receipts,87,00:44:00,1.0,2026-11-21 09:17:00,2026-11-21 09:17:00,2026,11,November,47,21,Saturday
+34,nate,Organising and Productivity,Paperwork,File receipts,87,01:08:00,1.0,2026-11-06 13:45:00,2026-11-06 13:45:00,2026,11,November,45,6,Friday
+34,nate,Organising and Productivity,Paperwork,File receipts,87,00:49:00,0.75,2026-11-03 10:06:00,2026-11-03 10:06:00,2026,11,November,45,3,Tuesday
+34,nate,Organising and Productivity,Paperwork,Review important letters,88,01:08:00,1.0,2026-11-25 17:11:00,2026-11-25 17:11:00,2026,11,November,48,25,Wednesday
+34,nate,Organising and Productivity,Paperwork,Review important letters,88,00:50:00,1.0,2026-11-24 09:19:00,2026-11-24 09:19:00,2026,11,November,48,24,Tuesday
+34,nate,Organising and Productivity,Paperwork,Review important letters,88,01:19:00,0.25,2026-11-12 14:04:00,2026-11-12 14:04:00,2026,11,November,46,12,Thursday
+34,nate,Organising and Productivity,Paperwork,Review important letters,88,00:18:00,0.75,2026-11-04 08:42:00,2026-11-04 08:42:00,2026,11,November,45,4,Wednesday
+34,nate,Organising and Productivity,Scheduling,Plan the week,89,01:00:00,1.0,2026-11-30 14:53:00,2026-11-30 14:53:00,2026,11,November,49,30,Monday
+34,nate,Organising and Productivity,Scheduling,Plan the week,89,00:39:00,1.0,2026-11-25 09:50:00,2026-11-25 09:50:00,2026,11,November,48,25,Wednesday
+34,nate,Organising and Productivity,Scheduling,Plan the week,89,00:47:00,0.75,2026-11-20 13:17:00,2026-11-20 13:17:00,2026,11,November,47,20,Friday
+34,nate,Organising and Productivity,Scheduling,Plan the week,89,00:25:00,1.0,2026-11-12 11:02:00,2026-11-12 11:02:00,2026,11,November,46,12,Thursday
+34,nate,Organising and Productivity,Scheduling,Plan the week,89,01:19:00,1.0,2026-11-09 09:53:00,2026-11-09 09:53:00,2026,11,November,46,9,Monday
+34,nate,Organising and Productivity,Scheduling,Plan the week,89,00:58:00,0.75,2026-11-03 10:01:00,2026-11-03 10:01:00,2026,11,November,45,3,Tuesday
+34,nate,Organising and Productivity,Scheduling,Review appointments,90,01:11:00,0.25,2026-11-28 18:10:00,2026-11-28 18:10:00,2026,11,November,48,28,Saturday
+34,nate,Organising and Productivity,Scheduling,Review appointments,90,00:24:00,0.75,2026-11-19 08:45:00,2026-11-19 08:45:00,2026,11,November,47,19,Thursday
+34,nate,Organising and Productivity,Scheduling,Review appointments,90,01:06:00,1.0,2026-11-03 14:50:00,2026-11-03 14:50:00,2026,11,November,45,3,Tuesday
+34,nate,Organising and Productivity,Scheduling,Update calendar,91,01:29:00,0.5,2026-11-26 08:23:00,2026-11-26 08:23:00,2026,11,November,48,26,Thursday
+34,nate,Organising and Productivity,Scheduling,Update calendar,91,00:17:00,1.0,2026-11-19 11:30:00,2026-11-19 11:30:00,2026,11,November,47,19,Thursday
+34,nate,Organising and Productivity,Scheduling,Update calendar,91,00:11:00,0.75,2026-11-18 10:46:00,2026-11-18 10:46:00,2026,11,November,47,18,Wednesday
+34,nate,Organising and Productivity,Scheduling,Update calendar,91,00:43:00,1.0,2026-11-06 19:28:00,2026-11-06 19:28:00,2026,11,November,45,6,Friday
+34,nate,Organising and Productivity,Scheduling,Update calendar,91,01:09:00,1.0,2026-11-05 16:56:00,2026-11-05 16:56:00,2026,11,November,45,5,Thursday
+34,nate,Work,Emails,Check inbox,92,01:15:00,0.25,2026-11-27 10:56:00,2026-11-27 10:56:00,2026,11,November,48,27,Friday
+34,nate,Work,Emails,Check inbox,92,00:13:00,1.0,2026-11-26 19:42:00,2026-11-26 19:42:00,2026,11,November,48,26,Thursday
+34,nate,Work,Emails,Check inbox,92,00:41:00,1.0,2026-11-24 18:36:00,2026-11-24 18:36:00,2026,11,November,48,24,Tuesday
+34,nate,Work,Emails,Check inbox,92,00:53:00,1.0,2026-11-23 09:12:00,2026-11-23 09:12:00,2026,11,November,48,23,Monday
+34,nate,Work,Emails,Check inbox,92,01:03:00,0.25,2026-11-19 15:11:00,2026-11-19 15:11:00,2026,11,November,47,19,Thursday
+34,nate,Work,Emails,Check inbox,92,00:40:00,1.0,2026-11-12 14:42:00,2026-11-12 14:42:00,2026,11,November,46,12,Thursday
+34,nate,Work,Emails,Check inbox,92,00:16:00,1.0,2026-11-06 18:28:00,2026-11-06 18:28:00,2026,11,November,45,6,Friday
+34,nate,Work,Emails,Reply to emails,93,01:08:00,1.0,2026-11-29 12:35:00,2026-11-29 12:35:00,2026,11,November,48,29,Sunday
+34,nate,Work,Emails,Reply to emails,93,00:16:00,0.25,2026-11-08 15:50:00,2026-11-08 15:50:00,2026,11,November,45,8,Sunday
+34,nate,Work,Emails,Organise inbox,94,00:36:00,0.25,2026-11-14 11:19:00,2026-11-14 11:19:00,2026,11,November,46,14,Saturday
+34,nate,Work,Emails,Organise inbox,94,00:29:00,0.75,2026-11-04 17:23:00,2026-11-04 17:23:00,2026,11,November,45,4,Wednesday
+34,nate,Work,Administration,Update records,95,01:00:00,0.25,2026-12-02 18:09:00,2026-12-02 18:09:00,2026,12,December,49,2,Wednesday
+34,nate,Work,Administration,Update records,95,00:35:00,0.75,2026-11-15 14:34:00,2026-11-15 14:34:00,2026,11,November,46,15,Sunday
+34,nate,Work,Administration,Update records,95,00:32:00,0.75,2026-11-09 13:09:00,2026-11-09 13:09:00,2026,11,November,46,9,Monday
+34,nate,Work,Administration,Update records,95,01:11:00,0.25,2026-11-07 18:50:00,2026-11-07 18:50:00,2026,11,November,45,7,Saturday
+34,nate,Work,Administration,Prepare documents,96,00:32:00,1.0,2026-11-26 15:52:00,2026-11-26 15:52:00,2026,11,November,48,26,Thursday
+34,nate,Work,Administration,Prepare documents,96,01:20:00,0.25,2026-11-17 10:03:00,2026-11-17 10:03:00,2026,11,November,47,17,Tuesday
+34,nate,Work,Administration,Complete weekly report,97,00:17:00,0.5,2026-11-25 11:47:00,2026-11-25 11:47:00,2026,11,November,48,25,Wednesday
+34,nate,Work,Administration,Complete weekly report,97,00:53:00,0.75,2026-11-05 18:41:00,2026-11-05 18:41:00,2026,11,November,45,5,Thursday
+34,nate,Work,Project,Review project progress,98,00:29:00,1.0,2026-11-18 19:01:00,2026-11-18 19:01:00,2026,11,November,47,18,Wednesday
+34,nate,Work,Project,Review project progress,98,01:07:00,1.0,2026-11-15 08:57:00,2026-11-15 08:57:00,2026,11,November,46,15,Sunday
+34,nate,Work,Project,Review project progress,98,00:07:00,0.5,2026-11-03 19:14:00,2026-11-03 19:14:00,2026,11,November,45,3,Tuesday
+34,nate,Work,Project,Complete project tasks,99,01:17:00,0.25,2026-11-28 15:45:00,2026-11-28 15:45:00,2026,11,November,48,28,Saturday
+34,nate,Work,Project,Complete project tasks,99,01:03:00,1.0,2026-11-26 17:38:00,2026-11-26 17:38:00,2026,11,November,48,26,Thursday
+34,nate,Work,Project,Complete project tasks,99,01:13:00,1.0,2026-11-13 15:30:00,2026-11-13 15:30:00,2026,11,November,46,13,Friday
+34,nate,Work,Project,Complete project tasks,99,00:42:00,0.25,2026-11-12 16:09:00,2026-11-12 16:09:00,2026,11,November,46,12,Thursday
+34,nate,Work,Project,Complete project tasks,99,00:41:00,1.0,2026-11-11 12:08:00,2026-11-11 12:08:00,2026,11,November,46,11,Wednesday
+34,nate,Work,Project,Complete project tasks,99,01:27:00,0.75,2026-11-09 11:39:00,2026-11-09 11:39:00,2026,11,November,46,9,Monday
+34,nate,Work,Project,Complete project tasks,99,01:25:00,0.75,2026-11-04 13:34:00,2026-11-04 13:34:00,2026,11,November,45,4,Wednesday
+34,nate,Work,Project,Prepare project notes,100,00:45:00,0.75,2026-11-28 09:41:00,2026-11-28 09:41:00,2026,11,November,48,28,Saturday
+34,nate,Work,Project,Prepare project notes,100,00:45:00,0.75,2026-11-12 10:14:00,2026-11-12 10:14:00,2026,11,November,46,12,Thursday
+34,nate,Work,Project,Prepare project notes,100,00:48:00,0.75,2026-11-09 19:45:00,2026-11-09 19:45:00,2026,11,November,46,9,Monday
+34,nate,Finances,Budgeting,Review monthly budget,101,01:18:00,1.0,2026-11-05 18:37:00,2026-11-05 18:37:00,2026,11,November,45,5,Thursday
+34,nate,Finances,Budgeting,Review monthly budget,101,00:18:00,0.75,2026-11-04 10:43:00,2026-11-04 10:43:00,2026,11,November,45,4,Wednesday
+34,nate,Finances,Budgeting,Track daily expenses,102,00:45:00,1.0,2026-11-26 11:19:00,2026-11-26 11:19:00,2026,11,November,48,26,Thursday
+34,nate,Finances,Budgeting,Track daily expenses,102,00:27:00,0.5,2026-11-20 14:34:00,2026-11-20 14:34:00,2026,11,November,47,20,Friday
+34,nate,Finances,Budgeting,Update savings plan,103,01:20:00,1.0,2026-11-28 16:51:00,2026-11-28 16:51:00,2026,11,November,48,28,Saturday
+34,nate,Finances,Budgeting,Update savings plan,103,01:14:00,0.25,2026-11-22 15:37:00,2026-11-22 15:37:00,2026,11,November,47,22,Sunday
+34,nate,Finances,Budgeting,Update savings plan,103,00:39:00,0.5,2026-11-15 19:40:00,2026-11-15 19:40:00,2026,11,November,46,15,Sunday
+34,nate,Finances,Bills and Payments,Review bills,104,01:02:00,1.0,2026-12-02 19:38:00,2026-12-02 19:38:00,2026,12,December,49,2,Wednesday
+34,nate,Finances,Bills and Payments,Review bills,104,00:06:00,0.25,2026-11-11 15:05:00,2026-11-11 15:05:00,2026,11,November,46,11,Wednesday
+34,nate,Finances,Bills and Payments,Pay utility bills,105,00:32:00,1.0,2026-11-28 18:11:00,2026-11-28 18:11:00,2026,11,November,48,28,Saturday
+34,nate,Finances,Bills and Payments,Pay utility bills,105,00:11:00,1.0,2026-11-24 15:38:00,2026-11-24 15:38:00,2026,11,November,48,24,Tuesday
+34,nate,Finances,Bills and Payments,Pay utility bills,105,00:52:00,1.0,2026-11-15 16:23:00,2026-11-15 16:23:00,2026,11,November,46,15,Sunday
+34,nate,Finances,Bills and Payments,Pay utility bills,105,01:13:00,1.0,2026-11-13 18:56:00,2026-11-13 18:56:00,2026,11,November,46,13,Friday
+34,nate,Finances,Bills and Payments,Review subscriptions,106,01:11:00,1.0,2026-11-16 08:01:00,2026-11-16 08:01:00,2026,11,November,47,16,Monday
+34,nate,Finances,Bills and Payments,Review subscriptions,106,01:08:00,0.25,2026-11-10 10:07:00,2026-11-10 10:07:00,2026,11,November,46,10,Tuesday
+34,nate,Finances,Bills and Payments,Review subscriptions,106,00:10:00,1.0,2026-11-06 09:57:00,2026-11-06 09:57:00,2026,11,November,45,6,Friday
+34,nate,Finances,Bills and Payments,Review subscriptions,106,00:32:00,1.0,2026-11-04 10:04:00,2026-11-04 10:04:00,2026,11,November,45,4,Wednesday
+34,nate,Finances,Banking,Check bank balance,107,00:25:00,0.25,2026-11-19 08:37:00,2026-11-19 08:37:00,2026,11,November,47,19,Thursday
+34,nate,Finances,Banking,Check bank balance,107,01:09:00,0.25,2026-11-18 17:40:00,2026-11-18 17:40:00,2026,11,November,47,18,Wednesday
+34,nate,Finances,Banking,Review transactions,108,00:56:00,0.75,2026-11-29 18:23:00,2026-11-29 18:23:00,2026,11,November,48,29,Sunday
+34,nate,Finances,Banking,Review transactions,108,01:20:00,0.75,2026-11-27 19:57:00,2026-11-27 19:57:00,2026,11,November,48,27,Friday
+34,nate,Finances,Banking,Review transactions,108,00:48:00,0.75,2026-11-24 09:13:00,2026-11-24 09:13:00,2026,11,November,48,24,Tuesday
+34,nate,Finances,Banking,Review transactions,108,01:23:00,0.5,2026-11-13 18:37:00,2026-11-13 18:37:00,2026,11,November,46,13,Friday
+34,nate,Finances,Banking,Review transactions,108,00:29:00,0.5,2026-11-12 17:20:00,2026-11-12 17:20:00,2026,11,November,46,12,Thursday
+34,nate,Finances,Banking,Transfer savings,109,01:02:00,0.75,2026-11-30 09:13:00,2026-11-30 09:13:00,2026,11,November,49,30,Monday
+34,nate,Finances,Banking,Transfer savings,109,01:06:00,1.0,2026-11-29 10:26:00,2026-11-29 10:26:00,2026,11,November,48,29,Sunday
+34,nate,Finances,Banking,Transfer savings,109,01:20:00,0.75,2026-11-14 09:12:00,2026-11-14 09:12:00,2026,11,November,46,14,Saturday
+34,nate,Finances,Banking,Transfer savings,109,00:46:00,1.0,2026-11-12 15:11:00,2026-11-12 15:11:00,2026,11,November,46,12,Thursday
+34,nate,Finances,Banking,Transfer savings,109,00:16:00,1.0,2026-11-05 19:36:00,2026-11-05 19:36:00,2026,11,November,45,5,Thursday
+34,nate,Health and Wellbeing,Fitness,Go for a run,110,00:58:00,0.5,2026-11-21 18:10:00,2026-11-21 18:10:00,2026,11,November,47,21,Saturday
+34,nate,Health and Wellbeing,Fitness,Go for a run,110,01:24:00,1.0,2026-11-18 19:01:00,2026-11-18 19:01:00,2026,11,November,47,18,Wednesday
+34,nate,Health and Wellbeing,Fitness,Go for a run,110,00:49:00,1.0,2026-11-17 09:23:00,2026-11-17 09:23:00,2026,11,November,47,17,Tuesday
+34,nate,Health and Wellbeing,Fitness,Go for a run,110,01:11:00,0.25,2026-11-15 14:46:00,2026-11-15 14:46:00,2026,11,November,46,15,Sunday
+34,nate,Health and Wellbeing,Fitness,Strength training,111,01:29:00,0.25,2026-11-26 14:09:00,2026-11-26 14:09:00,2026,11,November,48,26,Thursday
+34,nate,Health and Wellbeing,Fitness,Strength training,111,00:58:00,0.75,2026-11-25 19:01:00,2026-11-25 19:01:00,2026,11,November,48,25,Wednesday
+34,nate,Health and Wellbeing,Fitness,Strength training,111,01:07:00,1.0,2026-11-15 09:19:00,2026-11-15 09:19:00,2026,11,November,46,15,Sunday
+34,nate,Health and Wellbeing,Fitness,Strength training,111,01:23:00,1.0,2026-11-14 08:18:00,2026-11-14 08:18:00,2026,11,November,46,14,Saturday
+34,nate,Health and Wellbeing,Fitness,Stretching exercises,112,00:20:00,1.0,2026-12-02 13:04:00,2026-12-02 13:04:00,2026,12,December,49,2,Wednesday
+34,nate,Health and Wellbeing,Fitness,Stretching exercises,112,00:44:00,0.25,2026-11-28 17:21:00,2026-11-28 17:21:00,2026,11,November,48,28,Saturday
+34,nate,Health and Wellbeing,Fitness,Stretching exercises,112,00:16:00,1.0,2026-11-10 11:37:00,2026-11-10 11:37:00,2026,11,November,46,10,Tuesday
+34,nate,Health and Wellbeing,Nutrition,Prepare breakfast,113,00:44:00,1.0,2026-11-24 10:22:00,2026-11-24 10:22:00,2026,11,November,48,24,Tuesday
+34,nate,Health and Wellbeing,Nutrition,Prepare breakfast,113,01:22:00,1.0,2026-11-06 14:29:00,2026-11-06 14:29:00,2026,11,November,45,6,Friday
+34,nate,Health and Wellbeing,Nutrition,Meal preparation,114,00:19:00,1.0,2026-12-01 08:41:00,2026-12-01 08:41:00,2026,12,December,49,1,Tuesday
+34,nate,Health and Wellbeing,Nutrition,Meal preparation,114,00:12:00,1.0,2026-11-26 10:18:00,2026-11-26 10:18:00,2026,11,November,48,26,Thursday
+34,nate,Health and Wellbeing,Nutrition,Meal preparation,114,00:42:00,0.75,2026-11-23 13:35:00,2026-11-23 13:35:00,2026,11,November,48,23,Monday
+34,nate,Health and Wellbeing,Nutrition,Plan weekly meals,115,00:26:00,1.0,2026-11-27 16:28:00,2026-11-27 16:28:00,2026,11,November,48,27,Friday
+34,nate,Health and Wellbeing,Nutrition,Plan weekly meals,115,00:41:00,1.0,2026-11-12 11:37:00,2026-11-12 11:37:00,2026,11,November,46,12,Thursday
+34,nate,Health and Wellbeing,Nutrition,Plan weekly meals,115,00:37:00,0.5,2026-11-07 14:52:00,2026-11-07 14:52:00,2026,11,November,45,7,Saturday
+34,nate,Health and Wellbeing,Nutrition,Plan weekly meals,115,00:39:00,0.25,2026-11-04 15:53:00,2026-11-04 15:53:00,2026,11,November,45,4,Wednesday
+34,nate,Health and Wellbeing,Mental Wellbeing,Meditation,116,01:07:00,1.0,2026-11-18 16:28:00,2026-11-18 16:28:00,2026,11,November,47,18,Wednesday
+34,nate,Health and Wellbeing,Mental Wellbeing,Meditation,116,00:27:00,1.0,2026-11-09 13:46:00,2026-11-09 13:46:00,2026,11,November,46,9,Monday
+34,nate,Health and Wellbeing,Mental Wellbeing,Meditation,116,00:15:00,0.25,2026-11-03 14:54:00,2026-11-03 14:54:00,2026,11,November,45,3,Tuesday
+34,nate,Health and Wellbeing,Mental Wellbeing,Write journal,117,00:19:00,0.75,2026-11-16 12:43:00,2026-11-16 12:43:00,2026,11,November,47,16,Monday
+34,nate,Health and Wellbeing,Mental Wellbeing,Write journal,117,01:26:00,0.25,2026-11-13 10:57:00,2026-11-13 10:57:00,2026,11,November,46,13,Friday
+34,nate,Health and Wellbeing,Mental Wellbeing,Write journal,117,00:47:00,1.0,2026-11-12 14:56:00,2026-11-12 14:56:00,2026,11,November,46,12,Thursday
+34,nate,Health and Wellbeing,Mental Wellbeing,Write journal,117,00:43:00,0.25,2026-11-07 10:34:00,2026-11-07 10:34:00,2026,11,November,45,7,Saturday
+34,nate,Health and Wellbeing,Mental Wellbeing,Read a book,118,00:16:00,0.75,2026-12-01 19:51:00,2026-12-01 19:51:00,2026,12,December,49,1,Tuesday
+34,nate,Health and Wellbeing,Mental Wellbeing,Read a book,118,00:10:00,0.5,2026-11-22 12:16:00,2026-11-22 12:16:00,2026,11,November,47,22,Sunday

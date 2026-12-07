@@ -1,59 +1,49 @@
-import { StyleSheet, Text, View, Pressable } from 'react-native'
-import Timer from '@/components/Timer'
+import { StyleSheet, View } from 'react-native'
+import Timer, { TimerRef } from '@/components/Timer'
 import TimerButton from '@/components/TimerButton'
-import {router} from 'expo-router'
+import { router, useLocalSearchParams } from 'expo-router'
 import ButtonsRow from '@/components/ButtonsRow'
 import TimeReferences from '@/components/TimerReferences'
-import {useContext, useState, useRef, Component } from 'react'
-import { useLocalSearchParams, useRouter } from 'expo-router'
-const DATA = {
-  timer: 1234567, //ms between starting time nad current time
-}
+import { useState, useRef } from 'react'
 
+export default function TimerScreen() {
+  const params = useLocalSearchParams()
 
+  const timerRef = useRef<TimerRef>(null)
 
-
-export default function TimerScreen(){
-  const params = useLocalSearchParams();
-  const timerRef = useRef<Timer>(null)
 
   return (
-
     <View style={styles.container}>
 
-
-      <TimeReferences 
+      <TimeReferences
         type='Subcategory'
         type_name={params.subcategory_name}
-        />
-      <TimeReferences 
+      />
+
+      <TimeReferences
         type='Task'
         type_name={params.task_title}
-        />
+      />
 
       <View style={styles.watchContainer}>
-       
-      <Timer
-        ref={timerRef}
-        interval={DATA.timer}/>
+        <Timer ref={timerRef} />
       </View>
+
       <ButtonsRow>
+
         <TimerButton
-        title='start'
-        color='#004D61'
-        background='#F0F0F0'
-        onPress={() => {
-              timerRef.current?.startTimer()
-            }
-          }
+          title='start'
+          color='#004D61'
+          background='#F0F0F0'
+          onPress={()=>timerRef.current?.startTimer()}
         />
-        
-          <TimerButton
+
+        <TimerButton
           title='Send'
           color='#F0F0F0'
           background='#004D61'
           onPress={() => {
-            timerRef.current?.stopTimer();
+            timerRef.current?.stopTimer()
 
             router.push({
               pathname: './timeSubmission/[id]',
@@ -63,29 +53,24 @@ export default function TimerScreen(){
                 task_id: params.task,
                 task_title: params.task_title
               }
-                });
-              }}
-            />
-                    
-          
+            })
+          }}
+        />
 
-        </ButtonsRow>
+      </ButtonsRow>
     </View>
   )
 }
 
-
-
 const styles = StyleSheet.create({
-     
-    container : {
-        flex: 1,
-        backgroundColor: '#BBDEFB',
-        alignItems: 'center',
-        paddingTop: 70,
-        paddingHorizontal: 24
-    },
-    watchContainer: {
+  container: {
+    flex: 1,
+    backgroundColor: '#BBDEFB',
+    alignItems: 'center',
+    paddingTop: 70,
+    paddingHorizontal: 24
+  },
+  watchContainer: {
     backgroundColor: 'black',
     borderRadius: 20,
     borderWidth: 2,
@@ -93,10 +78,5 @@ const styles = StyleSheet.create({
     padding: 30,
     marginBottom: 20,
     boxShadow: '0 0 5px 5px #888',
-
   },
-    
 })
-//Imagine border container where its black
-
-//rnfes to make React Native boiler template
