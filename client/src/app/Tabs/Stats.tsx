@@ -6,6 +6,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { UserContext } from '@/contexts/UserContext';
+import Header from '@/components/Header';
 
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
@@ -31,6 +32,9 @@ export default function Stats() {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
+
+        <Header />
+
         <ThemedView style={styles.heroSection}>
           <ThemedText type="title" style={styles.title}>
             This is Statistics Page
