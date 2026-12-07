@@ -5,7 +5,7 @@ import { router } from "expo-router";
 
 import { Colors } from "@/constants/theme";
 import AddMenu from "./AddMenu";
-import Chatbot from "../app/Chatbot"
+import ChatBot from "../app/chatbot"
 
 export default function AppTabs() {
   const [menuVisible, setMenuVisible] = useState(false);
@@ -42,7 +42,7 @@ export default function AppTabs() {
             disabled
             listeners={{
               tabPress: () => {
-                router.push('/Chatbot');
+                router.push('/chatbot');
               },
             }}
           >
