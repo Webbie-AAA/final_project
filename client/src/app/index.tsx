@@ -6,6 +6,7 @@ import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import CustomButton from "../components/CustomButton";
 import { globalStyles } from "../styles/globalStyles";
+import Timer from '@/components/Timer'
 
 
 function getDevMenuHint() {
