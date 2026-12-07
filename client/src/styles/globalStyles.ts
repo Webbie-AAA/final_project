@@ -153,5 +153,8 @@ eyeButton: {
         fontSize: 16,
         fontWeight: "bold",
         color: "#333",
+    },
+    picker: {
+        width: "100%"
     }
 });

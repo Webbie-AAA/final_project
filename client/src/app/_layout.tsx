@@ -37,7 +37,29 @@ export default function RootLayout() {
           title: 'Chatbot', 
           headerShown: true }}
       />
-    </Stack> 
+        
+        <Stack.Screen
+        name="add-category"
+        options={{
+          title: 'Add Category',
+          }}
+        />
+        
+        <Stack.Screen
+          name="add-subcategory"
+          options={{
+            title: 'Add Subcategory',
+          }}
+        />
+        
+        <Stack.Screen
+          name="add-task"
+          options={{
+            title: 'Add Task',
+          }}
+        />
+
+    </Stack>
     </UserProvider>
   );
 }
