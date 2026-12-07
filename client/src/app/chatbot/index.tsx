@@ -2,6 +2,8 @@ import { useState } from 'react'
 import {View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, StyleSheet} from "react-native"
 import Animated, { SlideInDown, Easing, FadeIn } from "react-native-reanimated"
 
+const CHATBOT_API_URL = process.env.EXPO_PUBLIC_CHATBOT_API_URL;
+
 export default function ChatBot(){
     const [question, setQuestion] = useState("")
     const [messages, setMessages] = useState<{ text: string; tasks?: any[]; sender: "user" | "bot" }[]>([])
@@ -12,7 +14,8 @@ export default function ChatBot(){
         setQuestion("")
         setLoading(true)
         try {
-            const response = await fetch(`http://127.0.0.1:3005/chat/question`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: userQuestion})})
+            console.log("CHATBOT_API_URL:", CHATBOT_API_URL);
+            const response = await fetch(`${CHATBOT_API_URL}/chat/question`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: userQuestion})})
             const data = await response.json()
             setMessages(previous => [...previous, { text: data.answer, tasks: data.tasks, sender: "bot" }])
         } catch(error){

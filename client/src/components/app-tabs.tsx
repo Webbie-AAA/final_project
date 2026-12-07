@@ -38,20 +38,21 @@ export default function AppTabs() {
         </NativeTabs.Trigger>
 
         <NativeTabs.Trigger
-          name="Chatbot"
-          listeners={{
-            tabPress:() => {;
-              router.push('../app/Chatbot');
-            },
-          }}
-        >
-          <NativeTabs.Trigger.Label>Chatbot</NativeTabs.Trigger.Label>
+            name="Chatbot"
+            disabled
+            listeners={{
+              tabPress: () => {
+                router.push('/Chatbot');
+              },
+            }}
+          >
+            <NativeTabs.Trigger.Label>Chatbot</NativeTabs.Trigger.Label>
 
-          <NativeTabs.Trigger.Icon
-            src={require("@/assets/images/tabIcons/profile.png")}
-            renderingMode="template"
-          />
-        </NativeTabs.Trigger>
+            <NativeTabs.Trigger.Icon
+              src={require("@/assets/images/tabIcons/profile.png")}
+              renderingMode="template"
+            />
+          </NativeTabs.Trigger>
 
         <NativeTabs.Trigger
           name="Stats"

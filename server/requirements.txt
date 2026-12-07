@@ -3,5 +3,5 @@ pandas
 openai
 python-dotenv
 sentence-transformers
-fastapi
+fastapi==0.115.12
 uvicorn

@@ -31,51 +31,17 @@ export default function RootLayout() {
           headerTransparent: false,
         }}
       />
-      <Stack.Screen
-        name="chatbot/index"
-        options={{ 
-          title: 'Chatbot', 
-          headerShown: true }}
-
-        />
-        <Stack.Screen
-        name="timeSubmission/[id]"
-        options={{headerShown: false,
-          headerTransparent: false,
-        }}
-      />
-        
-        <Stack.Screen
-        name="add-category"
-        options={{
-          title: 'Add Category',
-          }}
-        />
-        
-        <Stack.Screen
-          name="add-subcategory"
-          options={{
-            title: 'Add Subcategory',
-          }}
-        />
-        
-        <Stack.Screen
-          name="add-task"
-          options={{
-            title: 'Add Task',
-          }}
-        />
-
+    
 
       <Stack.Screen
-        name="timer"
+        name="Chatbot/index"
         options={{
-          headerShown: false,
-          gestureEnabled: false,
+          headerShown: true,
+          title: 'Chatbot',
         }}
       />
 
-      
+
     </Stack>
     </UserProvider>
   );
