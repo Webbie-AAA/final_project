@@ -1,5 +1,14 @@
 const PORT = 3005
 
+
+const originalBrightPalette = [
+        'rgb(54, 162, 235)',  // Blue
+        'rgb(255, 99, 132)',  // Pink/Red
+        'rgb(255, 159, 64)',  // Orange
+        'rgb(255, 205, 86)',  // Yellow
+        'rgb(75, 192, 192)',  // Teal
+    ];
+
 async function getTaskData(user_id, task_id) {
     const response = await fetch(`http://localhost:${PORT}/task-log/${user_id}/${task_id}`)
     const data = await response.json()
@@ -61,6 +70,66 @@ async function getTaskData(user_id, task_id) {
 
 getTaskData(2, 7);
 
+async function getTaskDataMopFloor(user_id, task_id) {
+    const response = await fetch(`http://localhost:${PORT}/task-log/${user_id}/${task_id}`)
+    const data = await response.json()
+    
+    const dates = data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}));
+    const duration = data.map(e => e.duration.minutes)
+    const task_completion = data.map(e => e.task_completion)
+
+    const ctx = document.getElementById('taskChartMopFloor');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Duration (minutes)',
+                data: duration,
+                yAxisID: 'y',
+                tension: 0.4
+            }, 
+            {
+                label: 'Task Completion (%)',
+                data: task_completion,
+                yAxisID: 'y1',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    type: 'linear',
+                    position: 'left',
+                    beginAtZero: true,
+                    min: 2
+                    // title: {
+                    //     display: true,
+                    //     text: 'Duration (minutes)'
+                    // }
+                },
+                y1: {
+                    type: 'linear',
+                    position: 'right',
+                    min: 0,
+                    max: 110,
+                    // title: {
+                    //     display: true,
+                    //     text: 'Task Completion (%)'
+                    // }, 
+                    grid: {
+                        drawOnChartArea: false
+                    }
+                }
+            }
+        }
+    })
+}
+
+getTaskDataMopFloor(2, 21);
 
 async function getMonthlyTaskData(user_id) {
     const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
@@ -76,9 +145,11 @@ async function getMonthlyTaskData(user_id) {
         categoriesTask[month][category] ++
     });
 
-    const datasets = categories.map(category => ({
+    const datasets = categories.map((category, index) => ({
         label: category,
-        data: months.map(month => categoriesTask[month][category])}));
+        data: months.map(month => categoriesTask[month][category]),
+        backgroundColor: originalBrightPalette[index % originalBrightPalette.length],
+        borderRadius: 6}));
 
 
     const ctx = document.getElementById('taskPerMonthChart');
@@ -93,70 +164,37 @@ async function getMonthlyTaskData(user_id) {
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-                x: {stacked: true},
-                y: {stacked: true}
+                x: {stacked: true, grid: {display: false},},
+                y: {stacked: true, grid: {display: false},}
+            },
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    boxWidth: 0,
+                    font: {
+                        weight: 'bold'
+                    },
+                    generateLabels(chart) {
+                        const defaultLabels = Chart.defaults.plugins.legend.labels.generateLabels(chart)
+                        return defaultLabels.map((label) => {
+                            const dataset = chart.data.datasets[label.datasetIndex];
+                            const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
+                            
+                            label.text = `${label.text}: ${total}`;
+                            label.fontColor = label.fillStyle
+                            return label
+                    })
+                }
             }
+        }
+    }
         }
     })
 }
 
 getMonthlyTaskData(2)
 
-
-async function tasksPerCategoryOverall(user_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
-    const data = await response.json()
-
-    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-    const categories = [...new Set(data.map(e => e.category_name))]
-    const categoriesTask = {}
-    days.forEach(day => { categoriesTask[day] = {}
-        categories.forEach(category => {categoriesTask[day][category] = 0})
-    })
-
-    data.forEach(e => {
-        const date = new Date(e.logged_at)
-        const dayIndex = (date.getDay() + 6) % 7
-        const day = days[dayIndex]
-        const category = e.category_name
-        categoriesTask[day][category] ++
-    })
-
-    const datasets = categories.map(category => ({
-        label: category,
-        data: days.map(day => categoriesTask[day][category])}));
-
-
-    const ctx = document.getElementById('taskPerCatagoryPerChartOverall')
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: days, 
-            datasets: datasets
-        },
-        options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-            x: {
-                stacked: false
-            },
-            y: {
-                stacked: false,
-                beginAtZero: true,
-                ticks: {
-                    stepSize: 1
-                },
-                title: {
-                    display: true,
-                    text: 'Number of Tasks'
-                }
-            }
-        }
-    }
-    })
-}
-tasksPerCategoryOverall(2)
 
 async function tasksPerCategory(user_id) {
     const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
@@ -173,7 +211,7 @@ async function tasksPerCategory(user_id) {
         return date >=weekStart && date < nextWeekStart
     })
 
-    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
     const categories = [...new Set(weekData.map(e => e.category_name))]
     const categoriesTask = {}
     days.forEach(day => { categoriesTask[day] = {}
@@ -188,9 +226,12 @@ async function tasksPerCategory(user_id) {
         categoriesTask[day][category] ++
     })
 
-    const datasets = categories.map(category => ({
-        label: category,
-        data: days.map(day => categoriesTask[day][category])}));
+    const datasets = categories.map((category, index) => {
+        return {label: category,
+        data: days.map(day => categoriesTask[day][category]),
+        backgroundColor: originalBrightPalette[index % originalBrightPalette.length],
+        borderRadius: 6}
+        });
 
 
     const ctx = document.getElementById('tasksPerWeek')
@@ -205,21 +246,45 @@ async function tasksPerCategory(user_id) {
         maintainAspectRatio: false,
         scales: {
             x: {
-                stacked: false
+                stacked: false,
+                grid: {display: false},
             },
             y: {
                 stacked: false,
                 beginAtZero: true,
+                grid: {display: false},
                 ticks: {
                     stepSize: 1
                 },
-                title: {
-                    display: true,
-                    text: 'Number of Tasks'
-                },
+                // title: {
+                //     display: true,
+                //     text: 'Number of Tasks'
+                // },
                 max: 3
             }
+        },
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    boxWidth: 0,
+                    font: {
+                        weight: 'bold'
+                    },
+                    generateLabels(chart) {
+                        const defaultLabels = Chart.defaults.plugins.legend.labels.generateLabels(chart)
+                        return defaultLabels.map((label) => {
+                            const dataset = chart.data.datasets[label.datasetIndex];
+                            const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
+                            
+                            label.text = `${label.text}: ${total}`;
+                            label.fontColor = label.fillStyle
+                            return label
+                    })
+                }
+            }
         }
+    }
     }
     })
 }
@@ -241,9 +306,11 @@ async function getYearlyTaskData(user_id) {
         if(categoriesTask[year]) {categoriesTask[year][category] ++}
     });
 
-    const datasets = categories.map(category => ({
+    const datasets = categories.map((category, index) => ({
         label: category,
-        data: years.map(year => categoriesTask[year][category])}));
+        data: years.map(year => categoriesTask[year][category]),
+        backgroundColor: originalBrightPalette[index % originalBrightPalette.length],
+        borderRadius: 6}));
 
 
     const ctx = document.getElementById('tasksPerYearChart');
@@ -258,9 +325,31 @@ async function getYearlyTaskData(user_id) {
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-                x: {stacked: true},
-                y: {stacked: true}
+                x: {stacked: true, grid: {display: false}},
+                y: {stacked: true, grid: {display: false}}
+            },
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    boxWidth: 0,
+                    font: {
+                        weight: 'bold'
+                    },
+                    generateLabels(chart) {
+                        const defaultLabels = Chart.defaults.plugins.legend.labels.generateLabels(chart)
+                        return defaultLabels.map((label) => {
+                            const dataset = chart.data.datasets[label.datasetIndex];
+                            const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
+                            
+                            label.text = `${label.text}: ${total}`;
+                            label.fontColor = label.fillStyle
+                            return label
+                    })
+                }
             }
+        }
+    }
         }
     })
 }

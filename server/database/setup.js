@@ -1,6 +1,6 @@
 require('dotenv').config()
 const fs = require('fs') 
-const db = require('./connect').default
+const db = require('./connect')
 
 const sql = fs.readFileSync('./database/userData.sql').toString()
 

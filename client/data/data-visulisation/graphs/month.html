@@ -9,9 +9,10 @@
     <title>Document</title>
 </head>
 <body>
+
+<h3 class="chart-title">Total tasks: Month</h3>
 <div class="chart-container">
     <div id="total-time-menu">
-        <h3 class="chart-title">Total tasks:</h3>
         <div class="dropdown">
             <button class="time-filter" type="button" onclick="document.getElementById('myDropdown').style.display = document.getElementById('myDropdown').style.display === 'block' ? 'none' : 'block'; this.classList.toggle('open');">
                 Filter by Time ⏷
@@ -28,8 +29,31 @@
     </div>
 </div>
 
+<h3 class="chart-title">Most completed tasks: Overall</h3>
 <div class="chart-container">
-    <h3 class="chart-title">Efficiency:</h3>
+    <div class="tasks-container">
+        <ol id="top-tasks"></ol>
+    </div>
+</div>
+
+
+<h3 class="chart-title">Efficiency:</h3>
+<div class="chart-container">
+    <div id="tasks-filter">
+        <h4 id="task-subtitle">Category: Cleaning</h4>
+        <h4 id="task-subsubtitle">Task: Washing the surface</h4>
+
+        <div class="dropdown">
+            <button id="task-filter" type="button" onclick="document.getElementById('taskDropdown').style.display = document.getElementById('taskDropdown').style.display === 'block' ? 'none' : 'block'; this.classList.toggle('open')">
+                    Filter by Task ⏷
+            </button>
+            <div id="taskDropdown" class="dropdown-content">
+                    <a>Mop the floor</a>
+                    <a>Taking out the bins</a>
+                    <a>Washing the dishes</a>
+            </div>
+        </div>
+    </div>
     <div class="chart-canvas">
         <canvas id="taskChart"></canvas>
     </div>
