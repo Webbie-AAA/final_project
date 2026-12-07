@@ -20,8 +20,6 @@ export default function Login() {
     const [password, setPassword] = useState('')
 
     const scheme = useColorScheme()
-  
-    console.log('Current scheme:', scheme)
         
     const [isDark, setIsDark] = useState(scheme === 'dark')
 
@@ -77,8 +75,7 @@ export default function Login() {
                 placeholderTextColor={theme.textSecondary}
                 value={username}
                 onChangeText={(text) => {
-    console.log('Username:', text)
-    setUsername(text)
+                setUsername(text)
 }}
                 autoCapitalize="none"
                 autoComplete="username"

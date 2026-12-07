@@ -31,13 +31,18 @@ export default function RootLayout() {
           headerTransparent: false,
         }}
       />
+    
+
       <Stack.Screen
-        name="chatbot/index"
-        options={{ 
-          title: 'Chatbot', 
-          headerShown: true }}
+        name="Chatbot/index"
+        options={{
+          headerShown: true,
+          title: 'Chatbot',
+        }}
       />
-    </Stack> 
+
+
+    </Stack>
     </UserProvider>
   );
 }

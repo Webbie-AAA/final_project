@@ -8,6 +8,7 @@ const taskRouter = require('./routes/taskLog')
 const categoryRoutes = require('./routes/categoryRoutes')
 const subcategoryRoutes = require('./routes/subcategoryRoutes')
 const taskRoutes = require('./routes/taskRoutes')
+const taskLogRoutes = require('./routes/taskLog')
 
 const app = express()
 
@@ -17,6 +18,7 @@ app.use(express.json())
 app.use("/categories", categoryRoutes)
 app.use("/subcategories", subcategoryRoutes)
 app.use("/tasks", taskRoutes)
+app.use('/tasklogs', taskLogRoutes)
 
 const PORT = process.env.PORT
 

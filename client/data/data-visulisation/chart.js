@@ -1,4 +1,4 @@
-const PORT = 3005
+const API_URL = process.env.EXPO_PUBLIC_API_URL
 
 
 const originalBrightPalette = [
@@ -10,7 +10,7 @@ const originalBrightPalette = [
     ];
 
 async function getTaskData(user_id, task_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/${user_id}/${task_id}`)
+    const response = await fetch(`${API_URL}/task-log/${user_id}/${task_id}`)
     const data = await response.json()
     
     const dates = data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}));
@@ -132,7 +132,7 @@ async function getTaskDataMopFloor(user_id, task_id) {
 getTaskDataMopFloor(2, 21);
 
 async function getMonthlyTaskData(user_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
+    const response = await fetch(`${API_URL}/task-log/${user_id}`)
     const data = await response.json()
 
     const months = [...new Set(data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'long'})))]
@@ -197,7 +197,7 @@ getMonthlyTaskData(2)
 
 
 async function tasksPerCategory(user_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
+    const response = await fetch(`${API_URL}/task-log/categories/${user_id}`)
     const data = await response.json()
 
     const today = new Date()
