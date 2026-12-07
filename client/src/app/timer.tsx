@@ -4,6 +4,7 @@ import TimerButton from '@/components/TimerButton'
 import { router, useLocalSearchParams } from 'expo-router'
 import ButtonsRow from '@/components/ButtonsRow'
 import TimeReferences from '@/components/TimerReferences'
+import Countdown, { CountdownRef } from '@/components/CountdownTimer'
 import { useRef } from 'react'
 
 export default function TimerScreen() {
@@ -14,9 +15,20 @@ export default function TimerScreen() {
     task_id: string;
     task_title: string;
     lastDuration?: string;
+    average_time: string;
   }>()
 
+
+  const parse_avg_time = JSON.parse(typeof params.average_time === 'string' ? params.average_time : 'null')
+  const avg_time = parse_avg_time.minutes + ':' +  parse_avg_time.seconds
+
+  const avg_time_ms =
+  (Number(parse_avg_time.minutes) * 60 +
+   Number(parse_avg_time.seconds)) * 1000
+
+
   const timerRef = useRef<TimerRef>(null)
+  const countdownRef = useRef<CountdownRef>(null)
 
   return (
     <View style={styles.container}>
@@ -31,26 +43,35 @@ export default function TimerScreen() {
         type_name={params.task_title}
       />
 
+
       <View style={styles.watchContainer}>
+        <Countdown
+    ref={countdownRef}
+    averageTime={avg_time_ms}
+  />
         <Timer ref={timerRef} />
       </View>
 
       <ButtonsRow>
 
         <TimerButton
-          title='Start'
-          color='#004D61'
-          background='#F0F0F0'
-          onPress={() => timerRef.current?.startTimer()}
-        />
+  title='Start'
+  color='#004D61'
+  background='#F0F0F0'
+  onPress={() => {
+    timerRef.current?.startTimer()
+    countdownRef.current?.startCountdown()
+  }}
+/>
+        
 
         <TimerButton
-          title='Send'
+          title='Finish'
           color='#F0F0F0'
           background='#004D61'
           onPress={() => {
             const finalTime = timerRef.current?.stopTimer() ?? 0
-
+            countdownRef.current?.stopCountdown()
             router.push({
               pathname: '/timeSubmission/[id]',
               params: {
@@ -79,7 +100,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#BBDEFB',
     alignItems: 'center',
-    paddingTop: 70,
+    paddingTop: 80,
     paddingHorizontal: 24
   },
   watchContainer: {

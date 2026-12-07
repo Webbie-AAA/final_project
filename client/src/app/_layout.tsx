@@ -34,7 +34,7 @@ export default function RootLayout() {
     
 
       <Stack.Screen
-        name="Chatbot/index"
+        name="chatbot/index"
         options={{
           headerShown: true,
           title: 'Chatbot',

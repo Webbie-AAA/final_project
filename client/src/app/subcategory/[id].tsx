@@ -115,8 +115,9 @@ export default function TaskScreen() {
                 params: {
                   task_id: String(task.task_id),
                   task_title: task.title,
+                  average_time: JSON.stringify(task.average_time),
                   subcategory_name: subcategoryName,
-                  category_name: categoryName
+                  category_name: categoryName,
                 }
             })}
           />
