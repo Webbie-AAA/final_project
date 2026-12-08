@@ -53,14 +53,7 @@ export default function AppTabs() {
             />
           </NativeTabs.Trigger>
 
-        <NativeTabs.Trigger
-          name="Stats"
-          listeners={{
-            tabPress:() => {;
-              router.push('../app/stats');
-            }
-          }}
-        >
+        <NativeTabs.Trigger name="Stats">
           <NativeTabs.Trigger.Label>Stats</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon
             src={require("@/assets/images/tabIcons/stats.png")}

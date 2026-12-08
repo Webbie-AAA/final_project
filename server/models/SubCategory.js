@@ -14,18 +14,18 @@ class SubCategory {
     return result.rows[0]
     }
 
-    static async deleteCategory(categoryId, userId) {
-    const result = await db.query(
-        `DELETE FROM categories WHERE category_id = $1 AND user_id = $2 RETURNING *`,[categoryId, userId]
-    )
-
-    return result.rows[0]
-    }
     static async deleteSubcategory(subcategoryId, userId) {
     const result = await db.query(`DELETE FROM subcategories WHERE subcategory_id = $1 AND user_id = $2 RETURNING *`,[subcategoryId, userId])
 
     return result.rows[0]
-}
+    }
+
+    static async create(userId, categoryId, name) {
+    const response = await db.query(`INSERT INTO subcategories (user_id, category_id, name) SELECT user_id, category_id, $3 FROM categories
+        WHERE user_id = $1 AND category_id = $2 RETURNING *`,[userId, categoryId, name])
+
+    return response.rows[0]
+    }
 }
 
 

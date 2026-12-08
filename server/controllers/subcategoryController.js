@@ -47,4 +47,33 @@ async function deleteSubcategory(req, res) {
     }
 }
 
-module.exports = { getSubcategories, updateSubcategory,deleteSubcategory }
+async function createSubcategory(req, res) {
+    try {
+        const userId = req.user.user_id
+        const { name, categoryId } = req.body
+
+        if (!name || !categoryId) {
+            return res.status(400).json({
+                error: 'Name and category ID are required'
+            })
+        }
+
+        const subcategory = await SubCategory.create(userId, categoryId, name)
+
+        if (!subcategory) {
+            return res.status(404).json({
+                error: 'Category not found'
+            })
+        }
+
+        res.status(201).json(subcategory)
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({
+            error: error.message
+        })
+    }
+}
+
+module.exports = { getSubcategories, updateSubcategory,deleteSubcategory,createSubcategory }
