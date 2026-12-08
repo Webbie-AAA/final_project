@@ -22,7 +22,12 @@ app.use('/tasklogs', taskLogRoutes)
 
 const PORT = process.env.PORT
 
-app.listen(PORT, () => {
+app.listen(PORT, (error) => {
+    if (error) {
+        console.error(error)
+        return
+    }
+
     console.log(`Server is running on port ${PORT}`)
 })
 

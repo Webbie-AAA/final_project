@@ -1,11 +1,12 @@
-const API_URL = process.env.EXPO_PUBLIC_API_URL
+function durationInMinutes(duration) {
+    if (!duration) return 0
+    return (duration.days || 0) * 1440 + (duration.hours || 0) * 60 + (duration.minutes || 0) + (duration.seconds || 0) / 60
+}
 
-async function getTaskData(user_id, task_id) {
-    const response = await fetch(`${API_URL}/task-log/${user_id}/${task_id}`)
-    const data = await response.json()
+function getTaskData(data) {
     
     const dates = data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}));
-    const duration = data.map(e => e.duration.minutes)
+    const duration = data.map(e => durationInMinutes(e.duration))
     const task_completion = data.map(e => e.task_completion)
 
     const ctx = document.getElementById('taskChart');
@@ -35,7 +36,7 @@ async function getTaskData(user_id, task_id) {
                     type: 'linear',
                     position: 'left',
                     beginAtZero: true,
-                    min: 2
+                    min: 0
                     // title: {
                     //     display: true,
                     //     text: 'Duration (minutes)'
@@ -59,19 +60,14 @@ async function getTaskData(user_id, task_id) {
     })
 }
 
-getTaskData(2, 7);
+function getMonthlyTaskData(data) {
 
-
-async function getMonthlyTaskData(user_id) {
-    const response = await fetch(`${API_URL}/task-log/${user_id}`)
-    const data = await response.json()
-
-    const months = [...new Set(data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'long'})))]
+    const months = [...new Set(data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'})))]
     const categories = [...new Set(data.map(e => e.category_name))]
     const categoriesTask = {}
     months.forEach(month => { categoriesTask[month] = {}
         categories.forEach(category => {categoriesTask[month][category] = 0})})
-    data.forEach(e => { const month = new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'long'}) 
+    data.forEach(e => { const month = new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'}) 
         const category = e.category_name
         categoriesTask[month][category] ++
     });
@@ -100,12 +96,8 @@ async function getMonthlyTaskData(user_id) {
     })
 }
 
-getMonthlyTaskData(2)
 
-
-async function tasksPerCategoryOverall(user_id) {
-    const response = await fetch(`${API_URL}/task-log/categories/${user_id}`)
-    const data = await response.json()
+function tasksPerCategoryOverall(data) {
 
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
     const categories = [...new Set(data.map(e => e.category_name))]
@@ -156,11 +148,8 @@ async function tasksPerCategoryOverall(user_id) {
     }
     })
 }
-tasksPerCategoryOverall(2)
 
-async function tasksPerCategory(user_id) {
-    const response = await fetch(`${API_URL}/task-log/categories/${user_id}`)
-    const data = await response.json()
+function tasksPerCategory(data) {
 
     const today = new Date()
     const weekStart = new Date(today)
@@ -216,22 +205,17 @@ async function tasksPerCategory(user_id) {
                 title: {
                     display: true,
                     text: 'Number of Tasks'
-                },
-                max: 3
+                }
             }
         }
     }
     })
 }
 
-tasksPerCategory(2)
 
-async function getYearlyTaskData(user_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
-    const data = await response.json()
+function getYearlyTaskData(data) {
 
-    const years = ['2023', '2024', '2025', '2026'];
-    // const years = [...new Set(data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {year: 'numeric'})))]
+    const years = [...new Set(data.map(e => new Date(e.logged_at).getFullYear().toString()))].sort();
     const categories = [...new Set(data.map(e => e.category_name))]
     const categoriesTask = {}
     years.forEach(years => { categoriesTask[years] = {}
@@ -265,6 +249,27 @@ async function getYearlyTaskData(user_id) {
     })
 }
 
-getYearlyTaskData(2)
+function report(message) {
+    window.ReactNativeWebView?.postMessage(String(message))
+}
 
-// module.exports = { getTaskData, getMonthlyTaskData, tasksPerCategory, getYearlyTaskData }
+function renderChart(id, data, render) {
+    const canvas = document.getElementById(id)
+
+    if (!canvas) return
+
+    try {
+        Chart.getChart(canvas)?.destroy()
+        render(data)
+    } catch (error) {
+        report(`${id}: ${error.message}`)
+    }
+}
+
+window.startCharts = function (data) {
+    renderChart("taskChart", data.history, getTaskData)
+    renderChart("tasksPerWeek", data.categoryLogs, tasksPerCategory)
+    renderChart("taskPerMonthChart", data.categoryLogs, getMonthlyTaskData)
+    renderChart("taskPerCatagoryPerChartOverall", data.categoryLogs, tasksPerCategoryOverall)
+    renderChart("tasksPerYearChart", data.categoryLogs, getYearlyTaskData)
+}

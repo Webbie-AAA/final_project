@@ -28,3 +28,48 @@ export async function createTaskLog(
 
   return await response.json();
 }
+
+export async function getCategoryTaskLogs(userId: number) {
+
+    const token = await SecureStore.getItemAsync('token');
+
+    const response = await fetch(
+        `${API_URL}/task-log/categories/${userId}`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    console.log('Response status:', response.status);
+
+    if (!response.ok) {
+        const error = await response.text();
+        console.log('Backend error:', error);
+
+        throw new Error('Failed to retrieve category task logs');
+    }
+
+    return await response.json();
+}
+
+export async function getLogHistory(userId: number, taskId: number) {
+
+    const token = await SecureStore.getItemAsync('token');
+
+    const response = await fetch(
+        `${API_URL}/task-log/${userId}/${taskId}`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error('Failed to retrieve task history');
+    }
+
+    return await response.json();
+}
