@@ -25,17 +25,16 @@ export default function ChatBot(){
     }
 
     return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}>
-        <View style={styles.header}>
-            <Text style = {styles.title}>
-                Household Assistant
-            </Text>
-            <Text style = {styles.subtitle}>
-                Your personal wellbeing helper and organiser
-            </Text>
-        </View>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
+      <View style={styles.header}>
+        <Text style = {styles.title}>
+          <br></br>
+        
+        </Text>
+        <Text style = {styles.subtitle}>
+          
+        </Text>
+      </View>
     <ScrollView style={styles.chatArea} contentContainerStyle={styles.messagesContainer} keyboardShouldPersistTaps="handled">
         {messages.length === 0 && (
         <View style={styles.welcome}>
@@ -86,6 +85,9 @@ export default function ChatBot(){
           <Text style={styles.sendIcon}>➤</Text>
         </Pressable>
       </View>
+      <View style={styles.break}>
+        <br></br>
+      </View>
     </KeyboardAvoidingView>
   );
 }
@@ -100,9 +102,9 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 20,
     paddingHorizontal: 20,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F5F6FA",
     borderBottomWidth: 1,
-    borderBottomColor: "#E5E5E5"
+    borderBottomColor: "#F5F6FA"
   },
 
   title: {
@@ -164,7 +166,7 @@ const styles = StyleSheet.create({
 
   messageText: {
     fontSize: 15,
-    color: "black",
+    color: "#000000",
     lineHeight: 22
   },
 
@@ -207,7 +209,7 @@ const styles = StyleSheet.create({
   sendIcon: {
     color: "#FFFFFF",
     fontSize: 22,
-    fontWeight: "bold"
+    fontWeight: "bold",
   },
   taskCard: {
     backgroundColor: "#FFFFFF",
@@ -221,5 +223,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
     marginBottom: 5
+  },
+  break: {
+    backgroundColor: "#FFFFFF"
   }
 });

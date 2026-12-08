@@ -1,8 +1,8 @@
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
+
 function myFunction() {
   document.getElementById("myDropdown").classList.toggle("show");
 }
-
-// Close the dropdown menu if the user clicks outside of it
 window.onclick = function(event) {
   if (!event.target.matches('.dropbtn')) {
     var dropdowns = document.getElementsByClassName("dropdown-content");
@@ -17,10 +17,9 @@ window.onclick = function(event) {
 }
 
 async function getMostTasksOverall(user_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
+    const response = await fetch(`${API_URL}/task-log/categories/${user_id}`)
     const data = await response.json()
     const taskCounts = {}
-    console.log(data);
     data.forEach(e => {
       const taskName = e.tasks_name
       taskCounts[taskName] = (taskCounts[taskName] || 0) + 1

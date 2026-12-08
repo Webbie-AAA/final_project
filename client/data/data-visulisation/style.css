@@ -131,7 +131,7 @@ h3 {
 
 
 #task-filter.open {
-    border-bottom: 1px solid #ddd;
+    border-radius: 10px 10px 0 0;
 }
 
 .tasks-container{
