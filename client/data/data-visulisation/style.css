@@ -146,3 +146,25 @@ h3 {
 #top-tasks li:last-child {
     border-bottom: none;
 }
+
+.overall-tasks-container {
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 10px;
+    height: auto;
+}
+
+#top-tasks {
+    display: block;
+    padding-left: 25px;
+    color: black;
+    font-size: 14px;
+}
+
+#top-tasks li {
+    display: list-item;
+    margin: 10px 0;
+    color: black;
+}
