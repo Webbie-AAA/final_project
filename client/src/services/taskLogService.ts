@@ -76,3 +76,19 @@ export async function getLogHistory(userId: number, taskId: number) {
 
     return await response.json();
 }
+
+export async function getStreak() {
+    const token = await SecureStore.getItemAsync('token')
+
+    const response = await fetch(`${API_URL}/task-log/streak`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
+
+    if (!response.ok) {
+        throw new Error('Failed to get streak')
+    }
+
+    return await response.json()
+}

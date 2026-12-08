@@ -63,4 +63,22 @@ async function userCategoriesAndTasks(req, res){
     }
 }
 
-module.exports = { getLogHistory, userTaskLog, userCategoriesAndTasks,createTaskLog }
+async function getStreak(req, res) {
+    try {
+        const userId = req.user.user_id
+
+        const streak = await TaskLog.getStreak(userId)
+
+        res.json({ streak })
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({
+            error: error.message
+        })
+    }
+}
+
+
+
+module.exports = { getLogHistory, userTaskLog, userCategoriesAndTasks,createTaskLog, getStreak }
