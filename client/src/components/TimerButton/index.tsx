@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     alignContent: 'center',
     boxShadow: '3px 5px 5px 5px #28283d',
     backgroundImage: 'radial-gradient(93% 87% at 87% 89%, rgba(224, 211, 211, 0.2) 0%, transparent 86.18%), radial-gradient(66% 66% at 26% 20%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 69.79%, rgba(255, 255, 255, 0) 100%)',
-    padding: '15px 25px',
+    padding: '15px',
     paddingBlockEnd: 15,
     marginInlineEnd: 15,
     marginInlineStart: 15

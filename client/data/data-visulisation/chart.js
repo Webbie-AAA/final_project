@@ -4,7 +4,6 @@ function durationInMinutes(duration) {
 }
 
 function getTaskData(data) {
-    
     const dates = data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}));
     const duration = data.map(e => durationInMinutes(e.duration))
     const task_completion = data.map(e => e.task_completion)
@@ -96,9 +95,7 @@ function getMonthlyTaskData(data) {
     })
 }
 
-
 function tasksPerCategoryOverall(data) {
-
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
     const categories = [...new Set(data.map(e => e.category_name))]
     const categoriesTask = {}
@@ -150,7 +147,6 @@ function tasksPerCategoryOverall(data) {
 }
 
 function tasksPerCategory(data) {
-
     const today = new Date()
     const weekStart = new Date(today)
     weekStart.setDate(today.getDate() - ((today.getDay() + 6)%7))
@@ -214,7 +210,6 @@ function tasksPerCategory(data) {
 
 
 function getYearlyTaskData(data) {
-
     const years = [...new Set(data.map(e => new Date(e.logged_at).getFullYear().toString()))].sort();
     const categories = [...new Set(data.map(e => e.category_name))]
     const categoriesTask = {}

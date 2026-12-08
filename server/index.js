@@ -2,6 +2,7 @@ require('dotenv').config()
 
 const express = require("express")
 const cors = require("cors")
+const path = require('path')
 
 const authRoutes = require("./routes/authRoutes")
 const taskRouter = require('./routes/taskLog')
@@ -11,6 +12,9 @@ const taskRoutes = require('./routes/taskRoutes')
 const taskLogRoutes = require('./routes/taskLog')
 
 const app = express()
+app.use('/stats', express.static(
+    path.join(__dirname, '../data/data-visulisation')
+))
 
 app.use(cors())
 app.use(express.json())

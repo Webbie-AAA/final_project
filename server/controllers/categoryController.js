@@ -41,7 +41,7 @@ async function deleteCategory(req, res) {
 
 async function addCategory(req, res) {
     const { name } = req.body
-    const userId = 2
+    const userId = req.user.user_id
 
     try {
         const newCategory = await Category.create(name, userId)
