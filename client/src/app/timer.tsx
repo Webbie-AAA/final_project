@@ -20,11 +20,11 @@ export default function TimerScreen() {
 
 
   const parse_avg_time = JSON.parse(typeof params.average_time === 'string' ? params.average_time : 'null')
-  const avg_time = parse_avg_time.minutes + ':' +  parse_avg_time.seconds
 
   const avg_time_ms =
-  (Number(parse_avg_time.minutes) * 60 +
-   Number(parse_avg_time.seconds)) * 1000
+  (Number(parse_avg_time?.hours ?? 0) * 3600 +
+   Number(parse_avg_time?.minutes ?? 0) * 60 +
+   Number(parse_avg_time?.seconds ?? 0)) * 1000
 
 
   const timerRef = useRef<TimerRef>(null)
