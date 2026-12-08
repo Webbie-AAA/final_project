@@ -116,7 +116,6 @@ def ask_chatbot(user_question):
         )
 
         answer = response.choices[0].message.content
-        print(answer)
         result = json.loads(answer)
         return result
         #st.markdown(f'**Question:** {user_question}')
