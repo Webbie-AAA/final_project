@@ -49,8 +49,12 @@ export default function AddSubcategory() {
             await addSubcategory(subcategoryName, categoryId)
             Alert.alert("Success", `Subcategory "${subcategoryName}" added successfully!`)
             router.back()
-        } catch (error) {
-            Alert.alert("Error", "Failed to add subcategory. Please try again.")
+        }  catch (error) {
+            console.error("Failed to add subcategory:", error)
+
+            Alert.alert(
+                "Error", error instanceof Error ? error.message : "Failed to add subcategory."
+            )
         } finally {
             setLoading(false)
         }
@@ -69,7 +73,7 @@ export default function AddSubcategory() {
                     <Picker.Item
                         key={category.category_id}
                         label={category.name}
-                        value={category.category_id}
+                        value={String(category.category_id)}
                     />
                 ))}
             </Picker>
@@ -83,7 +87,7 @@ export default function AddSubcategory() {
             />
             <Text style={globalStyles.subtitle}>add a picture</Text>
             <CustomButton
-                title="Add Subcategory"
+                title="Add"
                 onPress={handleAddSubcategory}
                 loading={loading}
             />
