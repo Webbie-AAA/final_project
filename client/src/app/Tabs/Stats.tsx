@@ -6,9 +6,12 @@ import { UserContext } from "@/contexts/UserContext";
 import { getCategoryTaskLogs, getLogHistory } from "@/services/taskLogService";
 
 const GRAPH_URL = process.env.EXPO_PUBLIC_GRAPH_URL;
-const graphPages = ["index.html", "month.html", "year.html"].map(
-  (page) => `${GRAPH_URL}/graphs/${page}`,
-);
+const graphPages = [
+  "index.html",
+  "month.html",
+  "year.html",
+  "mopfloor.html",
+].map((page) => `${GRAPH_URL}/graphs/${page}`);
 
 type CategoryLog = {
   task_id: number;
@@ -19,6 +22,7 @@ type CategoryLog = {
 type StatsData = {
   categoryLogs: CategoryLog[];
   history: unknown[];
+  mopFloorLogs: unknown[];
   taskName: string;
   historyError: string;
 };
@@ -71,10 +75,29 @@ export default function StatsPage() {
               console.error("History error:", err);
             }
           }
+          const mopFloorTask = categoryLogs.find(
+            (log) =>
+              log.tasks_name.trim().toLowerCase() === "mopping kitchen floor",
+          );
+          let mopFloorLogs: unknown[] = [];
+
+          if (mopFloorTask) {
+            try {
+              mopFloorLogs = await getLogHistory(userId, mopFloorTask.task_id);
+              if (!Array.isArray(mopFloorLogs))
+                throw new Error("Invalid task history");
+            } catch (err) {
+              console.error("Mop Floor History error:", err);
+            }
+          }
+
           if (active) {
+            console.log("Mop floor task:", mopFloorTask);
+            console.log("Mop floor logs:", mopFloorLogs);
             setStats({
               categoryLogs,
               history,
+              mopFloorLogs,
               taskName: latestTask?.tasks_name || "",
               historyError,
             });
@@ -114,6 +137,7 @@ export default function StatsPage() {
         ref={webViewRef}
         source={{ uri: graphPages[0] }}
         style={{ flex: 1 }}
+        cacheEnabled={false}
         javaScriptEnabled
         domStorageEnabled
         startInLoadingState
