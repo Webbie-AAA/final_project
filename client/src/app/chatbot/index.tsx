@@ -35,73 +35,6 @@ export default function ChatBot() {
     }
 
     return (
-<<<<<<< HEAD
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
-      <View style={styles.header}>
-        <Text style = {styles.title}>
-          <br></br>
-        
-        </Text>
-        <Text style = {styles.subtitle}>
-          
-        </Text>
-      </View>
-    <ScrollView style={styles.chatArea} contentContainerStyle={styles.messagesContainer} keyboardShouldPersistTaps="handled">
-        {messages.length === 0 && (
-        <View style={styles.welcome}>
-            <Text style={styles.welcomeTitle}>
-              Hello!
-            </Text>
-            <Text style={styles.welcomeText}>
-              How can I help you today?
-            </Text>
-        </View>)}
-        
-        {messages.map((message, index) => (
-        <Animated.View key={index} entering={SlideInDown.easing(Easing.out(Easing.exp)).duration(400)} style={[styles.messageBubble, message.sender === "user"? styles.userBubble: styles.botBubble]}>
-            <Text style={styles.messageText}>
-              {message.text}
-            </Text>
-            {message.tasks?.map((task, index) => (
-              <TouchableOpacity key={task.task_id ?? index} style={styles.taskCard}  onPress={() => {console.log("Selected task ID:", task.task_id);}}>
-                <Text style={styles.taskTitle}>
-                  {task.task_name}
-                </Text>
-                <Text>
-                  Duration: {task.last_duration} minutes
-                </Text>
-                <Text>
-                  Category: {task.category_name}
-                </Text>
-                <Text>
-                  Subcategory: {task.subcategory_name}
-                </Text>
-              </TouchableOpacity>
-              
-            ))}
-        </Animated.View>))}
-        
-        {loading && (
-        <Animated.View entering={FadeIn.delay(450).duration(200)}>
-          <Text style={styles.loadingText}>
-            Thinking...
-          </Text>
-        </Animated.View>
-        )}
-      </ScrollView>
-
-      <View style={styles.inputContainer}>
-        <TextInput style={styles.input} placeholder="Ask a question..." value={question} onChangeText={setQuestion}/>
-        <Pressable style={styles.sendButton} onPress={sendMessage} disabled={loading || !question.trim()}>
-          <Text style={styles.sendIcon}>➤</Text>
-        </Pressable>
-      </View>
-      <View style={styles.break}>
-        <br></br>
-      </View>
-    </KeyboardAvoidingView>
-  );
-=======
         <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             style={styles.container}
@@ -195,7 +128,6 @@ export default function ChatBot() {
 
         </KeyboardAvoidingView>
     );
->>>>>>> a8d0b49c32f6742b0fd01cd6c53cb2a2ba1298bb
 }
 
 const styles = StyleSheet.create({
@@ -204,16 +136,6 @@ const styles = StyleSheet.create({
         backgroundColor: "#F5F6FA"
     },
 
-<<<<<<< HEAD
-  header: {
-    paddingTop: 20,
-    paddingBottom: 20,
-    paddingHorizontal: 20,
-    backgroundColor: "#F5F6FA",
-    borderBottomWidth: 1,
-    borderBottomColor: "#F5F6FA"
-  },
-=======
     header: {
         paddingTop: 20,
         paddingBottom: 20,
@@ -222,7 +144,6 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         borderBottomColor: "#F5F6FA"
     },
->>>>>>> a8d0b49c32f6742b0fd01cd6c53cb2a2ba1298bb
 
     title: {
         fontSize: 24,
@@ -281,19 +202,11 @@ const styles = StyleSheet.create({
         borderBottomLeftRadius: 4
     },
 
-<<<<<<< HEAD
-  messageText: {
-    fontSize: 15,
-    color: "#000000",
-    lineHeight: 22
-  },
-=======
     messageText: {
         fontSize: 15,
         color: "#000000",
         lineHeight: 22
     },
->>>>>>> a8d0b49c32f6742b0fd01cd6c53cb2a2ba1298bb
 
     loadingText: {
         color: "#888",
@@ -333,29 +246,6 @@ const styles = StyleSheet.create({
         marginLeft: 10
     },
 
-<<<<<<< HEAD
-  sendIcon: {
-    color: "#FFFFFF",
-    fontSize: 22,
-    fontWeight: "bold",
-  },
-  taskCard: {
-    backgroundColor: "#FFFFFF",
-    padding: 15,
-    marginVertical: 8,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#DDDDDD"
-  },
-  taskTitle: {
-    fontSize: 16,
-    fontWeight: "bold",
-    marginBottom: 5
-  },
-  break: {
-    backgroundColor: "#FFFFFF"
-  }
-=======
     sendIcon: {
         color: "#FFFFFF",
         fontSize: 22,
@@ -376,5 +266,4 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
         marginBottom: 5
     }
->>>>>>> a8d0b49c32f6742b0fd01cd6c53cb2a2ba1298bb
 });

@@ -1,17 +1,14 @@
-import { Pressable, StyleSheet, Text} from 'react-native';
-import { ThemedText } from '@/components/themed-text';
-import {useTheme} from 'react-native-paper'
+import { Text, Pressable, StyleSheet } from "react-native"
 import { MaterialCommunityIcons } from "@expo/vector-icons"
 import { ComponentProps } from "react"
 
-
-
-
 type IconName = ComponentProps<typeof MaterialCommunityIcons>["name"]
+
 type Props = {
     name: string
     onPress: () => void
 }
+
 const subcategoryIcons: Record<string, IconName> = {
     // Health and Wellbeing
     "fitness": "dumbbell",
@@ -59,14 +56,14 @@ const subcategoryIcons: Record<string, IconName> = {
     "music": "music",
     "gaming": "gamepad-variant-outline"
 }
-const theme = useTheme()
+
 export default function SubCategoryCard({ name, onPress }: Props) {
 
     const iconName =
         subcategoryIcons[name.trim().toLowerCase()] || "shape-outline"
 
     return (
-        <Pressable style={[styles.card, {backgroundColor: theme.colors.secondary}]} onPress={onPress}>
+        <Pressable style={styles.card} onPress={onPress}>
 
             <MaterialCommunityIcons
                 name={iconName}
@@ -80,8 +77,6 @@ export default function SubCategoryCard({ name, onPress }: Props) {
         </Pressable>
     )
 }
-
-
 
 const styles = StyleSheet.create({
     card: {
@@ -110,4 +105,4 @@ const styles = StyleSheet.create({
         color: "#263238",
         zIndex: 1
     }
-  })
+})
