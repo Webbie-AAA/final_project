@@ -10,6 +10,7 @@ import {useTheme} from 'react-native-paper';
 type SubCategory = {
   subcategory_id: number;
   name: string;
+  width: 
 };
 
 type CategoryCardProps = {
@@ -56,7 +57,7 @@ export default function CategoryCard({
 }
 
   return (
-    <View style={[styles.container, {backgroundColor: theme.colors.secondaryContainer}]}>
+    <View style={[styles.container, {backgroundColor: theme.colors.primary}]}>
       <View style={styles.header}>
         <ThemedText style={styles.title}>
           {name}
@@ -86,7 +87,6 @@ export default function CategoryCard({
           <SubCategoryCard
             key={subcategory.subcategory_id}
             name={subcategory.name}
-            width={cardWidth}
             onPress={() => router.push({
               pathname: '/subcategory/[id]',
               params: {

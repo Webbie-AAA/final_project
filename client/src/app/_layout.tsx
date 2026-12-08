@@ -103,6 +103,14 @@ export default function RootLayout() {
                 headerTransparent: false,
               }}
             />
+      <Stack.Screen
+        name="Chatbot/index"
+        options={{
+          headerShown: true,
+          headerTransparent: true,
+          title: 'Chatbot',
+        }}
+      />
 
             <Stack.Screen
               name="chatbot/index"
