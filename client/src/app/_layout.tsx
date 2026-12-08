@@ -36,6 +36,7 @@ export default function RootLayout() {
         name="Chatbot/index"
         options={{
           headerShown: true,
+          headerTransparent: true,
           title: 'Chatbot',
         }}
       />
