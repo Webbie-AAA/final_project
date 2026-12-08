@@ -7,6 +7,7 @@ import { UserContext } from '@/contexts/UserContext';
 import { getCategories, updateCategory,deleteCategory } from '@/services/categoryService';
 import { Alert } from 'react-native';
 import { useFocusEffect } from 'expo-router';
+import Header from '@/components/Header';
 
 type SubCategory = {
   subcategory_id: number;
@@ -96,6 +97,9 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+
+      <Header />
+      
       <ScrollView>
         {categories.map(category => (
           <CategoryCard

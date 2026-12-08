@@ -43,7 +43,7 @@ CREATE TABLE task_log (
 INSERT INTO users (username, password)
 VALUES
     ('James Langley', 'password'),
-    ('Daniel Friedman', 'password1');
+    ('daniel', '$2b$10$l8yPVrxQwVisxRa9csdct.A.DBdZEr7AfIugSEcENuPl8G0i4zNme');
 
 INSERT INTO categories(user_id, name)
 VALUES
