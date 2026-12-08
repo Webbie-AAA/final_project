@@ -100,7 +100,7 @@ export default function AddSubcategory() {
                 <Text style={globalStyles.subtitle}>add a picture</Text>
 
                 <CustomButton
-                    title="Add Subcategory"
+                    title="Add "
                     onPress={handleAddSubcategory}
                     loading={loading}
                 />
