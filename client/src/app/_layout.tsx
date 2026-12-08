@@ -30,8 +30,7 @@ export default function RootLayout() {
           headerShown: true,
           headerTransparent: false,
         }}
-      />
-    
+      />    
 
       <Stack.Screen
         name="Chatbot/index"

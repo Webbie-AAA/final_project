@@ -1,88 +1,81 @@
-import * as Device from 'expo-device';
-import { Button, Platform, StyleSheet, Text, View } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useContext, useEffect, useState } from 'react';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { UserContext } from '@/contexts/UserContext';
 import Header from '@/components/Header';
+import { UserContext } from '@/contexts/UserContext';
+import { getCategoryTaskLogs } from '@/services/taskLogService';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
+import TotalTasksChart from '@/components/Stats/TotalTasksChart';
+import PeriodSelector from '@/components/Stats/PeriodSelector';
+import { TaskLog } from '@/Utils/statusUtils';
+import { Period } from '@/Utils/statusUtils';
+
+export default function StatsPage() {
+
+    const { user } = useContext(UserContext);
+
+    const [taskLogs, setTaskLogs] = useState<TaskLog[] | null>(null);
+    const [error, setError] = useState(false);
+    const [period, setPeriod] = useState<Period>('week');
+
+    useEffect(() => {
+
+        async function loadTaskLogs() {
+            try {
+                setError(false);
+
+                const data = await getCategoryTaskLogs(user.user_id);
+
+                setTaskLogs(data);
+
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+                setError(true);
+            }
+        }
+
+        if (user) {
+            loadTaskLogs();
+        }
+
+    }, [user]);
+
     return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
+        <SafeAreaView style={styles.container}>
+
+            <Header />
+
+            <ScrollView>
+
+                <Text style={styles.heading}>Statistics</Text>
+
+                <PeriodSelector period={period} setPeriod={setPeriod}/>
+
+                {error ? (
+                    <Text>Failed to load statistics.</Text>
+                ) : taskLogs !== null ? (
+                    <TotalTasksChart taskLogs={taskLogs} period={period}
+/>
+                ) : (
+                    <Text>Loading statistics...</Text>
+                )}
+
+            </ScrollView>
+
+        </SafeAreaView>
     );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
-
-export default function Stats() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-
-        <Header />
-
-        <ThemedView style={styles.heroSection}>
-          <ThemedText type="title" style={styles.title}>
-            This is Statistics Page
-          </ThemedText>
-        </ThemedView>
-        <Button title='Click Me' />
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-      </SafeAreaView>
-    </ThemedView>
-  );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+    container: {
+        flex: 1,
+        padding: 16,
+        backgroundColor: '#F2F2F7'
+    },
+    heading: {
+        fontSize: 28,
+        fontWeight: '700',
+        marginVertical: 12
+    }
 });
