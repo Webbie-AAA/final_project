@@ -8,6 +8,7 @@ import { getCategories, updateCategory,deleteCategory } from '@/services/categor
 import { Alert } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import Header from '@/components/Header';
+import {useTheme} from "react-native-paper"
 
 type SubCategory = {
   subcategory_id: number;
@@ -24,6 +25,7 @@ type Category = {
 };
 
 export default function HomeScreen() {
+   const theme = useTheme()
   const { user } = useContext(UserContext);
 
   const [categories, setCategories] = useState<Category[]>([]);
@@ -96,7 +98,7 @@ export default function HomeScreen() {
 
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container]}>
 
       <Header />
       

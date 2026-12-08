@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
-
+import {useTheme} from 'react-native-paper'
 type SubCategoryCardProps = {
   name: string;
   width: number;
@@ -12,9 +12,10 @@ export default function SubCategoryCard({
   width,
   onPress,
 }: SubCategoryCardProps) {
+  const theme = useTheme()
   return (
     <Pressable
-      style={[styles.container, { width }]}
+      style={[styles.container, { width }, {backgroundColor: theme.colors.secondary}]}
       onPress={onPress}
     >
       <ThemedText style={styles.title}>

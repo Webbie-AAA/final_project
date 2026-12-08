@@ -1,7 +1,9 @@
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
+import { Background } from "expo-router/build/react-navigation/index.js";
 import { StyleSheet } from "react-native";
 
 export const globalStyles = StyleSheet.create({
+
   safeArea: {
     flex: 1,
     paddingHorizontal: Spacing.four,

@@ -45,11 +45,7 @@ export default function Login() {
         }
     }
 
-    const inputColors = {
-        backgroundColor: theme.backgroundElement,
-        borderColor: theme.backgroundSelected,
-        color: theme.text,
-    }
+   
 
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -58,21 +54,20 @@ export default function Login() {
                 <MaterialIcons
                     name={isDark ? 'dark-mode' : 'light-mode'}
                     size={22}
-                    color={theme.textSecondary}
+                   
                 />
                 <Switch value={isDark} onValueChange={toggleTheme} />
             </View>
 
-            <Text style={[globalStyles.title, { color: theme.text }]}>Login</Text>
+            <Text style={[globalStyles.title]}>Login</Text>
 
-            <Text style={[globalStyles.subtitle, { color: theme.textSecondary }]}>
+            <Text style={[globalStyles.subtitle]}>
                 Welcome back to Time Tide
             </Text>
 
             <TextInput
-                style={[globalStyles.input, inputColors]}
+                style={[globalStyles.input]}
                 placeholder="Username"
-                placeholderTextColor={theme.textSecondary}
                 value={username}
                 onChangeText={(text) => {
                 setUsername(text)
@@ -83,9 +78,8 @@ export default function Login() {
             />
             <View style={globalStyles.passwordWrapper}>
             <TextInput
-                style={[globalStyles.input, globalStyles.passwordInput, inputColors]}
+                style={[globalStyles.input, globalStyles.passwordInput]}
                 placeholder="Password"
-                placeholderTextColor={theme.textSecondary}
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry={!visible}
@@ -103,17 +97,16 @@ export default function Login() {
                 <MaterialIcons
                 name={visible? 'visibility-off': 'visibility'}
                 size={23}
-                color={theme.textSecondary}
                 />
             </Pressable>
 
             
             </View>
-            <Text style={{ color: theme.textSecondary }}>Password length: {password.length}</Text>
+            <Text >Password length: {password.length}</Text>
 
             <CustomButton title="Log In" onPress={handleLogin} disabled={!isValid} />
 
-            <Text style={{ color: theme.text }}>Don't have an account?</Text>
+            <Text>Don't have an account?</Text>
             <Pressable onPress={() => router.push('/register')}>
                 <Text style={globalStyles.link}>Register</Text>
             </Pressable>

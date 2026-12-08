@@ -3,10 +3,9 @@ import { Platform, Image, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
 import CustomButton from "../components/CustomButton";
 import { globalStyles } from "../styles/globalStyles";
-import Timer from '@/components/Timer'
+import {useTheme} from "react-native-paper"
 
 
 function getDevMenuHint() {
@@ -29,10 +28,11 @@ function getDevMenuHint() {
 }
 
 export default function HomeScreen() {
+  const theme = useTheme()
   return (
-    <ThemedView style={globalStyles.container}>
+    <View style={globalStyles.container}>
       <SafeAreaView style={globalStyles.safeArea}>
-        <ThemedView style={globalStyles.heroSection}>
+        <View style={globalStyles.heroSection}>
           <Image
             source={require("../../assets/images/time-tide-logo.png")}
             style={globalStyles.logo}
@@ -60,8 +60,8 @@ export default function HomeScreen() {
               onPress={() => router.push("/login")}
             />
           </View>
-        </ThemedView>
+        </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
