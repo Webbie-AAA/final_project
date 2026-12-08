@@ -99,11 +99,7 @@ export default function AddSubcategory() {
 
                 <Text style={globalStyles.subtitle}>add a picture</Text>
 
-                <CustomButton
-                    title="Add Subcategory"
-                    onPress={handleAddSubcategory}
-                    loading={loading}
-                />
+            
             </ThemedView>
         </ScrollView>
     </KeyboardAvoidingView>
