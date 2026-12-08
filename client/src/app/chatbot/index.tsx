@@ -25,17 +25,15 @@ export default function ChatBot(){
     }
 
     return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}>
-        <View style={styles.header}>
-            <Text style = {styles.title}>
-                Household Assistant
-            </Text>
-            <Text style = {styles.subtitle}>
-                Your personal wellbeing helper and organiser
-            </Text>
-        </View>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
+      <View style={styles.header}>
+        <Text style = {styles.title}>
+
+        </Text>
+        <Text style = {styles.subtitle}>
+
+        </Text>
+      </View>
     <ScrollView style={styles.chatArea} contentContainerStyle={styles.messagesContainer} keyboardShouldPersistTaps="handled">
         {messages.length === 0 && (
         <View style={styles.welcome}>
@@ -46,7 +44,7 @@ export default function ChatBot(){
               How can I help you today?
             </Text>
         </View>)}
-        
+
         {messages.map((message, index) => (
         <Animated.View key={index} entering={SlideInDown.easing(Easing.out(Easing.exp)).duration(400)} style={[styles.messageBubble, message.sender === "user"? styles.userBubble: styles.botBubble]}>
             <Text style={styles.messageText}>
@@ -67,10 +65,10 @@ export default function ChatBot(){
                   Subcategory: {task.subcategory_name}
                 </Text>
               </TouchableOpacity>
-              
+
             ))}
         </Animated.View>))}
-        
+
         {loading && (
         <Animated.View entering={FadeIn.delay(450).duration(200)}>
           <Text style={styles.loadingText}>
@@ -86,6 +84,9 @@ export default function ChatBot(){
           <Text style={styles.sendIcon}>➤</Text>
         </Pressable>
       </View>
+      <View style={styles.break}>
+        
+      </View>
     </KeyboardAvoidingView>
   );
 }
@@ -100,9 +101,9 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 20,
     paddingHorizontal: 20,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F5F6FA",
     borderBottomWidth: 1,
-    borderBottomColor: "#E5E5E5"
+    borderBottomColor: "#F5F6FA"
   },
 
   title: {
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
 
   messageText: {
     fontSize: 15,
-    color: "black",
+    color: "#000000",
     lineHeight: 22
   },
 
@@ -207,7 +208,7 @@ const styles = StyleSheet.create({
   sendIcon: {
     color: "#FFFFFF",
     fontSize: 22,
-    fontWeight: "bold"
+    fontWeight: "bold",
   },
   taskCard: {
     backgroundColor: "#FFFFFF",
@@ -221,5 +222,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
     marginBottom: 5
+  },
+  break: {
+    backgroundColor: "#FFFFFF"
   }
 });
