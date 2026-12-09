@@ -121,7 +121,7 @@ export default function RootLayout() {
             />
 
             <Stack.Screen
-              name="add-subcategory/[id]"
+              name="add-subcategory"
               options={{
                 headerShown: true,
                 title: "Add Subcategory",
@@ -129,7 +129,7 @@ export default function RootLayout() {
             />
 
             <Stack.Screen
-              name="add-task/[id]"
+              name="add-task"
               options={{
                 headerShown: true,
                 title: "Add Task",
