@@ -154,7 +154,6 @@ export default function TimerScreen() {
           </View>
         </View>
 
-        {/* LOWER SECTION — TASK INFORMATION */}
 
         <View style={styles.detailsSection}>
 

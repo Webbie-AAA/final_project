@@ -3,6 +3,7 @@ import {Text,TextInput,Pressable,Alert,TouchableWithoutFeedback,Keyboard, View} 
 import { router } from "expo-router";
 import { globalStyles } from "../styles/globalStyles";
 import { useTheme } from 'react-native-paper';
+import PasswordInput from "@/components/PasswordInput";
 
 import { registerUser } from "../services/authService";
 import CustomButton from "../components/CustomButton";
@@ -84,40 +85,17 @@ export default function Register() {
                 autoComplete="username"
             />
 
-            <TextInput
-                style={[
-                    globalStyles.input,
-                    {
-                        backgroundColor: theme.elevation.level1,
-                        color: theme.onSurface,
-                        borderColor: theme.outlineVariant
-                    }
-                ]}
-                placeholder="Password"
-                placeholderTextColor={theme.onSurfaceVariant}
-                selectionColor={theme.primary}
+            <PasswordInput
                 value={password}
                 onChangeText={setPassword}
-                secureTextEntry
-                autoComplete="password"
+                autoComplete="new-password"
             />
 
-            <TextInput
-                style={[
-                    globalStyles.input,
-                    {
-                        backgroundColor: theme.elevation.level1,
-                        color: theme.onSurface,
-                        borderColor: theme.outlineVariant
-                    }
-                ]}
-                placeholder="Confirm Password"
-                placeholderTextColor={theme.onSurfaceVariant}
-                selectionColor={theme.primary}
+            <PasswordInput
                 value={confirmPassword}
                 onChangeText={setConfirmPassword}
-                secureTextEntry
-                autoComplete="password"
+                placeholder="Confirm Password"
+                autoComplete="new-password"
             />
 
             <CustomButton

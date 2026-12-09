@@ -4,7 +4,8 @@ import { Text, TextInput, Alert,KeyboardAvoidingView,ScrollView,Platform } from 
 import { router } from "expo-router"
 import { ThemedView } from "../components/themed-view"
 import CustomButton from "../components/CustomButton"
-import { globalStyles } from "../styles/globalStyles"
+import { useGlobalStyles } from "../styles/globalStyles"
+import { useTheme } from "react-native-paper"
 import { getCategories } from "../services/categoryService"
 import { addSubcategory } from "../services/subcategoryService"
 
@@ -14,6 +15,8 @@ type Category = {
 }
 
 export default function AddSubcategory() {
+    const globalStyles = useGlobalStyles()
+    const theme = useTheme().colors
     const [subcategoryName, setSubcategoryName] = useState("")
     const [loading, setLoading] = useState(false)
     const [categories, setCategories] = useState<Category[]>([])
@@ -60,9 +63,13 @@ export default function AddSubcategory() {
         }
     }
 
-    return (
+    
+return (
     <KeyboardAvoidingView
-        style={{ flex: 1 }}
+        style={{
+            flex: 1,
+            backgroundColor: theme.background
+        }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
         <ScrollView
@@ -71,41 +78,59 @@ export default function AddSubcategory() {
             keyboardDismissMode="on-drag"
         >
             <ThemedView style={globalStyles.container}>
-                <Text style={globalStyles.subtitle}>Select Category</Text>
+
+                <Text style={globalStyles.subtitle}>
+                    Select Category
+                </Text>
 
                 <Picker
                     selectedValue={categoryId}
                     onValueChange={(itemValue) => setCategoryId(itemValue)}
                     style={globalStyles.picker}
+                    itemStyle={globalStyles.pickerItem}
                 >
-                    <Picker.Item label="Select a category" value="" />
+                    <Picker.Item
+                        label="Select a category"
+                        value=""
+                        color={theme.onSurfaceVariant}
+                    />
+
                     {categories.map((category) => (
                         <Picker.Item
                             key={category.category_id}
                             label={category.name}
                             value={String(category.category_id)}
+                            color={theme.onSurface}
                         />
                     ))}
                 </Picker>
 
-                <Text style={globalStyles.title}>Add Subcategory</Text>
+                <Text style={globalStyles.title}>
+                    Add Subcategory
+                </Text>
 
                 <TextInput
                     style={globalStyles.input}
                     placeholder="Enter subcategory name"
+                    placeholderTextColor={theme.onSurfaceVariant}
+                    selectionColor={theme.primary}
                     value={subcategoryName}
                     onChangeText={setSubcategoryName}
                 />
 
-                <Text style={globalStyles.subtitle}>add a picture</Text>
+                <Text style={globalStyles.subtitle}>
+                    add a picture
+                </Text>
 
                 <CustomButton
                     title="Add"
                     onPress={handleAddSubcategory}
                     loading={loading}
                 />
+
             </ThemedView>
         </ScrollView>
     </KeyboardAvoidingView>
 )
+
 }

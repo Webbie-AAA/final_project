@@ -5,8 +5,12 @@ import { ThemedView } from "../components/themed-view"
 import CustomButton from "../components/CustomButton"
 import { globalStyles } from "../styles/globalStyles"
 import { addCategory } from "../services/categoryService"
+import { useGlobalStyles } from "../styles/globalStyles"
+import { useTheme } from "react-native-paper"
 
 export default function AddCategory() {
+    const globalStyles = useGlobalStyles();
+    const theme = useTheme().colors;
     const [categoryName, setCategoryName] = useState("")
     const [loading, setLoading] = useState(false)
 
@@ -35,6 +39,8 @@ export default function AddCategory() {
             <TextInput
                 style={globalStyles.input}
                 placeholder="Enter category name"
+                placeholderTextColor={theme.onSurfaceVariant}
+                selectionColor={theme.primary}
                 value={categoryName}
                 onChangeText={setCategoryName}
             />

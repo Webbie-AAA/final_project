@@ -1,7 +1,6 @@
 import { Stack } from 'expo-router';
 import { UserProvider } from '@/contexts/UserContext';
 import {
-  adaptNavigationTheme,
   MD3DarkTheme,
   MD3LightTheme,
   PaperProvider,
@@ -14,8 +13,8 @@ import {
 } from '@react-navigation/native';
 
 import { useColorScheme } from 'react-native';
-import merge from 'deepmerge';
 import { Colors } from '../constants/theme';
+
 
 
 const customLightTheme = {
@@ -26,7 +25,6 @@ const customLightTheme = {
   },
 };
 
-
 const customDarkTheme = {
   ...MD3DarkTheme,
   colors: {
@@ -35,36 +33,50 @@ const customDarkTheme = {
   },
 };
 
-const { LightTheme, DarkTheme } = adaptNavigationTheme({
-  reactNavigationLight: NavigationDefaultTheme as any,
-  reactNavigationDark: NavigationDarkTheme as any,
-  materialLight: customLightTheme as any,
-  materialDark: customDarkTheme as any,
-});
+const customNavigationLightTheme = {
+  ...NavigationDefaultTheme,
+  colors: {
+    ...NavigationDefaultTheme.colors,
+    primary: Colors.light.primary,
+    background: Colors.light.background,
+    card: Colors.light.surface,
+    text: Colors.light.onSurface,
+    border: Colors.light.outlineVariant,
+    notification: Colors.light.error,
+  },
+};
 
+const customNavigationDarkTheme = {
+  ...NavigationDarkTheme,
+  colors: {
+    ...NavigationDarkTheme.colors,
+    primary: Colors.dark.primary,
+    background: Colors.dark.background,
+    card: Colors.dark.surface,
+    text: Colors.dark.onSurface,
+    border: Colors.dark.outlineVariant,
+    notification: Colors.dark.error,
+  },
+};
 
-const CombinedLightTheme = merge(
-  LightTheme,
-  customLightTheme
-);
-
-const CombinedDarkTheme = merge(
-  DarkTheme,
-  customDarkTheme
-);
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
 
-  const paperTheme =
-    colorScheme === 'dark'
-      ? CombinedDarkTheme
-      : CombinedLightTheme;
+  const paperTheme = isDark
+    ? customDarkTheme
+    : customLightTheme;
+
+  const navigationTheme = isDark
+    ? customNavigationDarkTheme
+    : customNavigationLightTheme;
 
   return (
     <PaperProvider theme={paperTheme}>
-      <ThemeProvider value={paperTheme}>
+      <ThemeProvider value={navigationTheme}>
         <UserProvider>
+
           <Stack
             screenOptions={{
               contentStyle: {
@@ -95,6 +107,11 @@ export default function RootLayout() {
               name="Tabs"
               options={{ headerShown: false }}
             />
+
+            <Stack.Screen
+              name='timer'
+              options={{headerShown: false}}
+              />
 
             <Stack.Screen
               name="subcategory/[id]"

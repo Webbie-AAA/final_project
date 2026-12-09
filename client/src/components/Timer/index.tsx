@@ -65,7 +65,7 @@ return (
         { color: theme.colors.onSurfaceVariant }
       ]}
     >
-      Elapsed time
+      Timer
     </Text>
 
     <Text

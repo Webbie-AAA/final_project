@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, StyleSheet } from "react-native"
 import Animated, { SlideInDown, Easing, FadeIn } from "react-native-reanimated"
+import { useMemo } from "react";
+import { useTheme, MD3Theme } from "react-native-paper";
 
 const CHATBOT_API_URL = process.env.EXPO_PUBLIC_CHATBOT_API_URL;
 
@@ -8,6 +10,13 @@ export default function ChatBot() {
     const [question, setQuestion] = useState("")
     const [messages, setMessages] = useState<{ text: string; tasks?: any[]; sender: "user" | "bot" }[]>([])
     const [loading, setLoading] = useState(false)
+
+    const theme = useTheme<MD3Theme>().colors;
+
+        const styles = useMemo(
+            () => createStyles(theme),
+            [theme]
+        );
 
     const sendMessage = async () => {
         const userQuestion = question
@@ -68,9 +77,12 @@ export default function ChatBot() {
                             message.sender === "user" ? styles.userBubble : styles.botBubble
                         ]}
                     >
-                        <Text style={styles.messageText}>
-                            {message.text}
-                        </Text>
+                        <Text style={[
+                        styles.messageText,
+                        message.sender === "user" && styles.userMessageText
+                    ]}>
+                        {message.text}
+                    </Text>
 
                         {message.tasks?.map((task, index) => (
                             <TouchableOpacity
@@ -83,13 +95,15 @@ export default function ChatBot() {
                                 <Text style={styles.taskTitle}>
                                     {task.task_name}
                                 </Text>
-                                <Text>
+                                <Text style={styles.taskText}>
                                     Duration: {task.last_duration} minutes
                                 </Text>
-                                <Text>
+
+                                <Text style={styles.taskText}>
                                     Category: {task.category_name}
                                 </Text>
-                                <Text>
+
+                                <Text style={styles.taskText}>
                                     Subcategory: {task.subcategory_name}
                                 </Text>
                             </TouchableOpacity>
@@ -108,162 +122,209 @@ export default function ChatBot() {
 
             </ScrollView>
 
+            
             <View style={styles.inputContainer}>
                 <TextInput
                     style={styles.input}
                     placeholder="Ask a question..."
+                    placeholderTextColor={theme.onSurfaceVariant}
+                    selectionColor={theme.primary}
                     value={question}
                     onChangeText={setQuestion}
                     multiline
                 />
 
                 <Pressable
-                    style={styles.sendButton}
+                    style={[
+                        styles.sendButton,
+                        (loading || !question.trim()) &&
+                            styles.sendButtonDisabled
+                    ]}
                     onPress={sendMessage}
                     disabled={loading || !question.trim()}
+                    accessibilityRole="button"
+                    accessibilityLabel="Send message"
                 >
-                    <Text style={styles.sendIcon}>➤</Text>
+                    <Text style={[
+                        styles.sendIcon,
+                        (loading || !question.trim()) &&
+                            styles.sendIconDisabled
+                    ]}>
+                        ➤
+                    </Text>
                 </Pressable>
             </View>
+
 
         </KeyboardAvoidingView>
     );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "#F5F6FA"
-    },
 
-    header: {
-        paddingTop: 20,
-        paddingBottom: 20,
-        paddingHorizontal: 20,
-        backgroundColor: "#6ac2f1",
-        borderBottomWidth: 1,
-        borderBottomColor: "#F5F6FA"
-    },
+const createStyles = (theme: MD3Theme["colors"]) =>
+    StyleSheet.create({
 
-    title: {
-        fontSize: 24,
-        fontWeight: "bold",
-        color: "#222"
-    },
+        container: {
+            flex: 1,
+            backgroundColor: theme.background
+        },
 
-    subtitle: {
-        fontSize: 14,
-        color: "#777",
-        marginTop: 5
-    },
+        header: {
+            paddingTop: 20,
+            paddingBottom: 20,
+            paddingHorizontal: 20,
+            backgroundColor: theme.surface,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.outlineVariant
+        },
 
-    chatArea: {
-        flex: 1
-    },
+        title: {
+            fontSize: 28,
+            fontWeight: "bold",
+            color: theme.onSurface
+        },
 
-    messagesContainer: {
-        padding: 16,
-        flexGrow: 1,
-        justifyContent: "flex-start"
-    },
+        subtitle: {
+            fontSize: 16,
+            color: theme.onSurfaceVariant,
+            marginTop: 5
+        },
 
-    welcome: {
-        alignItems: "center",
-        marginTop: 80
-    },
+        chatArea: {
+            flex: 1,
+            backgroundColor: theme.background
+        },
 
-    welcomeTitle: {
-        fontSize: 26,
-        fontWeight: "bold",
-        marginBottom: 10
-    },
+        messagesContainer: {
+            padding: 16,
+            flexGrow: 1,
+            justifyContent: "flex-start"
+        },
 
-    welcomeText: {
-        fontSize: 16,
-        color: "#777"
-    },
+        welcome: {
+            alignItems: "center",
+            marginTop: 80
+        },
 
-    messageBubble: {
-        padding: 14,
-        borderRadius: 18,
-        marginBottom: 12,
-        maxWidth: "85%"
-    },
+        welcomeTitle: {
+            fontSize: 32,
+            fontWeight: "bold",
+            color: theme.primary,
+            marginBottom: 10
+        },
 
-    userBubble: {
-        backgroundColor: "#356AE6",
-        alignSelf: "flex-end",
-        borderBottomRightRadius: 4
-    },
+        welcomeText: {
+            fontSize: 18,
+            color: theme.onSurfaceVariant,
+            textAlign: "center"
+        },
 
-    botBubble: {
-        backgroundColor: "#FFFFFF",
-        alignSelf: "flex-start",
-        borderBottomLeftRadius: 4
-    },
+        messageBubble: {
+            padding: 16,
+            borderRadius: 18,
+            marginBottom: 12,
+            maxWidth: "85%"
+        },
 
-    messageText: {
-        fontSize: 15,
-        color: "#000000",
-        lineHeight: 22
-    },
+        userBubble: {
+            backgroundColor: theme.primaryContainer,
+            alignSelf: "flex-end",
+            borderBottomRightRadius: 4
+        },
 
-    loadingText: {
-        color: "#888",
-        marginBottom: 12,
-        fontStyle: "italic"
-    },
+        botBubble: {
+            backgroundColor: theme.elevation.level2,
+            alignSelf: "flex-start",
+            borderBottomLeftRadius: 4,
+            borderWidth: 1,
+            borderColor: theme.outlineVariant
+        },
 
-    inputContainer: {
-        flexDirection: "row",
-        alignItems: "flex-end",
-        backgroundColor: "#FFFFFF",
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        borderTopWidth: 1,
-        borderTopColor: "#E5E5E5"
-    },
+        messageText: {
+            fontSize: 18,
+            lineHeight: 26,
+            color: theme.onSurface
+        },
 
-    input: {
-        flex: 1,
-        backgroundColor: "#F1F2F6",
-        borderRadius: 20,
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        fontSize: 16,
-        minHeight: 45,
-        maxHeight: 120,
-        color: "#222"
-    },
+        userMessageText: {
+            color: theme.onPrimaryContainer
+        },
 
-    sendButton: {
-        backgroundColor: "#356AE6",
-        width: 45,
-        height: 45,
-        borderRadius: 25,
-        justifyContent: "center",
-        alignItems: "center",
-        marginLeft: 10
-    },
+        loadingText: {
+            color: theme.onSurfaceVariant,
+            marginBottom: 12,
+            fontSize: 16,
+            fontStyle: "italic"
+        },
 
-    sendIcon: {
-        color: "#FFFFFF",
-        fontSize: 22,
-        fontWeight: "bold",
-    },
+        inputContainer: {
+            flexDirection: "row",
+            alignItems: "flex-end",
+            backgroundColor: theme.surface,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            borderTopWidth: 1,
+            borderTopColor: theme.outlineVariant
+        },
 
-    taskCard: {
-        backgroundColor: "#FFFFFF",
-        padding: 15,
-        marginVertical: 8,
-        borderRadius: 12,
-        borderWidth: 1,
-        borderColor: "#DDDDDD"
-    },
+        input: {
+            flex: 1,
+            backgroundColor: theme.elevation.level1,
+            borderRadius: 20,
+            borderWidth: 1,
+            borderColor: theme.outlineVariant,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            fontSize: 18,
+            minHeight: 48,
+            maxHeight: 120,
+            color: theme.onSurface
+        },
 
-    taskTitle: {
-        fontSize: 16,
-        fontWeight: "bold",
-        marginBottom: 5
-    }
-});
+        sendButton: {
+            backgroundColor: theme.primary,
+            width: 48,
+            height: 48,
+            borderRadius: 24,
+            justifyContent: "center",
+            alignItems: "center",
+            marginLeft: 10
+        },
+
+        sendButtonDisabled: {
+            backgroundColor: theme.surfaceDisabled
+        },
+
+        sendIcon: {
+            color: theme.onPrimary,
+            fontSize: 24,
+            fontWeight: "bold"
+        },
+
+        sendIconDisabled: {
+            color: theme.onSurfaceDisabled
+        },
+
+        taskCard: {
+            backgroundColor: theme.elevation.level3,
+            padding: 15,
+            marginVertical: 8,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: theme.outlineVariant
+        },
+
+        taskTitle: {
+            fontSize: 18,
+            fontWeight: "bold",
+            color: theme.onSurface,
+            marginBottom: 5
+        },
+
+        taskText: {
+            fontSize: 16,
+            lineHeight: 24,
+            color: theme.onSurfaceVariant
+        }
+
+    });

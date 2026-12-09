@@ -1,6 +1,6 @@
 import { useState, useContext } from 'react'
 import {
-  View, Text, TextInput, Button, Alert, Pressable,
+  View, Text, TextInput, Alert, Pressable,
   Switch, Appearance, useColorScheme, TouchableWithoutFeedback,
   Keyboard
 } from 'react-native'
@@ -54,6 +54,7 @@ export default function Login() {
                 <MaterialIcons
                     name={isDark ? 'dark-mode' : 'light-mode'}
                     size={22}
+                    color={theme.onSurface}
                    
                 />
                 <Switch value={isDark} onValueChange={toggleTheme} />
@@ -124,6 +125,8 @@ export default function Login() {
                 <MaterialIcons
                 name={visible? 'visibility-off': 'visibility'}
                 size={23}
+                color={theme.onSurface}
+
                 />
             </Pressable>
 

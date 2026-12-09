@@ -25,7 +25,7 @@ type Category = {
 };
 
 export default function HomeScreen() {
-   const theme = useTheme()
+   const theme = useTheme().colors
   const { user } = useContext(UserContext);
 
   const [categories, setCategories] = useState<Category[]>([]);
@@ -97,25 +97,34 @@ export default function HomeScreen() {
     }
 
 
-  return (
-    <SafeAreaView style={[styles.container]}>
+  
+    return (
+        <SafeAreaView
+            style={[
+                styles.container,
+                { backgroundColor: theme.background }
+            ]}
+        >
+            <Header />
 
-      <Header />
-      
-      <ScrollView>
-        {categories.map(category => (
-          <CategoryCard
-            key={category.category_id}
-            categoryId={category.category_id}
-            name={category.name}
-            subcategories={category.subcategories}
-            onUpdate={handleUpdateCategory}
-            onDelete={handleDeleteCategory}
-          />
-        ))}
-      </ScrollView>
-    </SafeAreaView>
-  );
+            <ScrollView
+                style={{ backgroundColor: theme.background }}
+                showsVerticalScrollIndicator={false}
+            >
+                {categories.map(category => (
+                    <CategoryCard
+                        key={category.category_id}
+                        categoryId={category.category_id}
+                        name={category.name}
+                        subcategories={category.subcategories}
+                        onUpdate={handleUpdateCategory}
+                        onDelete={handleDeleteCategory}
+                    />
+                ))}
+            </ScrollView>
+        </SafeAreaView>
+    );
+
 }
 
 const styles = StyleSheet.create({
