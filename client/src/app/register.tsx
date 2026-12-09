@@ -1,14 +1,16 @@
 import { useState, useContext } from "react";
-import {Text,TextInput,Pressable,Alert,TouchableWithoutFeedback,Keyboard} from "react-native";
+import {Text,TextInput,Pressable,Alert,TouchableWithoutFeedback,Keyboard, View} from "react-native";
 import { router } from "expo-router";
 import { globalStyles } from "../styles/globalStyles";
+import { useTheme } from 'react-native-paper';
 
 import { registerUser } from "../services/authService";
 import CustomButton from "../components/CustomButton";
-import { ThemedView } from "@/components/themed-view";
 import { UserContext } from "@/contexts/UserContext";
+import { MaterialIcons } from '@expo/vector-icons'
 
 export default function Register() {
+  const theme = useTheme().colors;
   const {register} = useContext(UserContext)
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -43,54 +45,111 @@ export default function Register() {
   }
 
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-      <ThemedView style={globalStyles.container}>
-        <Text style={globalStyles.title}>Create an account</Text>
-        <Text style={globalStyles.subtitle}>
-          Start managing your time with Time Tide!
-        </Text>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View
+            style={[
+                globalStyles.container,
+                { backgroundColor: theme.background }
+            ]}
+        >
+              <Text style={[
+                  globalStyles.title,
+                  { color: theme.primary }
+              ]}>
+                  Create an account
+              </Text>
 
-        <TextInput
-          style={globalStyles.input}
-          placeholder="Username"
-          placeholderTextColor="#a6b8d1"
-          value={username}
-          onChangeText={setUsername}
-          autoCapitalize="none"
-          autoComplete="username"
-        />
-        <TextInput
-          style={globalStyles.input}
-          placeholder="Password"
-          placeholderTextColor="#a6b8d1"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          autoComplete="password"
-        />
-        <TextInput
-          style={globalStyles.input}
-          placeholder="Confirm Password"
-          placeholderTextColor="#a6b8d1"
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-          secureTextEntry
-          autoComplete="password"
-        />
-        <CustomButton
-          title="Sign Up"
-          onPress={handleRegister}
-          loading={loading}
-        />
+            <Text style={[
+                globalStyles.subtitle,
+                { color: theme.primary }
+            ]}>
+                Start managing your time with Time Tide!
+            </Text>
 
-        <Text style={globalStyles.subtitle}>
-          Already have an account?{" "}
-          <Pressable onPress={() => router.push("/login")}>
-            <Text style={globalStyles.link}>Log in</Text>
-          </Pressable>{" "}
-          to continue.
-        </Text>
-      </ThemedView>
-    </TouchableWithoutFeedback>
-  );
+            <TextInput
+                style={[
+                    globalStyles.input,
+                    {
+                        backgroundColor: theme.elevation.level1,
+                        color: theme.onSurface,
+                        borderColor: theme.outlineVariant
+                    }
+                ]}
+                placeholder="Username"
+                placeholderTextColor={theme.onSurfaceVariant}
+                selectionColor={theme.primary}
+                value={username}
+                onChangeText={setUsername}
+                autoCapitalize="none"
+                autoComplete="username"
+            />
+
+            <TextInput
+                style={[
+                    globalStyles.input,
+                    {
+                        backgroundColor: theme.elevation.level1,
+                        color: theme.onSurface,
+                        borderColor: theme.outlineVariant
+                    }
+                ]}
+                placeholder="Password"
+                placeholderTextColor={theme.onSurfaceVariant}
+                selectionColor={theme.primary}
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry
+                autoComplete="password"
+            />
+
+            <TextInput
+                style={[
+                    globalStyles.input,
+                    {
+                        backgroundColor: theme.elevation.level1,
+                        color: theme.onSurface,
+                        borderColor: theme.outlineVariant
+                    }
+                ]}
+                placeholder="Confirm Password"
+                placeholderTextColor={theme.onSurfaceVariant}
+                selectionColor={theme.primary}
+                value={confirmPassword}
+                onChangeText={setConfirmPassword}
+                secureTextEntry
+                autoComplete="password"
+            />
+
+            <CustomButton
+                title="Sign Up"
+                onPress={handleRegister}
+                loading={loading}
+            />
+
+            <Text
+                style={[
+                    globalStyles.subtitle,
+                    { color: theme.onSurfaceVariant }
+                ]}
+            >
+                Already have an account?{" "}
+
+                <Pressable onPress={() => router.push("/login")}>
+                    <Text
+                        style={[
+                            globalStyles.link,
+                            { color: theme.primary }
+                        ]}
+                    >
+                        Log in
+                    </Text>
+                </Pressable>{" "}
+
+                to continue.
+            </Text>
+        </View>
+      </TouchableWithoutFeedback>
+
+);
+
 }

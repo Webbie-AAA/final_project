@@ -6,6 +6,7 @@ import OptionsMenu from '@/components/OptionsMenu';
 import EditNameModal from '../EditNameModal';
 import { useState } from 'react';
 
+
 type SubCategory = {
   subcategory_id: number;
   name: string;

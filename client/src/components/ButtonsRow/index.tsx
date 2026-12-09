@@ -1,13 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React, { ReactNode } from 'react'
 
-type ButtonRowsProps = {
-    children: ReactNode | ReactNode[]
-}
-const ButtonsRow = (props: ButtonRowsProps) => {
+import { StyleSheet, View } from 'react-native'
+import { PropsWithChildren } from 'react'
+
+const ButtonsRow = ({ children }: PropsWithChildren) => {
   return (
-    <View style={styles.buttonsRow}>
-     {props.children}
+    <View style={styles.container}>
+      {children}
     </View>
   )
 }
@@ -15,10 +13,10 @@ const ButtonsRow = (props: ButtonRowsProps) => {
 export default ButtonsRow
 
 const styles = StyleSheet.create({
-    buttonsRow : {
-        flexDirection: 'row',
-        alignSelf: 'stretch',
-        justifyContent: 'space-between',
-        marginTop: 25
-    }
+  container: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
 })

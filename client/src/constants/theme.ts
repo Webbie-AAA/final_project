@@ -5,90 +5,114 @@
 
 import { Platform } from 'react-native';
 
+
 export const Colors = {
   light: {
-    "primary": "rgb(0, 104, 119)",
-    "onPrimary": "rgb(255, 255, 255)",
-    "primaryContainer": "rgb(164, 238, 255)",
-    "onPrimaryContainer": "rgb(0, 31, 37)",
-    "secondary": "rgb(0, 104, 123)",
-    "onSecondary": "rgb(255, 255, 255)",
-    "secondaryContainer": "rgb(175, 236, 255)",
-    "onSecondaryContainer": "rgb(0, 31, 39)",
-    "tertiary": "rgb(0, 105, 115)",
-    "onTertiary": "rgb(255, 255, 255)",
-    "tertiaryContainer": "rgb(149, 241, 255)",
-    "onTertiaryContainer": "rgb(0, 31, 36)",
-    "error": "rgb(186, 26, 26)",
-    "onError": "rgb(255, 255, 255)",
-    "errorContainer": "rgb(255, 218, 214)",
-    "onErrorContainer": "rgb(65, 0, 2)",
-    "background": "rgb(251, 252, 253)",
-    "onBackground": "rgb(25, 28, 29)",
-    "surface": "rgb(251, 252, 253)",
-    "onSurface": "rgb(25, 28, 29)",
-    "surfaceVariant": "rgb(219, 228, 231)",
-    "onSurfaceVariant": "rgb(63, 72, 75)",
-    "outline": "rgb(111, 121, 123)",
-    "outlineVariant": "rgb(191, 200, 203)",
-    "shadow": "rgb(0, 0, 0)",
-    "scrim": "rgb(0, 0, 0)",
-    "inverseSurface": "rgb(46, 49, 50)",
-    "inverseOnSurface": "rgb(239, 241, 242)",
-    "inversePrimary": "rgb(82, 215, 240)",
-    "elevation": {
-      "level0": "transparent",
-      "level1": "rgb(238, 245, 246)",
-      "level2": "rgb(231, 240, 242)",
-      "level3": "rgb(223, 236, 238)",
-      "level4": "rgb(221, 234, 237)",
-      "level5": "rgb(216, 231, 234)"
+    primary: '#00658F',
+    onPrimary: '#FFFFFF',
+    primaryContainer: '#C4E7FF',
+    onPrimaryContainer: '#001E30',
+
+    secondary: '#42677D',
+    onSecondary: '#FFFFFF',
+    secondaryContainer: '#CBE6F7',
+    onSecondaryContainer: '#102D3E',
+
+    tertiary: '#53618F',
+    onTertiary: '#FFFFFF',
+    tertiaryContainer: '#DCE1FF',
+    onTertiaryContainer: '#101B43',
+
+    error: '#BA1A1A',
+    onError: '#FFFFFF',
+    errorContainer: '#FFDAD6',
+    onErrorContainer: '#410002',
+
+    background: '#F8F5EF',
+    onBackground: '#17232D',
+
+    surface: '#F7FAFD',
+    onSurface: '#17232D',
+
+    surfaceVariant: '#DCE9F2',
+    onSurfaceVariant: '#425563',
+
+    outline: '#718593',
+    outlineVariant: '#C2D3DF',
+
+    shadow: '#000000',
+    scrim: '#000000',
+
+    inverseSurface: '#293B49',
+    inverseOnSurface: '#EDF5FC',
+    inversePrimary: '#6AC2F1',
+
+    elevation: {
+      level0: 'transparent',
+      level1: '#EFF6FC',
+      level2: '#E6F1F9',
+      level3: '#DFEDF7',
+      level4: '#D9EAF6',
+      level5: '#D2E7F4',
     },
-    "surfaceDisabled": "rgba(25, 28, 29, 0.12)",
-    "onSurfaceDisabled": "rgba(25, 28, 29, 0.38)",
-    "backdrop": "rgba(41, 50, 52, 0.4)"
+
+    surfaceDisabled: 'rgba(23, 35, 45, 0.12)',
+    onSurfaceDisabled: 'rgba(23, 35, 45, 0.38)',
+    backdrop: 'rgba(16, 35, 50, 0.4)',
   },
+
   dark: {
-    "primary": "rgb(82, 215, 240)",
-    "onPrimary": "rgb(0, 54, 63)",
-    "primaryContainer": "rgb(0, 78, 90)",
-    "onPrimaryContainer": "rgb(164, 238, 255)",
-    "secondary": "rgb(87, 214, 246)",
-    "onSecondary": "rgb(0, 54, 65)",
-    "secondaryContainer": "rgb(0, 78, 93)",
-    "onSecondaryContainer": "rgb(175, 236, 255)",
-    "tertiary": "rgb(79, 216, 234)",
-    "onTertiary": "rgb(0, 54, 61)",
-    "tertiaryContainer": "rgb(0, 79, 87)",
-    "onTertiaryContainer": "rgb(149, 241, 255)",
-    "error": "rgb(255, 180, 171)",
-    "onError": "rgb(105, 0, 5)",
-    "errorContainer": "rgb(147, 0, 10)",
-    "onErrorContainer": "rgb(255, 180, 171)",
-    "background": "rgb(25, 28, 29)",
-    "onBackground": "rgb(225, 227, 227)",
-    "surface": "rgb(25, 28, 29)",
-    "onSurface": "rgb(225, 227, 227)",
-    "surfaceVariant": "rgb(63, 72, 75)",
-    "onSurfaceVariant": "rgb(191, 200, 203)",
-    "outline": "rgb(137, 146, 149)",
-    "outlineVariant": "rgb(63, 72, 75)",
-    "shadow": "rgb(0, 0, 0)",
-    "scrim": "rgb(0, 0, 0)",
-    "inverseSurface": "rgb(225, 227, 227)",
-    "inverseOnSurface": "rgb(46, 49, 50)",
-    "inversePrimary": "rgb(0, 104, 119)",
-    "elevation": {
-      "level0": "transparent",
-      "level1": "rgb(28, 37, 40)",
-      "level2": "rgb(30, 43, 46)",
-      "level3": "rgb(31, 49, 52)",
-      "level4": "rgb(32, 50, 54)",
-      "level5": "rgb(33, 54, 59)"
+    primary: '#6AC2F1',
+    onPrimary: '#00344D',
+    primaryContainer: '#004B70',
+    onPrimaryContainer: '#C4E7FF',
+
+    secondary: '#A9CDE3',
+    onSecondary: '#173648',
+    secondaryContainer: '#2B4D60',
+    onSecondaryContainer: '#CBE6F7',
+
+    tertiary: '#BAC5F5',
+    onTertiary: '#25335D',
+    tertiaryContainer: '#3B4975',
+    onTertiaryContainer: '#DCE1FF',
+
+    error: '#FFB4AB',
+    onError: '#690005',
+    errorContainer: '#93000A',
+    onErrorContainer: '#FFDAD6',
+
+    background: '#142638',
+    onBackground: '#E0EAF2',
+
+    surface: '#101820',
+    onSurface: '#E0EAF2',
+
+    surfaceVariant: '#2C3E4C',
+    onSurfaceVariant: '#B9CAD8',
+
+    outline: '#8599A8',
+    outlineVariant: '#354957',
+
+    shadow: '#000000',
+    scrim: '#000000',
+
+    inverseSurface: '#E0EAF2',
+    inverseOnSurface: '#293B49',
+    inversePrimary: '#00658F',
+
+    elevation: {
+      level0: 'transparent',
+      level1: '#172530',
+      level2: '#1C2D3B',
+      level3: '#203545',
+      level4: '#23394A',
+      level5: '#273F52',
     },
-    "surfaceDisabled": "rgba(225, 227, 227, 0.12)",
-    "onSurfaceDisabled": "rgba(225, 227, 227, 0.38)",
-    "backdrop": "rgba(41, 50, 52, 0.4)"
+
+    surfaceDisabled: 'rgba(224, 234, 242, 0.12)',
+    onSurfaceDisabled: 'rgba(224, 234, 242, 0.38)',
+    backdrop: 'rgba(0, 15, 26, 0.6)',
   },
 } as const;
 

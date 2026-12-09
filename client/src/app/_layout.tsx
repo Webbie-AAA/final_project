@@ -26,7 +26,7 @@ const customLightTheme = {
   },
 };
 
-// Custom dark theme
+
 const customDarkTheme = {
   ...MD3DarkTheme,
   colors: {
