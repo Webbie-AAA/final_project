@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import OptionsMenu from '@/components/OptionsMenu';
 import EditNameModal from '../EditNameModal';
 import { useState } from 'react';
+import { useTheme } from 'react-native-paper';
 
 
 type SubCategory = {
@@ -21,7 +22,6 @@ type CategoryCardProps = {
 };
 
 
-
 export default function CategoryCard({
   categoryId,
   name,
@@ -35,6 +35,7 @@ export default function CategoryCard({
   const pageWidth = width - 58;
   const cardWidth = (pageWidth - 12) / 2;
   const [activeIndex, setActiveIndex] = useState(0);
+  const theme = useTheme().colors
 
   function confirmDelete() {
   Alert.alert(
@@ -55,9 +56,9 @@ export default function CategoryCard({
 }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: theme.surface, borderColor: theme.outlineVariant }]}>
       <View style={styles.header}>
-        <ThemedText style={styles.title}>
+        <ThemedText style={[styles.title, { color: theme.onSurface }]}>
           {name}
         </ThemedText>
 

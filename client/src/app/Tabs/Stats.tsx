@@ -145,7 +145,7 @@ export default function StatsPage() {
     );
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
+    <SafeAreaView style={[styles.container, { flex: 1, backgroundColor: theme.background }]}>
       <Header />
       <WebView
         ref={webViewRef}
@@ -182,7 +182,7 @@ export default function StatsPage() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
+  container: { flex: 1, padding: 10 },
   center: {
     flex: 1,
     alignItems: "center",
