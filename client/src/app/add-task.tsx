@@ -235,7 +235,7 @@ export default function AddTask() {
                             styles.subtitle
                         ]}
                     >
-                        Attach a picture
+                        Attach picture
                     </Text>
 
                     <View style={styles.buttonContainer}>
