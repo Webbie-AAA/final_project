@@ -6,6 +6,7 @@ import OptionsMenu from '@/components/OptionsMenu';
 import EditNameModal from '../EditNameModal';
 import { useState } from 'react';
 
+
 type SubCategory = {
   subcategory_id: number;
   name: string;
@@ -84,7 +85,6 @@ export default function CategoryCard({
           <SubCategoryCard
             key={subcategory.subcategory_id}
             name={subcategory.name}
-            width={cardWidth}
             onPress={() => router.push({
               pathname: '/subcategory/[id]',
               params: {

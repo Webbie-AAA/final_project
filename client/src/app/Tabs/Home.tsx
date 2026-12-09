@@ -8,6 +8,7 @@ import { getCategories, updateCategory,deleteCategory } from '@/services/categor
 import { Alert } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import Header from '@/components/Header';
+import {useTheme} from "react-native-paper"
 
 type SubCategory = {
   subcategory_id: number;
@@ -24,6 +25,7 @@ type Category = {
 };
 
 export default function HomeScreen() {
+   const theme = useTheme().colors
   const { user } = useContext(UserContext);
 
   const [categories, setCategories] = useState<Category[]>([]);
@@ -93,27 +95,34 @@ export default function HomeScreen() {
         Alert.alert('Error', 'Failed to delete category');
       }
     }
+  
+    return (
+        <SafeAreaView
+            style={[
+                styles.container,
+                { backgroundColor: theme.background }
+            ]}
+        >
+            <Header />
 
+            <ScrollView
+                style={{ backgroundColor: theme.background }}
+                showsVerticalScrollIndicator={false}
+            >
+                {categories.map(category => (
+                    <CategoryCard
+                        key={category.category_id}
+                        categoryId={category.category_id}
+                        name={category.name}
+                        subcategories={category.subcategories}
+                        onUpdate={handleUpdateCategory}
+                        onDelete={handleDeleteCategory}
+                    />
+                ))}
+            </ScrollView>
+        </SafeAreaView>
+    );
 
-  return (
-    <SafeAreaView style={styles.container}>
-
-      <Header />
-      
-      <ScrollView>
-        {categories.map(category => (
-          <CategoryCard
-            key={category.category_id}
-            categoryId={category.category_id}
-            name={category.name}
-            subcategories={category.subcategories}
-            onUpdate={handleUpdateCategory}
-            onDelete={handleDeleteCategory}
-          />
-        ))}
-      </ScrollView>
-    </SafeAreaView>
-  );
 }
 
 const styles = StyleSheet.create({

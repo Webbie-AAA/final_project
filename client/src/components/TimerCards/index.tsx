@@ -1,11 +1,22 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
 
+import { StyleSheet, View } from 'react-native'
+import { useTheme } from 'react-native-paper'
+import { PropsWithChildren } from 'react'
 
-const TimerCard = () => {
+const TimerCard = ({ children }: PropsWithChildren) => {
+  const theme = useTheme()
+
   return (
-    <View style={styles.container}>
-      
+    <View
+      style={[
+        styles.container,
+        {
+          backgroundColor: theme.colors.elevation.level2,
+          borderColor: theme.colors.outlineVariant,
+        }
+      ]}
+    >
+      {children}
     </View>
   )
 }
@@ -13,16 +24,13 @@ const TimerCard = () => {
 export default TimerCard
 
 const styles = StyleSheet.create({
-    container: {
-    marginTop: 20,
-    marginBlock: 50,
-    backgroundColor: 'white',
-    borderRadius: 16,
+  container: {
+    width: '100%',
+    borderRadius: 28,
     borderWidth: 1,
-    borderColor: '#D0D0D0',
-    padding: 12,
-    marginBottom: 16,
+    paddingHorizontal: 20,
+    paddingVertical: 32,
     alignItems: 'center',
-    alignContent: 'center',
-  }
+    gap: 24,
+  },
 })

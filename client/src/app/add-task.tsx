@@ -1,10 +1,19 @@
+
 import { useState, useEffect } from "react"
 import { Picker } from "@react-native-picker/picker"
-import { Text, TextInput, Alert,KeyboardAvoidingView,ScrollView,Platform } from "react-native"
+import {
+    Text,
+    TextInput,
+    Alert,
+    KeyboardAvoidingView,
+    ScrollView,
+    Platform
+} from "react-native"
 import { router } from "expo-router"
+import { useTheme } from "react-native-paper"
 import { ThemedView } from "../components/themed-view"
 import CustomButton from "../components/CustomButton"
-import { globalStyles } from "../styles/globalStyles"
+import { useGlobalStyles } from "../styles/globalStyles"
 import { getCategories } from "../services/categoryService"
 import { getSubcategories } from "../services/subcategoryService"
 import { addTask } from "../services/taskService"
@@ -20,6 +29,10 @@ type Subcategory = {
 }
 
 export default function AddTask() {
+
+    const theme = useTheme().colors
+    const globalStyles = useGlobalStyles()
+
     const [taskName, setTaskName] = useState("")
     const [loading, setLoading] = useState(false)
     const [categories, setCategories] = useState<Category[]>([])
@@ -33,7 +46,10 @@ export default function AddTask() {
                 const data = await getCategories()
                 setCategories(data)
             } catch (error) {
-                Alert.alert("Error", "Failed to fetch categories. Please try again.")
+                Alert.alert(
+                    "Error",
+                    "Failed to fetch categories. Please try again."
+                )
             }
         }
 
@@ -52,7 +68,10 @@ export default function AddTask() {
                 }
             } catch (error) {
                 if (active) {
-                    Alert.alert("Error", "Failed to fetch subcategories. Please try again.")
+                    Alert.alert(
+                        "Error",
+                        "Failed to fetch subcategories. Please try again."
+                    )
                 }
             }
         }
@@ -87,85 +106,125 @@ export default function AddTask() {
         try {
             await addTask(taskName.trim(), subcategoryId)
 
-            Alert.alert("Success", `Task "${taskName}" added successfully!`)
+            Alert.alert(
+                "Success",
+                `Task "${taskName}" added successfully!`
+            )
+
             router.back()
+
         } catch (error) {
             console.error("Failed to add task:", error)
-            Alert.alert("Error", "Failed to add task. Please try again.")
+
+            Alert.alert(
+                "Error",
+                "Failed to add task. Please try again."
+            )
         } finally {
             setLoading(false)
         }
     }
 
     return (
-    <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
-        <ScrollView
-            contentContainerStyle={{ flexGrow: 1 }}
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="on-drag"
+        <KeyboardAvoidingView
+            style={{
+                flex: 1,
+                backgroundColor: theme.background
+            }}
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
-            <ThemedView style={globalStyles.container}>
-                <Text style={globalStyles.subtitle}>Select Category</Text>
+            <ScrollView
+                contentContainerStyle={{ flexGrow: 1 }}
+                keyboardShouldPersistTaps="handled"
+                keyboardDismissMode="on-drag"
+            >
+                <ThemedView style={globalStyles.container}>
 
-                <Picker
-                    selectedValue={categoryId}
-                    onValueChange={(itemValue) => {
-                        if (itemValue !== categoryId) {
-                            setCategoryId(itemValue)
-                            setSubcategoryId("")
-                            setSubcategories([])
+                    <Text style={globalStyles.subtitle}>
+                        Select Category
+                    </Text>
+
+                    <Picker
+                        selectedValue={categoryId}
+                        onValueChange={(itemValue) => {
+                            if (itemValue !== categoryId) {
+                                setCategoryId(itemValue)
+                                setSubcategoryId("")
+                                setSubcategories([])
+                            }
+                        }}
+                        style={globalStyles.picker}
+                        itemStyle={globalStyles.pickerItem}
+                    >
+                        <Picker.Item
+                            label="Select a category"
+                            value=""
+                            color={theme.onSurfaceVariant}
+                        />
+
+                        {categories.map((category) => (
+                            <Picker.Item
+                                key={category.category_id}
+                                label={category.name}
+                                value={String(category.category_id)}
+                                color={theme.onSurface}
+                            />
+                        ))}
+                    </Picker>
+
+                    <Text style={globalStyles.subtitle}>
+                        Select Subcategory
+                    </Text>
+
+                    <Picker
+                        selectedValue={subcategoryId}
+                        onValueChange={(itemValue) =>
+                            setSubcategoryId(itemValue)
                         }
-                    }}
-                    style={globalStyles.picker}
-                >
-                    <Picker.Item label="Select a category" value="" />
-                    {categories.map((category) => (
+                        style={globalStyles.picker}
+                        itemStyle={globalStyles.pickerItem}
+                    >
                         <Picker.Item
-                            key={category.category_id}
-                            label={category.name}
-                            value={String(category.category_id)}
+                            label="Select a subcategory"
+                            value=""
+                            color={theme.onSurfaceVariant}
                         />
-                    ))}
-                </Picker>
 
-                <Text style={globalStyles.subtitle}>Select Subcategory</Text>
+                        {subcategories.map((subcategory) => (
+                            <Picker.Item
+                                key={subcategory.subcategory_id}
+                                label={subcategory.name}
+                                value={String(subcategory.subcategory_id)}
+                                color={theme.onSurface}
+                            />
+                        ))}
+                    </Picker>
 
-                <Picker
-                    selectedValue={subcategoryId}
-                    onValueChange={(itemValue) => setSubcategoryId(itemValue)}
-                    style={globalStyles.picker}
-                >
-                    <Picker.Item label="Select a subcategory" value="" />
-                    {subcategories.map((subcategory) => (
-                        <Picker.Item
-                            key={subcategory.subcategory_id}
-                            label={subcategory.name}
-                            value={String(subcategory.subcategory_id)}
-                        />
-                    ))}
-                </Picker>
+                    <Text style={globalStyles.title}>
+                        Add Task
+                    </Text>
 
-                <Text style={globalStyles.title}>Add Task</Text>
+                    <TextInput
+                        style={globalStyles.input}
+                        placeholder="Enter task name"
+                        placeholderTextColor={theme.onSurfaceVariant}
+                        selectionColor={theme.primary}
+                        value={taskName}
+                        onChangeText={setTaskName}
+                    />
 
-                <TextInput
-                    style={globalStyles.input}
-                    placeholder="Enter task name"
-                    value={taskName}
-                    onChangeText={setTaskName}
-                />
+                    <Text style={globalStyles.subtitle}>
+                        add a picture
+                    </Text>
 
-                <Text style={globalStyles.subtitle}>add a picture</Text>
+                    <CustomButton
+                        title="Add Task"
+                        onPress={handleAddTask}
+                        loading={loading}
+                    />
 
-                <CustomButton
-                    title="Add Task"
-                    onPress={handleAddTask}
-                    loading={loading}
-                />
-            </ThemedView>
-        </ScrollView>
-    </KeyboardAvoidingView>
-)
+                </ThemedView>
+            </ScrollView>
+        </KeyboardAvoidingView>
+    )
 }

@@ -1,6 +1,7 @@
 import { Text, Pressable, StyleSheet } from "react-native"
 import { MaterialCommunityIcons } from "@expo/vector-icons"
 import { ComponentProps } from "react"
+import { useTheme } from "react-native-paper";
 
 type IconName = ComponentProps<typeof MaterialCommunityIcons>["name"]
 
@@ -57,35 +58,51 @@ const subcategoryIcons: Record<string, IconName> = {
     "gaming": "gamepad-variant-outline"
 }
 
+
 export default function SubCategoryCard({ name, onPress }: Props) {
+    const theme = useTheme().colors;
 
     const iconName =
-        subcategoryIcons[name.trim().toLowerCase()] || "shape-outline"
+        subcategoryIcons[name.trim().toLowerCase()] || "shape-outline";
 
     return (
-        <Pressable style={styles.card} onPress={onPress}>
-
+        <Pressable
+            style={[
+                styles.card,
+                {
+                    backgroundColor: theme.elevation.level2,
+                    borderColor: theme.outlineVariant,
+                }
+            ]}
+            onPress={onPress}
+        >
             <MaterialCommunityIcons
                 name={iconName}
                 size={90}
-                color="#4682B4"
+                color={theme.primary}
                 style={styles.backgroundIcon}
             />
 
-            <Text style={styles.name}>{name}</Text>
+            <Text style={[
+                styles.name,
+                { color: theme.onSurface }
+            ]}>
+                {name}
+            </Text>
 
         </Pressable>
-    )
+    );
 }
+
+
+
 
 const styles = StyleSheet.create({
     card: {
         width: 150,
         height: 120,
-        backgroundColor: "#EAF2F8",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#D0D0D0",
         padding: 12,
         position: "relative",
         overflow: "hidden",
@@ -102,7 +119,6 @@ const styles = StyleSheet.create({
     name: {
         fontSize: 16,
         fontWeight: "600",
-        color: "#263238",
         zIndex: 1
     }
 })

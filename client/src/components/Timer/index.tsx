@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native'
 import moment from 'moment'
+import { useTheme } from 'react-native-paper'
 import {
   useState,
   useRef,
@@ -14,6 +15,7 @@ export interface TimerRef {
 }
 
 const Timer = forwardRef<TimerRef>((props, ref) => {
+  const theme = useTheme()
   const [elapsed, setTimeElapsed] = useState(0)
   const startTime = useRef(0)
   const intervalRef = useRef<number | null>(null)
@@ -54,22 +56,52 @@ const Timer = forwardRef<TimerRef>((props, ref) => {
     }
   }, [])
 
-  return (
-    <View>
-      <Text style={styles.timer}>
-        {moment.utc(elapsed).format("HH:mm:ss")}
-      </Text>
-    </View>
-  )
+  
+return (
+  <View style={styles.container}>
+    <Text
+      style={[
+        styles.label,
+        { color: theme.colors.onSurfaceVariant }
+      ]}
+    >
+      Timer
+    </Text>
+
+    <Text
+      adjustsFontSizeToFit
+      numberOfLines={1}
+      style={[
+        styles.timer,
+        { color: theme.colors.onSurface }
+      ]}
+    >
+      {moment.utc(elapsed).format('HH:mm:ss')}
+    </Text>
+  </View>
+)
+
 })
 
 export default Timer
 
+
 const styles = StyleSheet.create({
+  container: {
+    width: '100%',
+    alignItems: 'center',
+    gap: 8,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '500',
+  },
   timer: {
-    color: 'white',
-    fontSize: 62,
-    fontWeight: 800,
-    textShadowColor: 'black',
-  }
+    width: '100%',
+    fontSize: 56,
+    fontWeight: '600',
+    fontVariant: ['tabular-nums'],
+    letterSpacing: -2,
+    textAlign: 'center',
+  },
 })

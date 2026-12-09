@@ -17,9 +17,6 @@ export default function AppTabs() {
   return (
     <>
       <NativeTabs
-        backgroundColor={colors.background}
-        indicatorColor={colors.backgroundElement}
-        labelStyle={{ selected: { color: colors.text } }}
       >
         <NativeTabs.Trigger
           name="Home"
@@ -41,7 +38,7 @@ export default function AppTabs() {
             disabled
             listeners={{
               tabPress: () => {
-                router.push('/Chatbot');
+                router.push('/chatbot');
               },
             }}
           >

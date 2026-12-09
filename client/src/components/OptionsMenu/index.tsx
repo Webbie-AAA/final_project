@@ -1,17 +1,29 @@
-import { View, Pressable, StyleSheet, Modal } from 'react-native';
-import { useState, useRef } from 'react';
-import { ThemedText } from '@/components/themed-text';
+
+import { View, Pressable, StyleSheet, Modal, Text } from "react-native";
+import { useState, useRef, useMemo } from "react";
+import { useTheme, MD3Theme } from "react-native-paper";
 
 type OptionsMenuProps = {
   onEdit: () => void;
   onDelete: () => void;
 };
 
-export default function OptionsMenu({onEdit,onDelete,}: OptionsMenuProps) {
+export default function OptionsMenu({
+  onEdit,
+  onDelete,
+}: OptionsMenuProps) {
+
+  const theme = useTheme<MD3Theme>().colors;
+
+  const styles = useMemo(
+    () => createStyles(theme),
+    [theme]
+  );
+
   const [menuVisible, setMenuVisible] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
-  const buttonRef = useRef<View>(null);
+  const buttonRef = useRef<React.ComponentRef<typeof Pressable>>(null);
 
   function openMenu() {
     buttonRef.current?.measureInWindow((x, y, width, height) => {
@@ -26,8 +38,13 @@ export default function OptionsMenu({onEdit,onDelete,}: OptionsMenuProps) {
 
   return (
     <View>
-      <Pressable ref={buttonRef} onPress={openMenu}>
-        <ThemedText style={styles.menuButton}>⋯</ThemedText>
+      <Pressable
+        ref={buttonRef}
+        onPress={openMenu}
+        accessibilityRole="button"
+        accessibilityLabel="Open options menu"
+      >
+        <Text style={styles.menuButton}>⋯</Text>
       </Pressable>
 
       <Modal
@@ -56,14 +73,16 @@ export default function OptionsMenu({onEdit,onDelete,}: OptionsMenuProps) {
               }, 300);
             }}
           >
-            <ThemedText style={styles.option}>Edit</ThemedText>
+            <Text style={styles.option}>Edit</Text>
           </Pressable>
 
-          <Pressable onPress={() => {
-            setMenuVisible(false);
-            onDelete();
-          }}>
-            <ThemedText style={styles.deleteOption}>Delete</ThemedText>
+          <Pressable
+            onPress={() => {
+              setMenuVisible(false);
+              onDelete();
+            }}
+          >
+            <Text style={styles.deleteOption}>Delete</Text>
           </Pressable>
         </View>
       </Modal>
@@ -71,37 +90,44 @@ export default function OptionsMenu({onEdit,onDelete,}: OptionsMenuProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  menuButton: {
-  fontSize: 28,
-  paddingHorizontal: 8,
-  color: '#374151',
-  },
-  overlay: {
-    flex: 1,
-  },
-  menu: {
-    position: 'absolute',
-    width: 120,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#D0D0D0',
-    padding: 8,
-    elevation: 5,
-    shadowColor: '#000000',
-    shadowOpacity: 0.15,
-    shadowRadius: 5,
-    shadowOffset: { width: 0, height: 2 },
-  },
-  option: {
-    color: 'black',
-    fontSize: 14,
-    padding: 10,
-  },
-  deleteOption: {
-    color: '#DC2626',
-    fontSize: 14,
-    padding: 10,
-  },
-});
+const createStyles = (theme: MD3Theme["colors"]) =>
+  StyleSheet.create({
+
+    menuButton: {
+      fontSize: 28,
+      paddingHorizontal: 8,
+      color: theme.onSurface,
+    },
+
+    overlay: {
+      flex: 1,
+    },
+
+    menu: {
+      position: "absolute",
+      width: 120,
+      backgroundColor: theme.elevation.level3,
+      borderRadius: 10,
+      borderWidth: 1,
+      borderColor: theme.outlineVariant,
+      padding: 8,
+      elevation: 5,
+      shadowColor: theme.shadow,
+      shadowOpacity: 0.15,
+      shadowRadius: 5,
+      shadowOffset: { width: 0, height: 2 },
+    },
+
+    option: {
+      color: theme.onSurface,
+      fontSize: 18,
+      padding: 10,
+    },
+
+    deleteOption: {
+      color: theme.error,
+      fontSize: 18,
+      padding: 10,
+    },
+
+  });

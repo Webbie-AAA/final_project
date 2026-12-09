@@ -3,6 +3,8 @@ import { View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Pla
 import Animated, { SlideInDown, Easing, FadeIn } from "react-native-reanimated"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { useHeaderHeight } from "@react-navigation/elements"
+import { useMemo } from "react";
+import { useTheme, MD3Theme } from "react-native-paper";
 
 const CHATBOT_API_URL = process.env.EXPO_PUBLIC_CHATBOT_API_URL;
 
@@ -12,6 +14,12 @@ export default function ChatBot() {
     const [loading, setLoading] = useState(false)
 
     const headerHeight = useHeaderHeight()
+    const theme = useTheme<MD3Theme>().colors;
+
+        const styles = useMemo(
+            () => createStyles(theme),
+            [theme]
+        );
 
     const sendMessage = async () => {
         const userQuestion = question
@@ -39,258 +47,287 @@ export default function ChatBot() {
     }
 
     return (
-        <SafeAreaView style={styles.safeArea} edges={["bottom"]}>
+        <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            style={styles.container}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
+        >
 
-            <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={styles.container}
-                keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
+            <ScrollView
+                style={styles.chatArea}
+                contentContainerStyle={styles.messagesContainer}
+                keyboardShouldPersistTaps="handled"
+                keyboardDismissMode="on-drag"
             >
 
-                <ScrollView
-                    style={styles.chatArea}
-                    contentContainerStyle={styles.messagesContainer}
-                    keyboardShouldPersistTaps="handled"
-                    keyboardDismissMode="on-drag"
-                >
+                {messages.length === 0 && (
+                    <View style={styles.welcome}>
+                        <Text style={styles.welcomeTitle}>
+                            Hello!
+                        </Text>
+                        <Text style={styles.welcomeText}>
+                            How can I help you today?
+                        </Text>
+                    </View>
+                )}
 
-                    {messages.length === 0 && (
-                        <View style={styles.welcome}>
-                            <Text style={styles.welcomeTitle}>
-                                Hello!
-                            </Text>
-
-                            <Text style={styles.welcomeText}>
-                                How can I help you today?
-                            </Text>
-                        </View>
-                    )}
-
-                    {messages.map((message, index) => (
-                        <Animated.View
-                            key={index}
-                            entering={SlideInDown.easing(Easing.out(Easing.exp)).duration(400)}
-                            style={[
-                                styles.messageBubble,
-                                message.sender === "user" ? styles.userBubble : styles.botBubble
-                            ]}
-                        >
-
-                            <Text style={styles.messageText}>
-                                {message.text}
-                            </Text>
-
-                            {message.tasks?.map((task, index) => (
-                                <TouchableOpacity
-                                    key={task.task_id ?? index}
-                                    style={styles.taskCard}
-                                    onPress={() => {
-                                        console.log("Selected task ID:", task.task_id);
-                                    }}
-                                >
-
-                                    <Text style={styles.taskTitle}>
-                                        {task.task_name}
-                                    </Text>
-
-                                    <Text>
-                                        Duration: {task.last_duration} minutes
-                                    </Text>
-
-                                    <Text>
-                                        Category: {task.category_name}
-                                    </Text>
-
-                                    <Text>
-                                        Subcategory: {task.subcategory_name}
-                                    </Text>
-
-                                </TouchableOpacity>
-                            ))}
-
-                        </Animated.View>
-                    ))}
-
-                    {loading && (
-                        <Animated.View entering={FadeIn.delay(450).duration(200)}>
-                            <Text style={styles.loadingText}>
-                                Thinking...
-                            </Text>
-                        </Animated.View>
-                    )}
-
-                </ScrollView>
-
-                <View style={styles.inputContainer}>
-
-                    <TextInput
-                        style={styles.input}
-                        placeholder="Ask a question..."
-                        placeholderTextColor="#888"
-                        value={question}
-                        onChangeText={setQuestion}
-                        multiline
-                    />
-
-                    <Pressable
-                        style={styles.sendButton}
-                        onPress={sendMessage}
-                        disabled={loading || !question.trim()}
+                {messages.map((message, index) => (
+                    <Animated.View
+                        key={index}
+                        entering={SlideInDown.easing(Easing.out(Easing.exp)).duration(400)}
+                        style={[
+                            styles.messageBubble,
+                            message.sender === "user" ? styles.userBubble : styles.botBubble
+                        ]}
                     >
-                        <Text style={styles.sendIcon}>➤</Text>
-                    </Pressable>
+                        <Text style={[
+                        styles.messageText,
+                        message.sender === "user" && styles.userMessageText
+                    ]}>
+                        {message.text}
+                    </Text>
 
-                </View>
+                        {message.tasks?.map((task, index) => (
+                            <TouchableOpacity
+                                key={task.task_id ?? index}
+                                style={styles.taskCard}
+                                onPress={() => {
+                                    console.log("Selected task ID:", task.task_id);
+                                }}
+                            >
+                                <Text style={styles.taskTitle}>
+                                    {task.task_name}
+                                </Text>
+                                <Text style={styles.taskText}>
+                                    Duration: {task.last_duration} minutes
+                                </Text>
 
-            </KeyboardAvoidingView>
+                                <Text style={styles.taskText}>
+                                    Category: {task.category_name}
+                                </Text>
 
-        </SafeAreaView>
+                                <Text style={styles.taskText}>
+                                    Subcategory: {task.subcategory_name}
+                                </Text>
+                            </TouchableOpacity>
+                        ))}
+
+                    </Animated.View>
+                ))}
+
+                {loading && (
+                    <Animated.View entering={FadeIn.delay(450).duration(200)}>
+                        <Text style={styles.loadingText}>
+                            Thinking...
+                        </Text>
+                    </Animated.View>
+                )}
+
+            </ScrollView>
+
+            
+            <View style={styles.inputContainer}>
+                <TextInput
+                    style={styles.input}
+                    placeholder="Ask a question..."
+                    placeholderTextColor={theme.onSurfaceVariant}
+                    selectionColor={theme.primary}
+                    value={question}
+                    onChangeText={setQuestion}
+                    multiline
+                />
+
+                <Pressable
+                    style={[
+                        styles.sendButton,
+                        (loading || !question.trim()) &&
+                            styles.sendButtonDisabled
+                    ]}
+                    onPress={sendMessage}
+                    disabled={loading || !question.trim()}
+                    accessibilityRole="button"
+                    accessibilityLabel="Send message"
+                >
+                    <Text style={[
+                        styles.sendIcon,
+                        (loading || !question.trim()) &&
+                            styles.sendIconDisabled
+                    ]}>
+                        ➤
+                    </Text>
+                </Pressable>
+            </View>
+
+
+        </KeyboardAvoidingView>
     );
 }
 
-const styles = StyleSheet.create({
 
-    safeArea: {
-        flex: 1,
-        backgroundColor: "#FFFFFF"
-    },
+const createStyles = (theme: MD3Theme["colors"]) =>
+    StyleSheet.create({
 
-    container: {
-        flex: 1,
-        backgroundColor: "#F5F6FA"
-    },
+        container: {
+            flex: 1,
+            backgroundColor: theme.background
+        },
 
-    header: {
-        paddingTop: 20,
-        paddingBottom: 20,
-        paddingHorizontal: 20,
-        backgroundColor: "#6ac2f1",
-        borderBottomWidth: 1,
-        borderBottomColor: "#F5F6FA"
-    },
+        header: {
+            paddingTop: 20,
+            paddingBottom: 20,
+            paddingHorizontal: 20,
+            backgroundColor: theme.surface,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.outlineVariant
+        },
 
-    title: {
-        fontSize: 24,
-        fontWeight: "bold",
-        color: "#222"
-    },
+        title: {
+            fontSize: 28,
+            fontWeight: "bold",
+            color: theme.onSurface
+        },
 
-    subtitle: {
-        fontSize: 14,
-        color: "#777",
-        marginTop: 5
-    },
+        subtitle: {
+            fontSize: 16,
+            color: theme.onSurfaceVariant,
+            marginTop: 5
+        },
 
-    chatArea: {
-        flex: 1
-    },
+        chatArea: {
+            flex: 1,
+            backgroundColor: theme.background
+        },
 
-    messagesContainer: {
-        padding: 20,
-        flexGrow: 1,
-        justifyContent: "flex-start"
-    },
+        messagesContainer: {
+            padding: 16,
+            flexGrow: 1,
+            justifyContent: "flex-start"
+        },
 
-    welcome: {
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center"
-    },
+        welcome: {
+            alignItems: "center",
+            marginTop: 80
+        },
 
-    welcomeTitle: {
-        fontSize: 26,
-        fontWeight: "bold",
-        marginBottom: 10
-    },
+        welcomeTitle: {
+            fontSize: 32,
+            fontWeight: "bold",
+            color: theme.primary,
+            marginBottom: 10
+        },
 
-    welcomeText: {
-        fontSize: 16,
-        color: "#777",
-        textAlign: "center"
-    },
+        welcomeText: {
+            fontSize: 18,
+            color: theme.onSurfaceVariant,
+            textAlign: "center"
+        },
 
-    messageBubble: {
-        padding: 14,
-        borderRadius: 18,
-        marginBottom: 12,
-        maxWidth: "85%"
-    },
+        messageBubble: {
+            padding: 16,
+            borderRadius: 18,
+            marginBottom: 12,
+            maxWidth: "85%"
+        },
 
-    userBubble: {
-        backgroundColor: "#356AE6",
-        alignSelf: "flex-end",
-        borderBottomRightRadius: 4
-    },
+        userBubble: {
+            backgroundColor: theme.primaryContainer,
+            alignSelf: "flex-end",
+            borderBottomRightRadius: 4
+        },
 
-    botBubble: {
-        backgroundColor: "#FFFFFF",
-        alignSelf: "flex-start",
-        borderBottomLeftRadius: 4
-    },
+        botBubble: {
+            backgroundColor: theme.elevation.level2,
+            alignSelf: "flex-start",
+            borderBottomLeftRadius: 4,
+            borderWidth: 1,
+            borderColor: theme.outlineVariant
+        },
 
-    messageText: {
-        fontSize: 15,
-        color: "#000000",
-        lineHeight: 22
-    },
+        messageText: {
+            fontSize: 18,
+            lineHeight: 26,
+            color: theme.onSurface
+        },
 
-    loadingText: {
-        color: "#888",
-        marginBottom: 12,
-        fontStyle: "italic"
-    },
+        userMessageText: {
+            color: theme.onPrimaryContainer
+        },
 
-    inputContainer: {
-        flexDirection: "row",
-        alignItems: "flex-end",
-        backgroundColor: "#FFFFFF",
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        borderTopWidth: 1,
-        borderTopColor: "#E5E5E5"
-    },
+        loadingText: {
+            color: theme.onSurfaceVariant,
+            marginBottom: 12,
+            fontSize: 16,
+            fontStyle: "italic"
+        },
 
-    input: {
-        flex: 1,
-        backgroundColor: "#F1F2F6",
-        borderRadius: 25,
-        paddingHorizontal: 18,
-        paddingVertical: 12,
-        fontSize: 16,
-        minHeight: 45,
-        maxHeight: 120,
-        color: "#222"
-    },
+        inputContainer: {
+            flexDirection: "row",
+            alignItems: "flex-end",
+            backgroundColor: theme.surface,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            borderTopWidth: 1,
+            borderTopColor: theme.outlineVariant
+        },
 
-    sendButton: {
-        backgroundColor: "#356AE6",
-        width: 45,
-        height: 45,
-        borderRadius: 25,
-        justifyContent: "center",
-        alignItems: "center",
-        marginLeft: 10
-    },
+        input: {
+            flex: 1,
+            backgroundColor: theme.elevation.level1,
+            borderRadius: 20,
+            borderWidth: 1,
+            borderColor: theme.outlineVariant,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            fontSize: 18,
+            minHeight: 48,
+            maxHeight: 120,
+            color: theme.onSurface
+        },
 
-    sendIcon: {
-        color: "#FFFFFF",
-        fontSize: 22,
-        fontWeight: "bold",
-    },
+        sendButton: {
+            backgroundColor: theme.primary,
+            width: 48,
+            height: 48,
+            borderRadius: 24,
+            justifyContent: "center",
+            alignItems: "center",
+            marginLeft: 10
+        },
 
-    taskCard: {
-        backgroundColor: "#FFFFFF",
-        padding: 15,
-        marginVertical: 8,
-        borderRadius: 12,
-        borderWidth: 1,
-        borderColor: "#DDDDDD"
-    },
+        sendButtonDisabled: {
+            backgroundColor: theme.surfaceDisabled
+        },
 
-    taskTitle: {
-        fontSize: 16,
-        fontWeight: "bold",
-        marginBottom: 5
-    }
+        sendIcon: {
+            color: theme.onPrimary,
+            fontSize: 24,
+            fontWeight: "bold"
+        },
 
-});
+        sendIconDisabled: {
+            color: theme.onSurfaceDisabled
+        },
+
+        taskCard: {
+            backgroundColor: theme.elevation.level3,
+            padding: 15,
+            marginVertical: 8,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: theme.outlineVariant
+        },
+
+        taskTitle: {
+            fontSize: 18,
+            fontWeight: "bold",
+            color: theme.onSurface,
+            marginBottom: 5
+        },
+
+        taskText: {
+            fontSize: 16,
+            lineHeight: 24,
+            color: theme.onSurfaceVariant
+        }
+
+    });
