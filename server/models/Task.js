@@ -46,6 +46,19 @@ class Task {
 
         return result.rows
     }
+
+    static async create(userId, subcategoryId, title) {
+    const response = await db.query(
+        `INSERT INTO tasks (user_id, subcategory_id, title)
+        SELECT user_id, subcategory_id, $3
+        FROM subcategories
+        WHERE user_id = $1 AND subcategory_id = $2
+        RETURNING *`,
+        [userId, subcategoryId, title]
+    )
+
+    return response.rows[0]
+}
 }
 
 module.exports = Task

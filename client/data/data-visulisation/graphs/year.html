@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../index.js" defer></script>
+    <title>Document</title>
+</head>
+<body>
+
+<h3 class="chart-title">Total tasks: Year</h3>
+<div class="chart-container">
+    <div id="total-time-menu">
+        
+        <div class="dropdown">
+            <button class="time-filter" type="button" onclick="document.getElementById('myDropdown').style.display = document.getElementById('myDropdown').style.display === 'block' ? 'none' : 'block'; this.classList.toggle('open');">
+                Filter by Time ⏷
+            </button>
+            <div id="myDropdown" class="dropdown-content">
+                <a href="index.html">Week</a>
+                <a href="month.html">Month</a>
+                <a href="year.html">Year</a>
+            </div>
+        </div>
+    </div>
+    <div class="chart-canvas">
+        <canvas id="tasksPerYearChart"></canvas>
+    </div>
+</div>
+
+<h3 class="chart-title">Most completed tasks: Overall</h3>
+<div class="chart-container">
+    <div class="tasks-container">
+        <ol id="top-tasks"></ol>
+    </div>
+</div>
+
+<h3 class="chart-title">Efficiency:</h3>
+<div class="chart-container">
+    <div id="tasks-filter">
+        
+        <h4 id="task-subtitle">Category: Cleaning</h4>
+        <h4 id="task-subsubtitle">Task: Washing the surface</h4>
+
+        <div class="dropdown">
+            <button id="task-filter" type="button" onclick="document.getElementById('taskDropdown').style.display = document.getElementById('taskDropdown').style.display === 'block' ? 'none' : 'block'; this.classList.toggle('open')">
+                    Filter by Task ⏷
+            </button>
+            <div id="taskDropdown" class="dropdown-content">
+                    <a href="mopfloor.html">Mop the floor</a>
+                    <a>Taking out the bins</a>
+                    <a href="index.html">Washing the surfaces</a>
+            </div>
+        </div>
+    </div>
+    <div class="chart-canvas">
+        <canvas id="taskChart"></canvas>
+    </div>
+</div>
+
+<script src="../chart.js"></script>
+</body>
+</html>

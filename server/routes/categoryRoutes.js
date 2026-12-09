@@ -7,6 +7,7 @@ const categoryController = require('../controllers/categoryController')
 router.use(authenticator)
 
 router.get('/', categoryController.getCategories)
+router.post('/', categoryController.addCategory)
 
 router.patch('/:id', categoryController.updateCategory);
 

@@ -1,5 +1,6 @@
-import { Pressable, View, StyleSheet } from 'react-native';
+import { Pressable, View, StyleSheet, Image } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
+import {router} from 'expo-router';
 
 type Duration = {
   hours?: number;
@@ -41,7 +42,7 @@ export default function TaskCard({
   onPress,
 }: TaskCardProps) {
   return (
-    <Pressable style={styles.container} onPress={onPress}>
+    <Pressable style={styles.container} onPress={(onPress)}>
       <View style={styles.content}>
         <ThemedText style={styles.title}>
           {title}

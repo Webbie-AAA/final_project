@@ -1,15 +1,14 @@
-const PORT = 3005
+function durationInMinutes(duration) {
+    if (!duration) return 0
+    return (duration.days || 0) * 1440 + (duration.hours || 0) * 60 + (duration.minutes || 0) + (duration.seconds || 0) / 60
+}
 
-async function getTaskData(user_id, task_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/${user_id}/${task_id}`)
-    const data = await response.json()
-    console.log(data);
-    
-    const dates = data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}));
-    const duration = data.map(e => e.duration.minutes)
+function getTaskData(data, canvasId = "taskChart") {
+    const dates = data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}));
+    const duration = data.map(e => durationInMinutes(e.duration))
     const task_completion = data.map(e => e.task_completion)
 
-    const ctx = document.getElementById('taskChart');
+    const ctx = document.getElementById(canvasId);
 
     new Chart(ctx, {
         type: 'line',
@@ -29,26 +28,28 @@ async function getTaskData(user_id, task_id) {
             }]
         },
         options: {
-            resposive: true,
+            responsive: true,
+            maintainAspectRatio: false,
             scales: {
                 y: {
                     type: 'linear',
                     position: 'left',
                     beginAtZero: true,
-                    title: {
-                        display: true,
-                        text: 'Duration (minutes)'
-                    }
+                    min: 0
+                    // title: {
+                    //     display: true,
+                    //     text: 'Duration (minutes)'
+                    // }
                 },
                 y1: {
                     type: 'linear',
                     position: 'right',
                     min: 0,
-                    max: 115,
-                    title: {
-                        display: true,
-                        text: 'Task Completion (%)'
-                    }, 
+                    max: 110,
+                    // title: {
+                    //     display: true,
+                    //     text: 'Task Completion (%)'
+                    // }, 
                     grid: {
                         drawOnChartArea: false
                     }
@@ -58,25 +59,26 @@ async function getTaskData(user_id, task_id) {
     })
 }
 
-getTaskData(2, 7);
+function getTaskDataMopFloor(data) {
+    getTaskData(data, "taskChartMopFloor")
+}
 
+function getMonthlyTaskData(data) {
 
-async function getMonthlyTaskData(user_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/${user_id}`)
-    const data = await response.json()
-
-    const monthlyTasks = {}
-
-    data.forEach(e => { const month = new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'long'}) 
-        if (monthlyTasks[month]){
-            monthlyTasks[month]++;
-        } else {
-            monthlyTasks[month] = 1;
-        }
+    const months = [...new Set(data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'})))]
+    const categories = [...new Set(data.map(e => e.category_name))]
+    const categoriesTask = {}
+    months.forEach(month => { categoriesTask[month] = {}
+        categories.forEach(category => {categoriesTask[month][category] = 0})})
+    data.forEach(e => { const month = new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'}) 
+        const category = e.category_name
+        categoriesTask[month][category] ++
     });
 
-    const months = Object.keys(monthlyTasks);
-    const taskCounts = Object.values(monthlyTasks);
+    const datasets = categories.map(category => ({
+        label: category,
+        data: months.map(month => categoriesTask[month][category])}));
+
 
     const ctx = document.getElementById('taskPerMonthChart');
 
@@ -84,75 +86,20 @@ async function getMonthlyTaskData(user_id) {
         type: 'bar',
         data: {
             labels: months,
-            datasets: [{
-                label: 'Total Tasks per Month',
-                data: taskCounts
-            }]
-        }
-    })
-}
-
-getMonthlyTaskData(2)
-
-
-async function tasksPerCategoryOverall(user_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
-    const data = await response.json()
-
-    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-    const categories = [...new Set(data.map(e => e.category_name))]
-    const categoriesTask = {}
-    days.forEach(day => { categoriesTask[day] = {}
-        categories.forEach(category => {categoriesTask[day][category] = 0})
-    })
-
-    data.forEach(e => {
-        const date = new Date(e.logged_at)
-        const dayIndex = (date.getDay() + 6) % 7
-        const day = days[dayIndex]
-        const category = e.category_name
-        categoriesTask[day][category] ++
-    })
-
-    const datasets = categories.map(category => ({
-        label: category,
-        data: days.map(day => categoriesTask[day][category])}));
-
-
-    const ctx = document.getElementById('taskPerCatagoryPerChartOverall')
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: days, 
             datasets: datasets
         },
         options: {
-        responsive: true,
-        scales: {
-            x: {
-                stacked: false
-            },
-            y: {
-                stacked: false,
-                beginAtZero: true,
-                ticks: {
-                    stepSize: 1
-                },
-                title: {
-                    display: true,
-                    text: 'Number of Tasks'
-                }
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {stacked: true},
+                y: {stacked: true}
             }
         }
-    }
     })
 }
-tasksPerCategoryOverall(2)
 
-async function tasksPerCategory(user_id) {
-    const response = await fetch(`http://localhost:${PORT}/task-log/categories/${user_id}`)
-    const data = await response.json()
-
+function tasksPerCategory(data) {
     const today = new Date()
     const weekStart = new Date(today)
     weekStart.setDate(today.getDate() - ((today.getDay() + 6)%7))
@@ -193,6 +140,7 @@ async function tasksPerCategory(user_id) {
         },
         options: {
         responsive: true,
+        maintainAspectRatio: false,
         scales: {
             x: {
                 stacked: false
@@ -206,12 +154,71 @@ async function tasksPerCategory(user_id) {
                 title: {
                     display: true,
                     text: 'Number of Tasks'
-                },
-                max: 3
+                }
             }
         }
     }
     })
 }
 
-tasksPerCategory(2)
+
+function getYearlyTaskData(data) {
+    const years = [...new Set(data.map(e => new Date(e.logged_at).getFullYear().toString()))].sort();
+    const categories = [...new Set(data.map(e => e.category_name))]
+    const categoriesTask = {}
+    years.forEach(years => { categoriesTask[years] = {}
+        categories.forEach(category => {categoriesTask[years][category] = 0})})
+    data.forEach(e => { const year = new Date(e.logged_at).toLocaleDateString('en-GB', {year: 'numeric'}) 
+        const category = e.category_name
+        if(categoriesTask[year]) {categoriesTask[year][category] ++}
+    });
+
+    const datasets = categories.map(category => ({
+        label: category,
+        data: years.map(year => categoriesTask[year][category])}));
+
+
+    const ctx = document.getElementById('tasksPerYearChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: years,
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {stacked: true},
+                y: {stacked: true}
+            }
+        }
+    })
+}
+
+function report(message) {
+    window.ReactNativeWebView?.postMessage(String(message))
+}
+
+function renderChart(id, data, render) {
+    const canvas = document.getElementById(id)
+
+    if (!canvas) return
+
+    try {
+        Chart.getChart(canvas)?.destroy()
+        render(data)
+    } catch (error) {
+        report(`${id}: ${error.message}`)
+    }
+}
+
+window.startCharts = function (data) {
+    displayTopTasks(data.categoryLogs)
+    renderChart("taskChart", data.history, getTaskData)
+    renderChart("taskChartMopFloor", data.mopFloorLogs, getTaskDataMopFloor)
+    renderChart("tasksPerWeek", data.categoryLogs, tasksPerCategory)
+    renderChart("taskPerMonthChart", data.categoryLogs, getMonthlyTaskData)
+    renderChart("tasksPerYearChart", data.categoryLogs, getYearlyTaskData)
+}

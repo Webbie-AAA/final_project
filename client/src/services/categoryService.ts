@@ -54,4 +54,25 @@ export async function deleteCategory(categoryId: number) {
     }
 
     return await response.json()
+} 
+
+export async function addCategory(categoryName: string) {
+    const token = await SecureStore.getItemAsync('token')
+
+    const response = await fetch(`${API_URL}/categories`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ name: categoryName }),
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+        throw new Error(data.message || data.error || 'Failed to add category')
+    }
+
+    return data
 }
