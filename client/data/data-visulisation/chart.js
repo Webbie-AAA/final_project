@@ -43,7 +43,8 @@ function getTaskData(data, canvasId = "taskChart") {
                     type: 'linear',
                     position: 'left',
                     beginAtZero: true,
-                    min: 0
+                    min: 0,
+                    grid: {display: false}
                     // title: {
                     //     display: true,
                     //     text: 'Duration (minutes)'
@@ -58,9 +59,7 @@ function getTaskData(data, canvasId = "taskChart") {
                     //     display: true,
                     //     text: 'Task Completion (%)'
                     // }, 
-                    grid: {
-                        drawOnChartArea: false
-                    }
+                    grid: {display: false}
                 }
             }
         }
