@@ -1,3 +1,11 @@
+const originalBrightPalette = [
+        'rgb(54, 162, 235)',  // Blue
+        'rgb(255, 99, 132)',  // Pink/Red
+        'rgb(255, 159, 64)',  // Orange
+        'rgb(255, 205, 86)',  // Yellow
+        'rgb(75, 192, 192)',  // Teal
+    ];
+
 function durationInMinutes(duration) {
     if (!duration) return 0
     return (duration.days || 0) * 1440 + (duration.hours || 0) * 60 + (duration.minutes || 0) + (duration.seconds || 0) / 60
@@ -77,7 +85,9 @@ function getMonthlyTaskData(data) {
 
     const datasets = categories.map(category => ({
         label: category,
-        data: months.map(month => categoriesTask[month][category])}));
+        data: months.map(month => categoriesTask[month][category]),
+        backgroundColor: originalBrightPalette[index % originalBrightPalette.length],
+        borderRadius: 6}));
 
 
     const ctx = document.getElementById('taskPerMonthChart');
@@ -92,8 +102,8 @@ function getMonthlyTaskData(data) {
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-                x: {stacked: true},
-                y: {stacked: true}
+                x: {stacked: true, grid: {display: false}},
+                y: {stacked: true, grid: {display: false}}
             },
           plugins: {
             legend: {
@@ -150,7 +160,9 @@ function tasksPerCategory(data) {
 
     const datasets = categories.map(category => ({
         label: category,
-        data: days.map(day => categoriesTask[day][category])}));
+        data: days.map(day => categoriesTask[day][category]), 
+        backgroundColor: originalBrightPalette[index % originalBrightPalette.length],
+        borderRadius: 6}));
 
 
     const ctx = document.getElementById('tasksPerWeek')
@@ -165,11 +177,13 @@ function tasksPerCategory(data) {
         maintainAspectRatio: false,
         scales: {
             x: {
-                stacked: false
+                stacked: false,
+                grid: {display: false}
             },
             y: {
                 stacked: false,
                 beginAtZero: true,
+                grid: {display: false},
                 ticks: {
                     stepSize: 1
                 },
@@ -219,7 +233,9 @@ function getYearlyTaskData(data) {
 
     const datasets = categories.map(category => ({
         label: category,
-        data: years.map(year => categoriesTask[year][category])}));
+        data: years.map(year => categoriesTask[year][category]), 
+        backgroundColor: originalBrightPalette[index % originalBrightPalette.length],
+        borderRadius: 6}));
 
 
     const ctx = document.getElementById('tasksPerYearChart');
@@ -234,8 +250,8 @@ function getYearlyTaskData(data) {
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-                x: {stacked: true},
-                y: {stacked: true}
+                x: {stacked: true, grid: {display: false}},
+                y: {stacked: true, grid: {display: false}}
             },
           plugins: {
             legend: {
