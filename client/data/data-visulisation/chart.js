@@ -39,6 +39,7 @@ function getTaskData(data, canvasId = "taskChart") {
             responsive: true,
             maintainAspectRatio: false,
             scales: {
+                x: {grid: {display: false}},
                 y: {
                     type: 'linear',
                     position: 'left',
