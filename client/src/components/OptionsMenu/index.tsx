@@ -23,7 +23,7 @@ export default function OptionsMenu({
   const [menuVisible, setMenuVisible] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
-  const buttonRef = useRef<View>(null);
+  const buttonRef = useRef<React.ComponentRef<typeof Pressable>>(null);
 
   function openMenu() {
     buttonRef.current?.measureInWindow((x, y, width, height) => {
