@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react"
 import { Picker } from "@react-native-picker/picker"
 import {
@@ -7,7 +6,9 @@ import {
     Alert,
     KeyboardAvoidingView,
     ScrollView,
-    Platform
+    Platform,
+    StyleSheet,
+    View
 } from "react-native"
 import { router } from "expo-router"
 import { useTheme } from "react-native-paper"
@@ -17,6 +18,7 @@ import { useGlobalStyles } from "../styles/globalStyles"
 import { getCategories } from "../services/categoryService"
 import { getSubcategories } from "../services/subcategoryService"
 import { addTask } from "../services/taskService"
+import { useHeaderHeight } from "@react-navigation/elements"
 
 type Category = {
     category_id: number
@@ -32,6 +34,7 @@ export default function AddTask() {
 
     const theme = useTheme().colors
     const globalStyles = useGlobalStyles()
+    const headerHeight = useHeaderHeight()
 
     const [taskName, setTaskName] = useState("")
     const [loading, setLoading] = useState(false)
@@ -132,17 +135,21 @@ export default function AddTask() {
                 backgroundColor: theme.background
             }}
             behavior={Platform.OS === "ios" ? "padding" : "height"}
+            keyboardVerticalOffset={Platform.OS === "ios" ? headerHeight : 0}
         >
             <ScrollView
-                contentContainerStyle={{ flexGrow: 1 }}
+                style={{ flex: 1 }}
+                contentContainerStyle={styles.scrollContent}
                 keyboardShouldPersistTaps="handled"
                 keyboardDismissMode="on-drag"
+                showsVerticalScrollIndicator={false}
             >
-                <ThemedView style={globalStyles.container}>
-
-                    <Text style={globalStyles.subtitle}>
-                        Select Category
-                    </Text>
+                <ThemedView
+                    style={[
+                        styles.container,
+                        { backgroundColor: theme.background }
+                    ]}
+                >
 
                     <Picker
                         selectedValue={categoryId}
@@ -153,8 +160,14 @@ export default function AddTask() {
                                 setSubcategories([])
                             }
                         }}
-                        style={globalStyles.picker}
-                        itemStyle={globalStyles.pickerItem}
+                        style={[
+                            globalStyles.picker,
+                            styles.picker
+                        ]}
+                        itemStyle={[
+                            globalStyles.pickerItem,
+                            styles.pickerItem
+                        ]}
                     >
                         <Picker.Item
                             label="Select a category"
@@ -172,17 +185,19 @@ export default function AddTask() {
                         ))}
                     </Picker>
 
-                    <Text style={globalStyles.subtitle}>
-                        Select Subcategory
-                    </Text>
-
                     <Picker
                         selectedValue={subcategoryId}
                         onValueChange={(itemValue) =>
                             setSubcategoryId(itemValue)
                         }
-                        style={globalStyles.picker}
-                        itemStyle={globalStyles.pickerItem}
+                        style={[
+                            globalStyles.picker,
+                            styles.picker
+                        ]}
+                        itemStyle={[
+                            globalStyles.pickerItem,
+                            styles.pickerItem
+                        ]}
                     >
                         <Picker.Item
                             label="Select a subcategory"
@@ -200,31 +215,85 @@ export default function AddTask() {
                         ))}
                     </Picker>
 
-                    <Text style={globalStyles.title}>
-                        Add Task
-                    </Text>
+                    
 
                     <TextInput
-                        style={globalStyles.input}
-                        placeholder="Enter task name"
+                        style={[
+                            globalStyles.input,
+                            styles.input
+                        ]}
+                        placeholder="Enter Task name"
                         placeholderTextColor={theme.onSurfaceVariant}
                         selectionColor={theme.primary}
                         value={taskName}
                         onChangeText={setTaskName}
                     />
 
-                    <Text style={globalStyles.subtitle}>
-                        add a picture
+                    <Text
+                        style={[
+                            globalStyles.subtitle,
+                            styles.subtitle
+                        ]}
+                    >
+                        Attach picture
                     </Text>
 
-                    <CustomButton
-                        title="Add Task"
-                        onPress={handleAddTask}
-                        loading={loading}
-                    />
+                    <View style={styles.buttonContainer}>
+                        <CustomButton
+                            title="Add"
+                            onPress={handleAddTask}
+                            loading={loading}
+                        />
+                    </View>
 
                 </ThemedView>
             </ScrollView>
         </KeyboardAvoidingView>
     )
 }
+
+const styles = StyleSheet.create({
+    scrollContent: {
+        paddingHorizontal: 20,
+        paddingTop: 16,
+        paddingBottom: 24,
+    },
+
+    container: {
+        width: "100%",
+        justifyContent: "flex-start",
+        gap: 12,
+    },
+
+    picker: {
+        width: "100%",
+        height: Platform.OS === "ios" ? 120 : 50,
+        marginVertical: 0,
+    },
+
+    pickerItem: {
+        height: 120,
+        fontSize: 16,
+    },
+
+    title: {
+        marginTop: 8,
+        marginBottom: 0,
+    },
+
+    input: {
+        width: "100%",
+        height: 50,
+        marginVertical: 0,
+    },
+
+    subtitle: {
+        marginVertical: 0,
+    },
+
+    buttonContainer: {
+        width: "100%",
+        alignItems: "center",
+        marginTop: 16,
+    },
+})

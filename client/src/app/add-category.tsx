@@ -44,9 +44,9 @@ export default function AddCategory() {
                 value={categoryName}
                 onChangeText={setCategoryName}
             />
-            <Text style={globalStyles.subtitle}>add a picture</Text>
+            <Text style={globalStyles.subtitle}>Attach picture</Text>
             <CustomButton
-                title="Add Category"
+                title="Add"
                 onPress={handleAddCategory}
                 loading={loading}
             />

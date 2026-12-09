@@ -95,7 +95,7 @@ export default function RootLayout() {
                 headerTransparent: false,
               }}
             />
-
+            
             <Stack.Screen
               name="chatbot/index"
               options={{
