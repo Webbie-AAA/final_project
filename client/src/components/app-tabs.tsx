@@ -67,7 +67,7 @@ export default function AppTabs() {
             },
           }}
         >
-          <NativeTabs.Trigger.Label>Add Tasks</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Label>Add</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon
             src={require("@/assets/images/tabIcons/addtask.png")}
             renderingMode="template"

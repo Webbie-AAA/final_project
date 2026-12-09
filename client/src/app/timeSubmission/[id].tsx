@@ -1,9 +1,10 @@
 import { View, Text, StyleSheet, Pressable, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter,Stack } from 'expo-router';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { createTaskLog } from '@/services/taskLogService';
+import { Image } from "react-native";
 
 export default function TimeSubmissionScreen() {
   const router = useRouter();
@@ -85,9 +86,19 @@ export default function TimeSubmissionScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    
+    
 
-      <Text style={styles.heading}>Session summary</Text>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
+      <Stack.Screen
+        options={{
+          title: "Session Summary",
+          headerShown: true,
+          headerTransparent: false,
+          headerBackVisible: false,
+          gestureEnabled: false
+        }}
+      />
 
       <Text style={styles.label}>Recent log</Text>
 
@@ -108,6 +119,16 @@ export default function TimeSubmissionScreen() {
           {formatDuration(Number(actualDuration))}
         </Text>
       </View>
+
+      <View style={styles.hintCard}>
+        <View style={styles.cardHeader}>
+          <Image source = {require("@/assets/images/tabIcons/bot.png")} style={styles.icon}/>
+          <Text style={styles.label}>Chatbot hints and tips:</Text>
+        </View>
+            <Text>Smashed it on that task. Have you tried tackling the smaller messes first</Text>
+      </View>
+
+  
 
       <View style={styles.completionSection}>
 
@@ -174,8 +195,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F5F5F5',
-    padding: 24,
-    paddingTop: 40,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 16,
   },
 
   heading: {
@@ -201,7 +223,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
     gap: 12,
-    marginBottom: 24,
+    marginBottom: 20,
   },
 
   taskName: {
@@ -306,5 +328,24 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     color: '#FFFFFF',
+  },
+  hintCard: {
+  backgroundColor: '#FFFFFF',
+  borderWidth: 1,
+  borderColor: '#D0D0D0',
+  borderRadius: 12,
+  padding: 16,
+  gap: 12,
+  marginBottom: 24,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  icon: {
+    width: 24,
+    height: 24,
+    resizeMode: 'contain',
   },
 });
