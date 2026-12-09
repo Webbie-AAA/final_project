@@ -94,7 +94,29 @@ function getMonthlyTaskData(data) {
             scales: {
                 x: {stacked: true},
                 y: {stacked: true}
+            },
+          plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    boxWidth: 0,
+                    font: {
+                        weight: 'bold'
+                    },
+                    generateLabels(chart) {
+                        const defaultLabels = Chart.defaults.plugins.legend.labels.generateLabels(chart)
+                        return defaultLabels.map((label) => {
+                            const dataset = chart.data.datasets[label.datasetIndex];
+                            const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
+
+                            label.text = `${label.text}: ${total}`;
+                            label.fontColor = label.fillStyle
+                            return label
+                    })
+                }
             }
+        }
+    }
         }
     })
 }
@@ -156,7 +178,29 @@ function tasksPerCategory(data) {
                     text: 'Number of Tasks'
                 }
             }
+        },
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    boxWidth: 0,
+                    font: {
+                        weight: 'bold'
+                    },
+                    generateLabels(chart) {
+                        const defaultLabels = Chart.defaults.plugins.legend.labels.generateLabels(chart)
+                        return defaultLabels.map((label) => {
+                            const dataset = chart.data.datasets[label.datasetIndex];
+                            const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
+
+                            label.text = `${label.text}: ${total}`;
+                            label.fontColor = label.fillStyle
+                            return label
+                    })
+                }
+            }
         }
+    }
     }
     })
 }
@@ -192,7 +236,29 @@ function getYearlyTaskData(data) {
             scales: {
                 x: {stacked: true},
                 y: {stacked: true}
+            },
+          plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    boxWidth: 0,
+                    font: {
+                        weight: 'bold'
+                    },
+                    generateLabels(chart) {
+                        const defaultLabels = Chart.defaults.plugins.legend.labels.generateLabels(chart)
+                        return defaultLabels.map((label) => {
+                            const dataset = chart.data.datasets[label.datasetIndex];
+                            const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
+
+                            label.text = `${label.text}: ${total}`;
+                            label.fontColor = label.fillStyle
+                            return label
+                    })
+                }
             }
+        }
+    }
         }
     })
 }
