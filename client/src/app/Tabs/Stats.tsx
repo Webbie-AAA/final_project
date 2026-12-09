@@ -1,9 +1,12 @@
-import { useCallback, useContext, useRef, useState } from "react";
+import { useCallback, useContext, useRef, useState, useEffect } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { WebView } from "react-native-webview";
 import { UserContext } from "@/contexts/UserContext";
 import { getCategoryTaskLogs, getLogHistory } from "@/services/taskLogService";
+import Header from "@/components/Header";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useTheme } from "react-native-paper";
 
 const GRAPH_URL = process.env.EXPO_PUBLIC_GRAPH_URL;
 const graphPages = [
@@ -28,11 +31,21 @@ type StatsData = {
 };
 
 export default function StatsPage() {
+  const theme = useTheme().colors;
   const { user } = useContext(UserContext);
   const userId = user?.user_id;
   const webViewRef = useRef<WebView<{}>>(null);
   const [stats, setStats] = useState<StatsData | null>(null);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    webViewRef.current?.injectJavaScript(`
+    if (typeof window.updateTheme === "function") {
+      window.updateTheme(${JSON.stringify(theme)});
+    }
+    true;
+  `);
+  }, [theme]);
 
   useFocusEffect(
     useCallback(() => {
@@ -132,7 +145,8 @@ export default function StatsPage() {
     );
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
+      <Header />
       <WebView
         ref={webViewRef}
         source={{ uri: graphPages[0] }}
@@ -147,9 +161,10 @@ export default function StatsPage() {
         onLoad={(event) => {
           if (!graphPages.includes(event.nativeEvent.url)) return;
           const payload = JSON.stringify(stats);
+          const themePayload = JSON.stringify(theme);
           webViewRef.current?.injectJavaScript(`
                         if (typeof window.startCharts === "function") {
-                            window.startCharts(${payload});
+                            window.startCharts(${payload}, ${themePayload});
                         } else {
                             window.ReactNativeWebView.postMessage("chart.js not loaded: startCharts is missing");
                         }
@@ -162,7 +177,7 @@ export default function StatsPage() {
           console.error("Graph HTTP error:", event.nativeEvent)
         }
       />
-    </View>
+    </SafeAreaView>
   );
 }
 

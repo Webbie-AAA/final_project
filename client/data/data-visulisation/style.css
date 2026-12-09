@@ -168,3 +168,62 @@ h3 {
     margin: 10px 0;
     color: black;
 }
+
+body {
+    background-color: var(--background, transparent);
+    color: var(--on-background);
+    font-family: system-ui, sans-serif;
+}
+
+.chart-container,
+.overall-tasks-container,
+.tasks-container {
+    background-color: var(--surface);
+    color: var(--on-surface);
+    border: 1px solid var(--outline-variant);
+    font-family: system-ui, sans-serif;
+}
+
+.chart-title {
+    color: var(--on-background);
+}
+
+#task-subtitle,
+#task-subsubtitle {
+    color: var(--on-surface-variant);
+}
+
+.time-filter,
+#task-filter {
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+    border: 1px solid var(--outline-variant);
+    padding: 8px 12px;
+    font-family: inherit;
+}
+
+.dropdown-content {
+    background-color: var(--surface);
+    border-color: var(--outline-variant);
+}
+
+.dropdown-content a {
+    color: var(--on-surface);
+}
+
+.dropdown-content a:hover {
+    background-color: var(--surface-variant);
+}
+
+.dropdown-content a:not(:last-child) {
+    border-bottom-color: var(--outline-variant);
+}
+
+#top-tasks,
+#top-tasks li {
+    color: var(--on-surface);
+}
+
+#top-tasks li {
+    border-bottom-color: var(--outline-variant);
+}

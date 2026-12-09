@@ -1,21 +1,15 @@
-import { Stack } from 'expo-router';
-import { UserProvider } from '@/contexts/UserContext';
-import {
-  MD3DarkTheme,
-  MD3LightTheme,
-  PaperProvider,
-} from 'react-native-paper';
+import { Stack } from "expo-router";
+import { UserProvider } from "@/contexts/UserContext";
+import { MD3DarkTheme, MD3LightTheme, PaperProvider } from "react-native-paper";
 
 import {
   DarkTheme as NavigationDarkTheme,
   DefaultTheme as NavigationDefaultTheme,
   ThemeProvider,
-} from '@react-navigation/native';
+} from "@react-navigation/native";
 
-import { useColorScheme } from 'react-native';
-import { Colors } from '../constants/theme';
-
-
+import { useColorScheme } from "react-native";
+import { Colors } from "../constants/theme";
 
 const customLightTheme = {
   ...MD3LightTheme,
@@ -59,14 +53,11 @@ const customNavigationDarkTheme = {
   },
 };
 
-
 export default function RootLayout() {
   const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
+  const isDark = colorScheme === "dark";
 
-  const paperTheme = isDark
-    ? customDarkTheme
-    : customLightTheme;
+  const paperTheme = isDark ? customDarkTheme : customLightTheme;
 
   const navigationTheme = isDark
     ? customNavigationDarkTheme
@@ -76,7 +67,6 @@ export default function RootLayout() {
     <PaperProvider theme={paperTheme}>
       <ThemeProvider value={navigationTheme}>
         <UserProvider>
-
           <Stack
             screenOptions={{
               contentStyle: {
@@ -88,30 +78,15 @@ export default function RootLayout() {
               headerTintColor: paperTheme.colors.onSurface,
             }}
           >
-            <Stack.Screen
-              name="index"
-              options={{ headerShown: false }}
-            />
+            <Stack.Screen name="index" options={{ headerShown: false }} />
 
-            <Stack.Screen
-              name="register"
-              options={{ title: 'Sign Up' }}
-            />
+            <Stack.Screen name="register" options={{ title: "Sign Up" }} />
 
-            <Stack.Screen
-              name="login"
-              options={{ title: 'Log In' }}
-            />
+            <Stack.Screen name="login" options={{ title: "Log In" }} />
 
-            <Stack.Screen
-              name="Tabs"
-              options={{ headerShown: false }}
-            />
+            <Stack.Screen name="Tabs" options={{ headerShown: false }} />
 
-            <Stack.Screen
-              name='timer'
-              options={{headerShown: false}}
-              />
+            <Stack.Screen name="timer" options={{ headerShown: false }} />
 
             <Stack.Screen
               name="subcategory/[id]"
@@ -120,20 +95,44 @@ export default function RootLayout() {
                 headerTransparent: false,
               }}
             />
-      <Stack.Screen
-        name="Chatbot/index"
-        options={{
-          headerShown: true,
-          headerTransparent: false,
-          title: 'Chatbot',
-        }}
-      />
 
             <Stack.Screen
               name="chatbot/index"
               options={{
                 headerShown: true,
-                title: 'Chatbot',
+                title: "Chatbot",
+              }}
+            />
+
+            <Stack.Screen
+              name="Stats"
+              options={{
+                headerShown: true,
+                title: "Stats",
+              }}
+            />
+
+            <Stack.Screen
+              name="add-category"
+              options={{
+                headerShown: true,
+                title: "Add Category",
+              }}
+            />
+
+            <Stack.Screen
+              name="add-subcategory/[id]"
+              options={{
+                headerShown: true,
+                title: "Add Subcategory",
+              }}
+            />
+
+            <Stack.Screen
+              name="add-task/[id]"
+              options={{
+                headerShown: true,
+                title: "Add Task",
               }}
             />
           </Stack>

@@ -12,33 +12,32 @@ CREATE TABLE users (
 
 CREATE TABLE categories (
     category_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    user_id INT REFERENCES users(user_id),
+    user_id INT REFERENCES users(user_id) ON DELETE CASCADE,
     name VARCHAR(50) NOT NULL
 );
 
 CREATE TABLE subcategories (
     subcategory_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    category_id INT REFERENCES categories(category_id),
-    user_id INT REFERENCES users(user_id),
+    category_id INT REFERENCES categories(category_id) ON DELETE CASCADE,
+    user_id INT REFERENCES users(user_id) ON DELETE CASCADE,
     name VARCHAR(50) NOT NULL
 );
 
 CREATE TABLE tasks (
     task_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    user_id INT REFERENCES users(user_id),
-    subcategory_id INT REFERENCES subcategories(subcategory_id),
+    user_id INT REFERENCES users(user_id) ON DELETE CASCADE,
+    subcategory_id INT REFERENCES subcategories(subcategory_id) ON DELETE CASCADE,
     title VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE task_log (
     task_log_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    user_id INT REFERENCES users(user_id),
-    task_id INT REFERENCES tasks(task_id),
+    user_id INT REFERENCES users(user_id) ON DELETE CASCADE,
+    task_id INT REFERENCES tasks(task_id) ON DELETE CASCADE,
     duration INTERVAL NOT NULL,
     task_completion INT NOT NULL,
     logged_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-
 
 INSERT INTO users (username, password)
 VALUES

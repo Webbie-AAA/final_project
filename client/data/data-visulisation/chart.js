@@ -120,7 +120,7 @@ function getMonthlyTaskData(data) {
                             const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
 
                             label.text = `${label.text}: ${total}`;
-                            label.fontColor = label.fillStyle
+                            label.fontColor = Chart.defaults.color;
                             return label
                     })
                 }
@@ -143,7 +143,7 @@ function tasksPerCategory(data) {
         return date >=weekStart && date < nextWeekStart
     })
 
-    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
     const categories = [...new Set(weekData.map(e => e.category_name))]
     const categoriesTask = {}
     days.forEach(day => { categoriesTask[day] = {}
@@ -268,7 +268,7 @@ function getYearlyTaskData(data) {
                             const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
 
                             label.text = `${label.text}: ${total}`;
-                            label.fontColor = label.fillStyle
+                            label.fontColor = Chart.defaults.color;
                             return label
                     })
                 }
@@ -296,7 +296,53 @@ function renderChart(id, data, render) {
     }
 }
 
-window.startCharts = function (data) {
+function applyTheme(theme) {
+    const root = document.documentElement;
+
+    root.style.setProperty("--background", theme.background);
+    root.style.setProperty("--on-background", theme.onBackground);
+
+    root.style.setProperty("--surface", theme.surface);
+    root.style.setProperty("--on-surface", theme.onSurface);
+
+    root.style.setProperty("--primary", theme.primary);
+    root.style.setProperty("--on-primary", theme.onPrimary);
+
+    root.style.setProperty("--primary-container", theme.primaryContainer);
+    root.style.setProperty("--on-primary-container", theme.onPrimaryContainer);
+
+    root.style.setProperty("--surface-variant", theme.surfaceVariant);
+    root.style.setProperty("--on-surface-variant", theme.onSurfaceVariant);
+
+    root.style.setProperty("--outline", theme.outline);
+    root.style.setProperty("--outline-variant", theme.outlineVariant);
+
+    Chart.defaults.color = theme.onSurface;
+    Chart.defaults.scale.grid.color = theme.outlineVariant;
+    Chart.defaults.scale.border.color = theme.outlineVariant;
+}
+
+window.updateTheme = function (theme) {
+    applyTheme(theme);
+
+    document.querySelectorAll("canvas").forEach(canvas => {
+        const chart = Chart.getChart(canvas);
+
+        if (chart) {
+            chart.options.plugins.legend.labels.color = theme.onSurface;
+
+            Object.values(chart.options.scales).forEach(scale => {
+                scale.ticks.color = theme.onSurface;
+                scale.title.color = theme.onSurface;
+            });
+
+            chart.update();
+        }
+    });
+};
+
+window.startCharts = function (data, theme) {
+    applyTheme(theme)
     displayTopTasks(data.categoryLogs)
     renderChart("taskChart", data.history, getTaskData)
     renderChart("taskChartMopFloor", data.mopFloorLogs, getTaskDataMopFloor)
