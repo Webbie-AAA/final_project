@@ -1,6 +1,6 @@
-import { View, Text, StyleSheet, Pressable, Alert } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Alert, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Icon, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { createTaskLog } from '@/services/taskLogService';
@@ -84,6 +84,8 @@ export default function TimeSubmissionScreen() {
     );
   }
 
+
+
   return (
     <SafeAreaView style={styles.container}>
 
@@ -107,6 +109,14 @@ export default function TimeSubmissionScreen() {
         <Text style={styles.duration}>
           {formatDuration(Number(actualDuration))}
         </Text>
+      </View>
+      
+      <View style={styles.hintCard}>
+        <View style={styles.cardHeader}>
+          <Image source = {require("@/assets/images/tabIcons/bot.png")} style={styles.icon}/>
+          <Text style={styles.label}>Chatbot hints and tips:</Text>
+        </View>
+            <Text>Smashed it on that task. Have you tried tackling the smaller messes first</Text>
       </View>
 
       <View style={styles.completionSection}>
@@ -307,4 +317,24 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#FFFFFF',
   },
+  hintCard: {
+  backgroundColor: '#FFFFFF',
+  borderWidth: 1,
+  borderColor: '#D0D0D0',
+  borderRadius: 12,
+  padding: 16,
+  gap: 12,
+  marginBottom: 24,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center', 
+    gap: 8,               
+  },
+  icon: {
+    width: 24,
+    height: 24,
+    resizeMode: 'contain',
+  },
+
 });
