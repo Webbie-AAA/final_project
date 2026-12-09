@@ -153,34 +153,6 @@ export default function TimeSubmissionScreen() {
         </Text>
       </View>
 
-      <View
-        style={[
-          styles.hintCard,
-          {
-            backgroundColor: theme.colors.surface,
-            borderColor: theme.colors.outlineVariant,
-          },
-        ]}
-      >
-        <View style={styles.cardHeader}>
-          <Image
-            source={require("@/assets/images/tabIcons/bot.png")}
-            style={[styles.icon, { tintColor: theme.colors.onSurface }]}
-          />
-
-          <Text
-            style={[styles.label, { color: theme.colors.onSurfaceVariant }]}
-          >
-            Chatbot hints and tips:
-          </Text>
-        </View>
-
-        <Text style={{ color: theme.colors.onSurface }}>
-          Smashed it on that task. Have you tried tackling the smaller messes
-          first
-        </Text>
-      </View>
-
       <View style={styles.completionSection}>
         <Text style={[styles.question, { color: theme.colors.onBackground }]}>
           How much of this task did you complete?
