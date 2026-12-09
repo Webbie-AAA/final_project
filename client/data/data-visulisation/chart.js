@@ -73,12 +73,12 @@ function getTaskDataMopFloor(data) {
 
 function getMonthlyTaskData(data) {
 
-    const months = [...new Set(data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'})))]
+    const months = [...new Set(data.map(e => new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'short'})))]
     const categories = [...new Set(data.map(e => e.category_name))]
     const categoriesTask = {}
     months.forEach(month => { categoriesTask[month] = {}
         categories.forEach(category => {categoriesTask[month][category] = 0})})
-    data.forEach(e => { const month = new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'}) 
+    data.forEach(e => { const month = new Date(e.logged_at).toLocaleDateString('en-GB', {month: 'short'}) 
         const category = e.category_name
         categoriesTask[month][category] ++
     });
@@ -120,7 +120,7 @@ function getMonthlyTaskData(data) {
                             const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
 
                             label.text = `${label.text}: ${total}`;
-                            label.fontColor = Chart.defaults.color;
+                            label.fontColor = label.fillStyle
                             return label
                     })
                 }
@@ -268,7 +268,7 @@ function getYearlyTaskData(data) {
                             const total = dataset.data.reduce((sum, val) => sum + (Number(val) || 0), 0);
 
                             label.text = `${label.text}: ${total}`;
-                            label.fontColor = Chart.defaults.color;
+                            label.fontColor = label.fillStyle
                             return label
                     })
                 }
