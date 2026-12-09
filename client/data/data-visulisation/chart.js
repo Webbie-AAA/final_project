@@ -83,7 +83,7 @@ function getMonthlyTaskData(data) {
         categoriesTask[month][category] ++
     });
 
-    const datasets = categories.map(category => ({
+    const datasets = categories.map((category, index) => ({
         label: category,
         data: months.map(month => categoriesTask[month][category]),
         backgroundColor: originalBrightPalette[index % originalBrightPalette.length],
@@ -158,7 +158,7 @@ function tasksPerCategory(data) {
         categoriesTask[day][category] ++
     })
 
-    const datasets = categories.map(category => ({
+    const datasets = categories.map((category, index) => ({
         label: category,
         data: days.map(day => categoriesTask[day][category]), 
         backgroundColor: originalBrightPalette[index % originalBrightPalette.length],
@@ -231,7 +231,7 @@ function getYearlyTaskData(data) {
         if(categoriesTask[year]) {categoriesTask[year][category] ++}
     });
 
-    const datasets = categories.map(category => ({
+    const datasets = categories.map((category, index) => ({
         label: category,
         data: years.map(year => categoriesTask[year][category]), 
         backgroundColor: originalBrightPalette[index % originalBrightPalette.length],
