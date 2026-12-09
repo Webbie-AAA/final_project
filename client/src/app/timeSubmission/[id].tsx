@@ -5,9 +5,11 @@ import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { createTaskLog } from '@/services/taskLogService';
 import { Image } from "react-native";
+import { useTheme } from 'react-native-paper';
 
 export default function TimeSubmissionScreen() {
   const router = useRouter();
+  const theme = useTheme();
 
   const {
     id,
@@ -44,8 +46,8 @@ export default function TimeSubmissionScreen() {
   }
 
   async function handleSubmit() {
-    if (submitting) 
-  
+    if (submitting)
+
     return;
 
     try {
@@ -86,67 +88,147 @@ export default function TimeSubmissionScreen() {
   }
 
   return (
-    
-    
-
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView
+      style={[
+        styles.container,
+        { backgroundColor: theme.colors.background }
+      ]}
+      edges={['bottom']}
+    >
       <Stack.Screen
         options={{
           title: "Session Summary",
           headerShown: true,
           headerTransparent: false,
           headerBackVisible: false,
-          gestureEnabled: false
+          gestureEnabled: false,
+          headerStyle: {
+            backgroundColor: theme.colors.background
+          },
+          headerTintColor: theme.colors.onBackground,
+          headerShadowVisible: false
         }}
       />
 
-      <Text style={styles.label}>Recent log</Text>
+      <Text style={[
+        styles.label,
+        { color: theme.colors.onSurfaceVariant }
+      ]}>
+        Recent log
+      </Text>
 
-      <View style={styles.recentLog}>
-        <Text style={styles.taskName}>{taskName}</Text>
+      <View style={[
+        styles.recentLog,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.outlineVariant
+        }
+      ]}>
+        <Text style={[
+          styles.taskName,
+          { color: theme.colors.onSurface }
+        ]}>
+          {taskName}
+        </Text>
 
-        <Text style={styles.previousTime}>
+        <Text style={[
+          styles.previousTime,
+          { color: theme.colors.onSurfaceVariant }
+        ]}>
           {lastDuration
             ? formatDuration(Number(lastDuration))
             : 'No data'}
         </Text>
       </View>
 
-      <View style={styles.durationCard}>
-        <Text style={styles.label}>You took</Text>
+      <View style={[
+        styles.durationCard,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.outlineVariant
+        }
+      ]}>
+        <Text style={[
+          styles.label,
+          { color: theme.colors.onSurfaceVariant }
+        ]}>
+          You took
+        </Text>
 
-        <Text style={styles.duration}>
+        <Text style={[
+          styles.duration,
+          { color: theme.colors.onSurface }
+        ]}>
           {formatDuration(Number(actualDuration))}
         </Text>
       </View>
 
-      <View style={styles.hintCard}>
+      <View style={[
+        styles.hintCard,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.outlineVariant
+        }
+      ]}>
         <View style={styles.cardHeader}>
-          <Image source = {require("@/assets/images/tabIcons/bot.png")} style={styles.icon}/>
-          <Text style={styles.label}>Chatbot hints and tips:</Text>
-        </View>
-            <Text>Smashed it on that task. Have you tried tackling the smaller messes first</Text>
-      </View>
+          <Image
+            source={require("@/assets/images/tabIcons/bot.png")}
+            style={[
+              styles.icon,
+              { tintColor: theme.colors.onSurface }
+            ]}
+          />
 
-  
+          <Text style={[
+            styles.label,
+            { color: theme.colors.onSurfaceVariant }
+          ]}>
+            Chatbot hints and tips:
+          </Text>
+        </View>
+
+        <Text style={{ color: theme.colors.onSurface }}>
+          Smashed it on that task. Have you tried tackling the smaller messes first
+        </Text>
+      </View>
 
       <View style={styles.completionSection}>
 
-        <Text style={styles.question}>
+        <Text style={[
+          styles.question,
+          { color: theme.colors.onBackground }
+        ]}>
           How much of this task did you complete?
         </Text>
 
-        <View style={styles.completionControl}>
+        <View style={[
+          styles.completionControl,
+          {
+            backgroundColor: theme.colors.surface,
+            borderColor: theme.colors.outlineVariant
+          }
+        ]}>
 
           <Pressable
             style={styles.adjustButton}
             onPress={decreaseCompletion}
           >
-            <Text style={styles.adjustText}>−</Text>
+            <Text style={[
+              styles.adjustText,
+              { color: theme.colors.onSurface }
+            ]}>
+              −
+            </Text>
           </Pressable>
 
-          <View style={styles.percentageBox}>
-            <Text style={styles.percentage}>
+          <View style={[
+            styles.percentageBox,
+            { borderColor: theme.colors.outlineVariant }
+          ]}>
+            <Text style={[
+              styles.percentage,
+              { color: theme.colors.onSurface }
+            ]}>
               {completion}%
             </Text>
           </View>
@@ -155,7 +237,12 @@ export default function TimeSubmissionScreen() {
             style={styles.adjustButton}
             onPress={increaseCompletion}
           >
-            <Text style={styles.adjustText}>+</Text>
+            <Text style={[
+              styles.adjustText,
+              { color: theme.colors.onSurface }
+            ]}>
+              +
+            </Text>
           </Pressable>
 
         </View>
@@ -164,23 +251,32 @@ export default function TimeSubmissionScreen() {
       <View style={styles.actions}>
 
         <Pressable
-          style={styles.discardButton}
+          style={[
+            styles.discardButton,
+            { backgroundColor: theme.colors.errorContainer }
+          ]}
           onPress={handleDiscard}
           disabled={submitting}
         >
           <Ionicons
             name="trash-outline"
             size={26}
-            color="#DC2626"
+            color={theme.colors.onErrorContainer}
           />
         </Pressable>
 
         <Pressable
-          style={styles.submitButton}
+          style={[
+            styles.submitButton,
+            { backgroundColor: theme.colors.primary }
+          ]}
           onPress={handleSubmit}
           disabled={submitting}
         >
-          <Text style={styles.submitText}>
+          <Text style={[
+            styles.submitText,
+            { color: theme.colors.onPrimary }
+          ]}>
             {submitting ? 'Saving...' : 'Submit'}
           </Text>
         </Pressable>
@@ -194,7 +290,6 @@ export default function TimeSubmissionScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
     paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: 16,
@@ -203,13 +298,11 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: 26,
     fontWeight: '600',
-    color: '#111827',
     marginBottom: 32,
   },
 
   label: {
     fontSize: 14,
-    color: '#6B7280',
     marginBottom: 8,
   },
 
@@ -217,9 +310,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#D0D0D0',
     borderRadius: 12,
     padding: 16,
     gap: 12,
@@ -230,19 +321,15 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '500',
-    color: '#111827',
   },
 
   previousTime: {
     fontSize: 16,
-    color: '#6B7280',
   },
 
   durationCard: {
     height: '30%',
-    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#D0D0D0',
     borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
@@ -252,7 +339,6 @@ const styles = StyleSheet.create({
   duration: {
     fontSize: 80,
     fontWeight: '700',
-    color: '#111827',
     fontVariant: ['tabular-nums'],
   },
 
@@ -263,7 +349,6 @@ const styles = StyleSheet.create({
 
   question: {
     fontSize: 16,
-    color: '#374151',
     textAlign: 'center',
     marginBottom: 20,
   },
@@ -271,9 +356,7 @@ const styles = StyleSheet.create({
   completionControl: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#D0D0D0',
     borderRadius: 12,
   },
 
@@ -284,7 +367,6 @@ const styles = StyleSheet.create({
 
   adjustText: {
     fontSize: 26,
-    color: '#374151',
   },
 
   percentageBox: {
@@ -293,13 +375,11 @@ const styles = StyleSheet.create({
     padding: 14,
     borderLeftWidth: 1,
     borderRightWidth: 1,
-    borderColor: '#D0D0D0',
   },
 
   percentage: {
     fontSize: 22,
     fontWeight: '600',
-    color: '#111827',
   },
 
   actions: {
@@ -309,7 +389,6 @@ const styles = StyleSheet.create({
   },
 
   discardButton: {
-    backgroundColor: '#FEE2E2',
     padding: 16,
     borderRadius: 12,
     alignItems: 'center',
@@ -318,7 +397,6 @@ const styles = StyleSheet.create({
 
   submitButton: {
     flex: 1,
-    backgroundColor: '#2563EB',
     padding: 18,
     borderRadius: 12,
     alignItems: 'center',
@@ -327,22 +405,22 @@ const styles = StyleSheet.create({
   submitText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#FFFFFF',
   },
+
   hintCard: {
-  backgroundColor: '#FFFFFF',
-  borderWidth: 1,
-  borderColor: '#D0D0D0',
-  borderRadius: 12,
-  padding: 16,
-  gap: 12,
-  marginBottom: 24,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 16,
+    gap: 12,
+    marginBottom: 24,
   },
+
   cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
+
   icon: {
     width: 24,
     height: 24,
